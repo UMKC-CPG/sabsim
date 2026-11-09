@@ -62,13 +62,16 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 from sabsim.deploy.prepare import (
+    SCHEDULER_LOG_FOLDER,
     SubmissionEntry,
     library_job_name,
     library_surface_number,
     submission_entries,
 )
 from sabsim.deploy.registry import JOB_NAMES, JOB_REGISTRY
-from sabsim.driver.environment_library import LIBRARY_MANIFEST_FILE
+# From the dependency-free deploy module, not the driver: a login-node
+# command loads no science stack (ARCHITECTURE §4.1).
+from sabsim.deploy.library_files import LIBRARY_MANIFEST_FILE
 from sabsim.spec.loader import load_and_validate_project
 from sabsim.spec.records import stage_folders
 
@@ -497,6 +500,15 @@ def submit(project_spec_path, job_choices: Sequence[str],
                        f"{wrong_python}")
     elif wrong_python:
         raise SubmitError(wrong_python)
+
+    # The folder the scripts' --output/--error lines name (§10.8).
+    # sbatch does not create it, and a job whose log folder is missing
+    # — say, tidied away between runs — dies at once and leaves no log
+    # to say why; so it is made here, every time, before the first
+    # sbatch. A dry run touches nothing.
+    if not dry_run:
+        (project_directory / SCHEDULER_LOG_FOLDER).mkdir(
+            parents=True, exist_ok=True)
 
     submissions = []
     job_ids: dict[str, str] = {}

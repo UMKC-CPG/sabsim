@@ -81,6 +81,19 @@
       and stale well beyond this: it still describes two verbs).
       Project folders prepared before this keep their old guide until
       `sabsim prepare` is run in them again.
+- [x] **Login-node commands import no science module; `slurmlog/`;
+      `check-environment`** (2026-11-09; ARCHITECTURE §4.1 rule, DESIGN
+      §10.8 + §10.13, PSEUDOCODE §14.5 + §14.11). Prompted by the MS5
+      session: the VAST export answered each file open in 0.1–0.2 s
+      cluster-wide, `import sabsim.cli` took 333 s, and `sabsim prepare`
+      looked hung for seven minutes. `cli.py` no longer imports
+      `sabsim.pipeline` at the top (the `run` branch does); the library
+      filenames moved to the dependency-free `deploy/library_files.py`
+      the driver imports FROM; a fresh-interpreter test fails if numpy,
+      ASE or pymatgen rides along with the login-node modules. The
+      opt-in `sabsim check-environment` pays the import on purpose and
+      times it. Every script now logs to `<project>/slurmlog/`, which
+      `prepare` makes and `submit` re-makes (sbatch will not).
 - [x] **The project file carries the termination** (2026-09-28;
       DESIGN §2.5/§10.11). `termination_index` is a required key of
       each wafer table, the wafer is cut on it, `init` copies it from

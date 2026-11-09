@@ -45,6 +45,11 @@ from sabsim.deploy.prepare import (
     submission_entries,
 )
 from sabsim.deploy.submit import Submission, SubmitError, submit
+from sabsim.deploy.check_environment import Finding, check_environment
+from sabsim.deploy.library_files import (
+    LIBRARY_ARRAYS_FILE,
+    LIBRARY_MANIFEST_FILE,
+)
 
 __all__ = [
     "DeploymentConfig",
@@ -75,4 +80,8 @@ __all__ = [
     "Submission",
     "SubmitError",
     "submit",
+    "Finding",
+    "check_environment",
+    "LIBRARY_ARRAYS_FILE",
+    "LIBRARY_MANIFEST_FILE",
 ]

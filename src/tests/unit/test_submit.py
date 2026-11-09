@@ -30,7 +30,7 @@ from sabsim.deploy.submit import (
     requested_job_names,
     submit,
 )
-from sabsim.driver.environment_library import LIBRARY_MANIFEST_FILE
+from sabsim.deploy.library_files import LIBRARY_MANIFEST_FILE
 from tests.unit.support import project_in
 
 _RC_TEMPLATE = os.path.abspath(os.path.join(

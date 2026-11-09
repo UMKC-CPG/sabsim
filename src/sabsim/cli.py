@@ -45,11 +45,18 @@ import os
 import sys
 from datetime import datetime
 
-from sabsim.pipeline.run_options import (
-    TrajectoryOptions,
-    set_trajectory_options,
-)
-from sabsim.pipeline.skeleton_stages import W0_STAGES
+# NOTHING from sabsim is imported here at the top — on purpose
+# (ARCHITECTURE §4.1, the login-node import rule). Most verbs run on a
+# login node, read and write a few small text files, and must answer in
+# seconds; importing `sabsim.pipeline` or `sabsim.driver` loads numpy,
+# ASE, pymatgen and the engine bindings — thousands of files — which on
+# a slow shared filesystem is minutes (2026-11-09: `import sabsim.cli`
+# took 333 s, and `sabsim prepare` looked hung). So each verb's handler
+# imports what it needs inside its own body, and only `run`,
+# `bootstrap` and `catalog add` ever reach the science stack. A test
+# (`test_light_imports.py`) imports this module in a fresh interpreter
+# and fails if numpy, ASE or pymatgen comes along: the rule breaks
+# silently, so only that test keeps it.
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -58,7 +65,9 @@ def _build_parser() -> argparse.ArgumentParser:
     The verbs are registered — and so listed by ``--help`` — in the
     order a person meets them: ``setup`` once per install, ``catalog``
     to see what can be bonded, ``init`` to make the project folder,
-    ``prepare`` to write its job scripts, then the two the scripts
+    ``prepare`` to write its job scripts, ``submit`` to hand them to
+    the scheduler, ``check-environment`` for when a submitted job died
+    in its first second (DESIGN §10.13), then the two the scripts
     themselves run on the node, ``bootstrap`` (the library builds)
     and ``run`` (the four jobs).
     """
@@ -209,6 +218,21 @@ def _build_parser() -> argparse.ArgumentParser:
         help="print the sbatch lines that would be issued and submit "
              "nothing")
 
+    # `check-environment` — the one login-node verb that loads the
+    # science stack, ON PURPOSE (DESIGN.md §10.13, PSEUDOCODE §14.11):
+    # the others never do, so a broken environment is otherwise first
+    # seen by a queued job; this pays the import once, times it, and
+    # reports.
+    checking = subcommands.add_parser(
+        "check-environment",
+        help="import what the jobs import (numpy, scipy, ASE, pymatgen) "
+             "and check the interpreter, the roots and the cascade "
+             "engine; slow on purpose, run it by hand when in doubt")
+    checking.add_argument(
+        "--rc", metavar="PATH", default="deployment.toml",
+        help="the deployment rc whose prep block names the cascade "
+             "engine (default: deployment.toml here; skipped if absent)")
+
     bootstrap = subcommands.add_parser(
         "bootstrap",
         help="manufacture the production potential from a force-model "
@@ -339,7 +363,16 @@ def _bootstrap(args: argparse.Namespace) -> int:
 
 def _run(args: argparse.Namespace) -> int:
     """Execute ``sabsim run``: pick the stage set, run the project, report."""
+    # The pipeline package is imported HERE, not at the top of the
+    # module: `run` is the verb that executes inside a job and may load
+    # the whole science stack; the login-node verbs must not pay for it
+    # (ARCHITECTURE §4.1).
     from sabsim.pipeline.pair_jobs import run as run_project
+    from sabsim.pipeline.run_options import (
+        TrajectoryOptions,
+        set_trajectory_options,
+    )
+    from sabsim.pipeline.skeleton_stages import W0_STAGES
 
     if not os.path.isfile(args.spec):
         print(f"sabsim: no project file at '{args.spec}' — give a path, "
@@ -768,6 +801,36 @@ def _is_primary_rank() -> bool:
     return True
 
 
+def _check_environment(args: argparse.Namespace) -> int:
+    """Execute ``sabsim check-environment``: import on purpose, report.
+
+    One PASS/FAIL line per finding, in the order DESIGN §10.13 lists
+    them; exit 1 if any failed. The rc is optional: without one the
+    cascade engine is not checked and the report says so, since a
+    person may run this from any folder, not only a project's.
+    """
+    from sabsim.deploy.check_environment import check_environment
+
+    rc_path = args.rc if os.path.isfile(args.rc) else None
+    print("sabsim check-environment: importing what the jobs import — "
+          "this is the one command that is slow on purpose (§10.13)")
+    findings = check_environment(rc_path)
+    for finding in findings:
+        verdict = "PASS" if finding.passed else "FAIL"
+        print(f"  {verdict}  {finding.what}: {finding.detail}")
+    if rc_path is None:
+        print(f"  note  no deployment rc at '{args.rc}' — the cascade "
+              f"engine was not checked (give one with --rc)")
+    failed = [finding for finding in findings if not finding.passed]
+    if failed:
+        print(f"sabsim: {len(failed)} check(s) FAILED — a job submitted "
+              f"from this shell would die in its first second",
+              file=sys.stderr)
+        return 1
+    print("sabsim: environment checks all passed")
+    return 0
+
+
 def _names_an_action(args: argparse.Namespace) -> bool:
     """True when the parsed vector asks for something that will run.
 
@@ -815,6 +878,8 @@ def main(argv=None) -> int:
         return _prepare(args)
     if args.command == "submit":
         return _submit(args)
+    if args.command == "check-environment":
+        return _check_environment(args)
     if args.command == "bootstrap":
         return _bootstrap(args)
     parser.print_help()

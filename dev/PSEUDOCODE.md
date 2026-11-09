@@ -4957,6 +4957,9 @@ function render_job_script(project, job, usage, partition, deployment,
         usage.gpus_per_node is emitted as `--gres=gpu:N` ONLY when
         positive, so a CPU job gets no --gres (§10.6). The job NAME is
         the stage folder's name, so `squeue` reads like the project.
+        `--output` and `--error` name the project's `slurmlog/`
+        folder, `<script stem>-%j.out` / `.err` (§10.8); prepare
+        makes that folder, since sbatch will not.
       - `module use <p>` for each p in deployment.module_paths, THEN
         `module load <m>` for each m in usage.modules (§4.4: the cpg tree
         is not on the default path; bond loads the ONE deepmd engine,
@@ -5458,3 +5461,44 @@ submit(spec_path, job_names, gpu_type=None, node=None, dry_run=False,
 `[CODE level]` the `sbatch` call itself (a subprocess, its id parsed
 from `--parsable`), the exact wording, and the test double for the
 scheduler.
+
+### 14.11 check-environment -- the import paid on purpose (`DESIGN.md` §10.13)
+
+The one login-node verb that loads the science stack, and loads it
+ON PURPOSE: every other login-node command imports only the standard
+library and the `deploy/` + `spec/` modules (`ARCHITECTURE.md` §4.1).
+
+```
+function check_environment(deployment_rc_path or None) -> findings:
+    findings = []                      # (what, passed, detail), in order
+    # (1) the interpreter -- the same test `submit` makes (§14.10)
+    complaint = interpreter_mismatch()
+    findings += [("python on PATH is this install's", complaint is None,
+                  complaint or sys.executable)]
+    # (2) each package a pair job imports, TIMED: a slow filesystem
+    #     shows as seconds, not as a hang
+    for name in ("numpy", "scipy", "ase", "pymatgen"):
+        start = clock()
+        try:
+            module = import name                       # may take minutes
+            findings += [(f"import {name}", True,
+                          f"{module.__version__} in {clock()-start:.1f} s")]
+        except ImportError as error:
+            findings += [(f"import {name}", False, str(error))]
+    # (3) the three roots, the same gate `prepare` runs first (§14.4)
+    try: roots = resolve_location_roots(); findings += [("roots", True, …)]
+    except DeploymentError as error: findings += [("roots", False, str(error))]
+    # (4) the cascade engine the rc's prep block names, if an rc is here
+    if deployment_rc_path:
+        prefix = load_deployment(rc).usage["prep"]
+                     .environment.get("SABSIM_CASCADE_ENGINE_PREFIX")
+        if prefix:
+            lmp = Path(prefix) / "bin" / "lmp"
+            findings += [("cascade engine lmp", lmp.is_file(), str(lmp))]
+    return findings
+# The CLI prints one PASS/FAIL line per finding and exits 1 if any FAIL.
+```
+
+`[CODE level]` the wording, the version attribute's absence on an odd
+package, and the test (a fresh interpreter importing the login-node
+modules must NOT bring numpy/ASE/pymatgen along).

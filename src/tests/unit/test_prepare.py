@@ -16,7 +16,7 @@ import os
 import pytest
 
 from sabsim.deploy import DeploymentError, prepare
-from sabsim.deploy.prepare import GUIDE_FILENAME
+from sabsim.deploy.prepare import GUIDE_FILENAME, SCHEDULER_LOG_FOLDER
 
 _TEMPLATES = os.path.abspath(os.path.join(
     os.path.dirname(__file__), "..", "..", "..", "share", "templates"))
@@ -183,6 +183,26 @@ def test_the_four_stage_folders_are_made(roots_set, project):
     prepare(project["spec"], _RC)
     for name in (_PREP_1, _PREP_2, _BOND, _ANALYSIS):
         assert (project["folder"] / name).is_dir()
+
+
+def test_scheduler_logs_go_to_their_own_folder(roots_set, project):
+    """Every script logs into `slurmlog/`, which `prepare` makes (§10.8).
+
+    sbatch will not create the folder a --output line names, so the
+    folder must exist before the first submission; and the log pair
+    keeps the script's stem and the job id, so a run is still matched
+    to its logs by eye.
+    """
+    prepare(project["spec"], _RC)
+    log_folder = project["folder"] / SCHEDULER_LOG_FOLDER
+    assert log_folder.is_dir()
+    for script in project["folder"].glob("*.slurm"):
+        text = script.read_text()
+        stem = script.name[:-len(".slurm")]
+        assert f"#SBATCH --output={log_folder}/{stem}-%j.out" in text
+        assert f"#SBATCH --error={log_folder}/{stem}-%j.err" in text
+    guide = (project["folder"] / GUIDE_FILENAME).read_text()
+    assert f"`{SCHEDULER_LOG_FOLDER}/`" in guide
 
 
 def test_an_existing_prep_folder_is_left_alone(roots_set, project):

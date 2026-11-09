@@ -1231,6 +1231,32 @@ rc, through their own `[usage.label]` block (partition, module, binary
 which `sabsim bootstrap label` reads to write its job array
 (2026-08-26); the pair-job map still routes only its own consumers.
 
+**The login-node commands import no engine or science module** (rule,
+2026-11-09). `setup`, `catalog list`, `init`, `prepare`, `submit` and
+the argument parser itself run on a login node, read and write a few
+small text files, and must answer in seconds; `run` and `bootstrap`
+run inside a job and may load the whole stack. So the modules those
+commands touch — `cli.py` outside its `run` and `bootstrap` branches,
+`deploy/`, `spec/` — import only the standard library and each other:
+never `driver/`, `pipeline/`, `structure/` or `bootstrap/`, and never
+a package that pulls in numpy, ASE, pymatgen, LAMMPS or torch. A name
+both sides need (the environment-library filenames) lives in a
+dependency-free `deploy/` module the driver imports FROM, and a verb
+that needs the stack (`run`, `bootstrap`, `catalog add`, which reads
+a CIF) imports it inside its own branch, with the reason beside the
+import. The reason is the shared filesystem: on 2026-11-09 the VAST
+export holding the conda environment answered every file open in
+0.1–0.2 s cluster-wide (its own ping 0.15 ms — the wait was inside
+the server), `import sabsim.cli` took 333 s, and `sabsim prepare`,
+which writes seven text files, took seven minutes and looked hung.
+The cost is that a BROKEN environment (a missing package, an ABI
+mismatch after an update) is no longer caught on the login node but
+in a queued job's first second; `sabsim check-environment` (DESIGN
+§10.13) is the deliberate, opt-in way to pay the import once and see
+the stack load, and a test imports the login-node modules in a fresh
+interpreter and fails if a science package comes along — this rule
+breaks silently, so only a test keeps it.
+
 **Execution walls, flagged for DESIGN.**
 1. **Parsl-in-Parsl** — avoided by the tier separation above.
 2. **CPU/GPU routing** — every job carries a resource class the

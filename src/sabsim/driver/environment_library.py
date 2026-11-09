@@ -49,9 +49,16 @@ from sabsim.driver.descriptors import (
 )
 from sabsim.spec.loader import SpecificationError
 
-# The on-disk pair (PSEUDOCODE §11.3).
-LIBRARY_ARRAYS_FILE = "environment_library.npz"
-LIBRARY_MANIFEST_FILE = "environment_library.toml"
+# The on-disk pair (PSEUDOCODE §11.3). The two names are SPELLED in the
+# dependency-free deploy module and imported here, not the other way
+# round, so `prepare` and `submit` can ask "is the library there?"
+# without loading numpy and the descriptor engine (ARCHITECTURE §4.1,
+# the login-node import rule). Re-exported under the same names so
+# every reader of this module sees them where the library lives.
+from sabsim.deploy.library_files import (
+    LIBRARY_ARRAYS_FILE,
+    LIBRARY_MANIFEST_FILE,
+)
 
 # Which Collection-1 families are CATALOGED as undamaged environments,
 # which one is the disorder SELF-CHECK, and which are deliberately left

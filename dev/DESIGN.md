@@ -4699,6 +4699,18 @@ regenerated from those. Each deliverable records which run of the job
 produced it (the resolved scratch path and the scheduler's job id), so
 a manifest always names its bytes (§1.6, `ARCHITECTURE.md` §4.2).
 
+A third kind of file is neither: the scheduler's own log of each
+run — the `<script>-<job id>.out` / `.err` pair sbatch writes from
+the whole script's stdout and stderr. It is small but it is
+evidence of a run, not a deliverable of the pair, and every
+submission leaves one pair behind, so after a few reruns the pairs
+outnumber everything else in the project folder. They go into one
+`slurmlog/` folder of the project (2026-11-09), still named by
+script and job id. `sabsim prepare` makes that folder and `sabsim
+submit` re-makes it before each chain, because sbatch does not
+create a missing log folder: a job whose folder is gone dies in its
+first second and leaves no log to say why.
+
 **A rerun never overwrites.** Submitting the same job again gives its
 work a fresh subfolder of the job's intermediate folder, named by the
 scheduler's job id (`run-<job id>/`; a dated name when no scheduler is
@@ -5222,6 +5234,42 @@ with it. The bootstrap's VASP labelling array (§4.8) is NOT covered:
 it is a different chain with a different script, written by `sabsim
 bootstrap label`, and that command still prints the one `sbatch` line
 to type.
+
+### 10.13 `check-environment` — the import paid on purpose (2026-11-09)
+
+The login-node commands — `setup`, `catalog list`, `init`, `prepare`,
+`submit` — import no engine or science module (`ARCHITECTURE.md`
+§4.1): they answer in seconds whatever the shared filesystem is
+doing, and what they check on the login node are FILES — the roots,
+the walltime, the libraries, the interpreter on `PATH`. The price is
+that an environment that is BROKEN — numpy missing from the conda
+environment, a package that no longer imports after an update, the
+deepmd bundle's `lmp` gone — is found not by `prepare` but by the
+first queued job, in its first second, hours later, with the error in
+`slurmlog/`. `check-environment` is the opt-in answer: one command
+that imports, deliberately, what the jobs will import, and says what
+it found.
+
+**What it checks, in order, stopping at nothing:** that `python` on
+`PATH` is this install's own interpreter (the same test `submit`
+makes, §10.12); that each package the pair jobs need — numpy, scipy,
+ASE, pymatgen — imports, reporting its version and the seconds the
+import took, so a slow filesystem shows as a number rather than as a
+hang; that the three location roots resolve (§10.5); and, when a
+deployment rc is in reach (the one `prepare` would read), that the
+cascade engine its prep block names (`SABSIM_CASCADE_ENGINE_PREFIX`)
+holds a `bin/lmp`. Each finding is one line, PASS or FAIL with the
+detail, and the exit status is non-zero if any failed. It is run by
+hand — when something is suspected, or after the environment has
+been changed — never silently by `prepare` or `submit`, which would
+put the minutes back into every command.
+
+**Why opt-in and not hidden:** a check that imports the stack costs
+exactly what the rule saves; a person who runs it has chosen to wait,
+and the timings are part of the answer. **Not covered:** the bond
+job's in-process LAMMPS binding and `mpi4py`, which load under the
+bond usage block's module and venv (§10.5, `ARCHITECTURE.md` §4.4),
+not under the login shell's — a check of those belongs in a job.
 
 ## 11. Resuming an interrupted run
 
