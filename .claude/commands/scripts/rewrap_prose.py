@@ -243,6 +243,29 @@ def find_inline_marker(line, syntax):
     return -1
 
 
+# Comments that are instructions to a tool rather than
+# prose for a reader.  A directive is never the first line
+# of a paragraph: its exact text, alone at the end of its
+# code line, is what the tool looks for.
+_DIRECTIVE_COMMENT_RE = re.compile(
+    r'^(noqa\b|type:|pragma:|pylint:|fmt:|isort:|'
+    r'mypy:|pyright:|nosec\b)')
+
+
+def is_directive_comment(text):
+    """True when the payload TEXT of an inline comment is
+    a tool directive (`noqa: BLE001`, `type: ignore`,
+    `pragma: no cover`, and the like) and not prose."""
+    return bool(_DIRECTIVE_COMMENT_RE.match(text.strip()))
+
+
+def comment_column(line):
+    """Return the 0-based column of the comment character
+    on a pure comment LINE, which is the width of its
+    leading whitespace."""
+    return len(line) - len(line.lstrip())
+
+
 def parse_inline(line, marker_idx, syntax):
     """Split a code+comment line at MARKER_IDX into
     (prefix, text).  The prefix includes the code portion
@@ -309,15 +332,27 @@ def find_comment_paragraphs(lines, syntax,
         # --- Pattern A: inline comment + continuation ---
         marker = find_inline_marker(line, syntax)
         if marker >= 0:
-            first_pf, _ = parse_inline(
+            first_pf, first_text = parse_inline(
                 line, marker, syntax)
 
+            # The lines below continue this inline comment
+            # only when their comment character stands in
+            # the SAME column as the inline one, and only
+            # when the inline comment is prose.  A comment
+            # block at the code's own indentation is a
+            # separate paragraph about the code beneath it;
+            # joining the two once moved the words of that
+            # paragraph up behind a `# noqa` directive.
             if (i + 1 < n
                     and not in_skip(i + 1)
                     and is_pure_comment(
                         lines[i + 1], syntax)
                     and not should_skip(
-                        lines[i + 1], syntax)):
+                        lines[i + 1], syntax)
+                    and comment_column(
+                        lines[i + 1]) == marker
+                    and not is_directive_comment(
+                        first_text)):
                 cont_pf, _ = parse_comment(
                     lines[i + 1], syntax)
                 start = i
@@ -701,6 +736,50 @@ def find_docstring_paragraphs(lines, open_line,
 # Word extraction
 # ============================================================
 
+# Longest inline literal, in characters, that is kept on
+# one line.  A longer one is left to break at its spaces,
+# because an unbreakable word of that size would push its
+# line past the limit.
+MAX_LITERAL_SPAN = 40
+
+
+def join_literal_spans(words):
+    """Rejoin the pieces of an inline literal that
+    contains spaces, so that the reflow engine treats the
+    whole literal as ONE word and never breaks a line
+    inside it.
+
+    A literal is text between a pair of double backquotes,
+    the reStructuredText form used in Python docstrings:
+    splitting on whitespace turns ``"key = "`` into three
+    words, and a line break between them changes what the
+    literal says.  A word holding an odd number of double
+    backquotes opens a span; the next such word closes it.
+    A span that never closes, or that is longer than
+    MAX_LITERAL_SPAN characters, is left as it was."""
+    result = []
+    pending = None
+    for word in words:
+        odd = word.count('``') % 2 == 1
+        if pending is None:
+            if odd:
+                pending = [word]
+            else:
+                result.append(word)
+            continue
+        pending.append(word)
+        if odd:
+            joined = ' '.join(pending)
+            if len(joined) <= MAX_LITERAL_SPAN:
+                result.append(joined)
+            else:
+                result.extend(pending)
+            pending = None
+    if pending:
+        result.extend(pending)
+    return result
+
+
 def extract_words_comment(block, syntax):
     """Pull every word out of a comment-block paragraph.
     The first line may be either an inline comment on a
@@ -718,7 +797,7 @@ def extract_words_comment(block, syntax):
         else:
             _, text = parse_comment(line, syntax)
         words.extend(text.split())
-    return words
+    return join_literal_spans(words)
 
 
 def extract_words_plain(block):
@@ -729,7 +808,7 @@ def extract_words_plain(block):
     words = []
     for line in block:
         words.extend(line.split())
-    return words
+    return join_literal_spans(words)
 
 
 # ============================================================

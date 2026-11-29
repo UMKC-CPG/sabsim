@@ -7,9 +7,16 @@
 > **Status:** written 2026-11-29, at the end of SABSIM's move to the
 > split layout. It is the material for task CL13: each item is a
 > change proposed to the group's project template (`MIGRATING.md`,
-> its `CLAUDE.md`, its commands, or its helper scripts). Nothing here
-> has been applied to the template yet. Imago's migration recorded
-> three lessons of its own (its task CL11); they are not repeated.
+> its `CLAUDE.md`, its commands, or its helper scripts). Imago's
+> migration recorded three lessons of its own (its task CL11); they
+> are not repeated.
+>
+> **Applied 2026-11-29.** All fifteen are now in the template: items
+> 1 to 4, 9, 11 and 13 in `MIGRATING.md`; 5 to 8 in its task index,
+> its split archive and `/refine`; 10 and 12 in its PSEUDOCODE index
+> and `dev/README.md`; 14 and 15 as fixes to `rewrap_prose.py`, which
+> this repository's copy also carries. The template as it stood
+> before is beside it, as `claude_template.bak.20261129`.
 
 Each item says what happened here, and then what the template could
 say or do so that the next project does not meet it unprepared.
