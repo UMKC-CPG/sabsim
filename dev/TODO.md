@@ -81,6 +81,9 @@ number there: `grep -rohE '^- \[.\] D[0-9]+' dev/todo/`.
 above"): entries move to the archive, and a position does not
 survive the move.
 
+**Cite a section and a date, not a person.** A reader can check
+"DESIGN §3.4, revised 2026-08-28"; nobody can check who said so.
+
 **An entry is not a journal.** When part of an entry is finished,
 say so in a line and keep what remains; do not accumulate the dated
 record of each step inside an open entry. That record belongs in

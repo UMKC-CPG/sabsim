@@ -4,7 +4,7 @@
 > archive of resolved tasks.
 
 <!-- An entry whose open remainder was distilled leaves its former
-text here, unchanged, under its tag. The entry itself is still open
+text here under its tag, unchanged but for CL10. The entry itself is still open
 in its list. Each history is the entry as it stood on 2026-11-29. -->
 
 - **A35 — history.**
@@ -429,7 +429,7 @@ in its list. Each history is the entry as it stood on 2026-11-29. -->
       already removes via `derive_lattices` but the t12/t14/t15
       harnesses skipped; the one-time box-relax is the demonstrated fix
       (see the §5.6 lateral-stress item below). THICKNESS
-      AS A STRESS LEVER (Paul, 2026-08-21, capture-not-act): thickness
+      AS A STRESS LEVER (2026-08-21, capture-not-act): thickness
       enters the stiffness weight, so thickening the STIFFER slab moves
       strain onto the softer one and lowers PEAK stress — but that
       optimizes a DIFFERENT objective (min-peak or equal stress) than
@@ -652,7 +652,7 @@ in its list. Each history is the entry as it stood on 2026-11-29. -->
       monkeypatch copied across t11/t13/t15 is the tell that the oxide
       gate (per-material refs + per-wafer species key) is the missing
       src/ piece.
-      OXIDE GATE DONE 2026-08-21 (Phase-3 item 6, A1+B1 per Paul): the
+      OXIDE GATE DONE 2026-08-21 (Phase-3 item 6, options A1+B1): the
       §3.5 gate keys each wafer by its DECLARED species set, not the
       pair's global type map (`gate_healed_surfaces`, `press_pull.py`).
       `Slab.species` recorded at activation (half type_map minus

@@ -16,7 +16,7 @@ foundations, interaction rules. -->
       a work of separation of the wrong sign that failed no test (C12
       history). Opened 2026-11-29 by CL9.
 
-- [ ] D1. **Retire the walking-skeleton residue (Paul, 2026-08-28).** The
+- [ ] D1. **Retire the walking-skeleton residue (2026-08-28).** The
       walking skeleton has become a walking person, and some one-off
       scaffolding from the skeleton period is still on the path every
       run takes. Each item names its level; the first two are the
@@ -35,7 +35,7 @@ foundations, interaction rules. -->
       activate_one_half` gates the healed half; `press_and_bond` is
       cell relax -> press -> hold; the scissors, the wide-gap branch and
       the bond-side heal are deleted).
-      (3) [DESIGN → CODE] DONE 2026-08-28 (Paul): the four numbers that
+      (3) [DESIGN → CODE] DONE 2026-08-28: the four numbers that
       lived only in `RunControl` are study knobs — `control_interval`
       (was `chunk_steps` 1000), `press_time_budget` (was the press's
       `max_chunks` 500), `contact_stress_window` (was `stress_window`
@@ -64,7 +64,7 @@ foundations, interaction rules. -->
       opened 2026-07-31). The word is overloaded: §1.1/§2.1 and
       `spec/records.py` use "member" for a study-level MATERIAL PAIR,
       while §4.4 uses it for a COMMITTEE member (one of the `n_models`
-      MLIPs). Preference (Paul, 2026-07-31): RESERVE "member" for
+      MLIPs). Preference (2026-07-31): RESERVE "member" for
       committee members — matching §4.4's existing usage — and rename the
       material-pair sense to "material pair" (or similar) across
       DESIGN / PSEUDOCODE / `records.py` / the spec schema / tests. A
@@ -226,7 +226,7 @@ foundations, interaction rules. -->
       STRUCTURAL 1b follow-on (descriptor/r_cut, `n_models`, loss
       schedule, `Escut`/`Fscut`, UDD weight, committee-sigma convergence
       threshold, seed-set composition), so not duplicated here.
-      Amended 2026-08-28 (Paul): `seed_committee` (§11.2) is retired —
+      Amended 2026-08-28: `seed_committee` (§11.2) is retired —
       the section is now `build_collection1`, §11.1 runs generate ->
       label -> train -> refine on the universal foundation MLIP, and the
       Collection 2 families are keyed on the press stage ledger (§9.3
@@ -266,7 +266,7 @@ foundations, interaction rules. -->
       as a later close-range refinement of the `hybrid/overlay` splice
       (deepmd `dp_zbl_model`). Items (5) "validate a non-silicon classical
       candidate" and (6) "the DFT melt-quench last resort" are MOOT
-      (Paul, 2026-08-28): there are no fallbacks. DESIGN §4.7 was
+      (2026-08-28): there are no fallbacks. DESIGN §4.7 was
       rewritten 2026-08-28 as ONE universal generator, named by the
       study file and checked against a supported-model TABLE in code
       (one row today, DPA-3.1-3M). CODE DONE 2026-08-28: `cascade_
@@ -275,8 +275,8 @@ foundations, interaction rules. -->
       resolvers look the study file's / recipe's model name up in that
       table, so a second universal model is a new row, not a resolver
       edit.
-- [ ] D18. **Re-anneal + gate re-architecture (DECIDED 2026-08-08, Paul; flow
-      note "RESOLVED 2026-08-08"). REVERSED 2026-08-28 (Paul): the heal
+- [ ] D18. **Re-anneal + gate re-architecture (DECIDED 2026-08-08; flow
+      note "RESOLVED 2026-08-08"). REVERSED 2026-08-28: the heal
       and the §3.5 gate move BACK into the activation stage, per half,
       at the end of each cascade session (anneal then minimize under the
       same universal model), and the gate halts BEFORE assembly. The
@@ -492,7 +492,7 @@ foundations, interaction rules. -->
       archive, "D34 — history".
 - [ ] D35. **Cell geometry is defined by the universal MLIP, never
       re-derived under the trained committee — self-consistency loop
-      left open (noted 2026-08-21, Paul; fine for now).** With the
+      left open (noted 2026-08-21; fine for now).** With the
       universal foundation model as the bootstrap generator, the whole
       cell construction runs on ITS energetics: the derived lattices
       (§2.2 bulk relax), the elastic constants behind the strain split
@@ -507,8 +507,8 @@ foundations, interaction rules. -->
       the geometry (and thus the training configs) shifts enough to
       warrant an outer iteration.
 - [ ] D36. **Lateral stress accommodation during the press — §5.6 needs a
-      recorded exception (review 2026-08-21; Paul approved the
-      direction).** Pressing the SiO2/LiNbO3 pair detonates: the
+      recorded exception (review 2026-08-21; direction approved).**
+      Pressing the SiO2/LiNbO3 pair detonates: the
       assembled cell carries large residual stress (frame-0 probes, up to
       ~24 GPa for a CIF-built cell), the fixed-box press (§5.6) traps
       it, and the interface rebounds and disintegrates between press
@@ -597,7 +597,7 @@ foundations, interaction rules. -->
       gate depth threshold on PHYSICS — replacing the study file's
       `[protocol.activation] required_activated_depth` (7 Å in the
       production template; moved there from the `share/activation/`
-      reference on 2026-08-28, Paul: a study's depth requirement is a
+      reference on 2026-08-28: a study's depth requirement is a
       study choice, not a material fact — LEDGER T-33 halted a 50 eV
       demo on the production value) — and is the cheapest cell that
       still gives the converged bond (the §3.6 three-way slab<->energy<->DFT

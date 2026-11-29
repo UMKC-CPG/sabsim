@@ -3,7 +3,7 @@
 > **Parent:** [`../archive.md`](../archive.md) — index of the
 > archive of resolved tasks.
 
-- [x] C2. **Three small wins landed 2026-08-26 (Paul's direction).** (1) The
+- [x] C2. **Three small wins landed 2026-08-26.** (1) The
       force models are named in the study file's `[potential]` block
       (`universal_model`, `universal_weights`, `production_weights`,
       `allow_unvalidated`); the environment variables

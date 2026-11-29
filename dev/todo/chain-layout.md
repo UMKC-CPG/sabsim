@@ -11,12 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL10. Replace citations of a person with citations of a
-  section. Twenty-eight lines in the chain sections and the task
-  lists give a person's name as the source of a decision. A reader
-  can check a section and a date, not a conversation: cite the
-  section that records the decision and keep the date.
-
 - [ ] CL11. Give each working note the non-chain preamble that
   `dev/README.md` asks for. Of the nine notes only
   `notes/prior-art.md` says in its header that it is not a level of

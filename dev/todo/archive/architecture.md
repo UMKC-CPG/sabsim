@@ -61,7 +61,7 @@
       the entry's recipe, the reference check refuses one the face
       does not have, and a library cut differently is warned about.
 
-- [x] A5. **Materials catalog** (Paul, 2026-09-23; ARCHITECTURE §1,
+- [x] A5. **Materials catalog** (2026-09-23; ARCHITECTURE §1,
       DESIGN §10.9/§10.11, PSEUDOCODE §14.7/§14.9). `share/catalog/
       <formula>_<phase>_<face>/` = material.toml + CIF + recipe.toml;
       `sabsim catalog list [formula]`, `sabsim catalog add`; `init`
@@ -72,7 +72,7 @@
       upstream fetch; the CIF file is the handoff.
 
 - [x] A6. **Pull zones carved from the restored atoms, not the assembly**
-      (Paul's stale-`built` question, 2026-09-23; DESIGN §5.4,
+      (the stale-`built` question, 2026-09-23; DESIGN §5.4,
       PSEUDOCODE §9.2/§9.5/§13, LEDGER T-41). The si_si bond
       16873514 timed out because the pull's top grip, carved from the
       assembly's z-ranges after the press had moved the wafer 4.9 A,
@@ -82,7 +82,7 @@
       cell is solved, or si_si after its libraries are rebuilt).
 
 - [x] A8. **`sabsim setup`, `init --materials`, library builds from
-      `prepare`, melt verification** (Paul, 2026-09-10; DESIGN §10.2,
+      `prepare`, melt verification** (2026-09-10; DESIGN §10.2,
       §10.9, §10.10, §4.8 family 3; PSEUDOCODE §14.4, §14.7, §14.8,
       §11.1). `setup` checks clone/conda/venv/share/engine/scratch and
       writes `.sabsim/sabsimrc` from the template (never overwrites;
@@ -100,8 +100,8 @@
       path, so a `run-<id>` layout there needs a "latest" pointer.
       OPEN: the silica recipe's melt settings, from LEDGER T-43.
 
-- [x] A9. **`sabsim init` — the §1.4 generator as a command** (Paul,
-      2026-09-07; `DESIGN.md` §10.9, `PSEUDOCODE.md` §14.7,
+- [x] A9. **`sabsim init` — the §1.4 generator as a command**
+      (2026-09-07; `DESIGN.md` §10.9, `PSEUDOCODE.md` §14.7,
       `ARCHITECTURE.md` §1). Writes a project folder from
       `share/templates/` (project file, rc, four stage folders, a
       per-material recipe from `share/templates/recipes/<label>.toml`
@@ -113,7 +113,7 @@
       still says "copy an existing one").
 
 - [x] A13. **RESOLVED — the OpenMPI-5 sysadmin request is NOT needed**
-      (2026-07-31). Paul's contingency idea. The fabric test (job 15551674)
+      (2026-07-31). A contingency idea. The fabric test (job 15551674)
       showed conda OpenMPI 5.0.10 + UCX ALREADY drives this cluster's
       InfiniBand fabric at ~12 GB/s (UCX picks `rc_mlx5`) — a site-compiled
       OpenMPI 5 would buy nothing. And the op_pt collision fear is moot: the
@@ -206,7 +206,7 @@
       universal foundation MLIP (+ ZBL for the cascade): no analytic
       potential and no seed committee appear anywhere in the loop, and
       the BKS / Vashishta / Stillinger-Weber language in the paragraph
-      above is history. (2026-08-28, Paul) There is NO fallback
+      above is history. (2026-08-28) There is NO fallback
       generator of any kind — the DFT melt-quench "last resort" is
       struck too; a material the named universal model cannot describe
       is one SABSIM does not yet cover, and the answer is a new row in

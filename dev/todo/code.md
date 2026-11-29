@@ -41,7 +41,7 @@
       50 eV demo chain in a FRESH job folder with dumps, LEDGER entry.
       STATUS 2026-08-29: (a)-(i) built (400 green); (j) T-38 built the
       library, T-39 halted at validation — one study-wide library
-      cannot serve a dissimilar pair — and Paul's decision REPLACED
+      cannot serve a dissimilar pair — and the decision that followed REPLACED
       (e)'s `environment_library` knob: the library lives PER WAFER at
       `<study>/<material label>/environment_library.toml` (ARCH §1,
       DESIGN §1.2), the validator checks only the members being run,
@@ -74,7 +74,7 @@
   rebuild). Add a per-family "reuse the frames on disk if the family's
   recipe entry is unchanged" step (keyed by a hash of that entry), so a
   descriptor-only change re-describes and a warm-only change re-runs
-  the warm family alone. Paul asked 2026-08-29.
+  the warm family alone. Asked 2026-08-29.
 
 - [ ] C5. **Dead code: `_reanneal_force_model` has no callers.**
       `pipeline/live_stages.py:677` still defines the gentle re-anneal's
@@ -157,7 +157,7 @@
       beta-cristobalite is cubic and lattice-matches silicon far better,
       which is presumably why it was named. Either obtain the
       cristobalite file or re-point the member and record WHY the
-      lattice match got worse. CIF LEAD (Paul, 2026-08-21): we ran Si,
+      lattice match got worse. CIF LEAD (2026-08-21): we ran Si,
       SiO2, and LiNbO3, so CIFs for all three should exist — worst
       case, produce them from the `.skl` files under `~/olcao/jobs/` or
       `~/imago/jobs/`. Shipped today: Si diamond + `sio2_alpha_quartz.
@@ -310,7 +310,7 @@
       per-pair COMMITTEE (still never does cascades — STRUCTURAL 1b's
       rationale is intact for it). ARCH §2.3 + DESIGN §3.3/§4.8 +
       PSEUDOCODE §10.2 edit together; VISION is unaffected.
-      DOC-CHAIN PROPAGATION DONE 2026-08-21 (Paul blessed the framing):
+      DOC-CHAIN PROPAGATION DONE 2026-08-21 (framing approved):
       item (3) landed — ARCH §2.3 (4 spots), DESIGN §3.3/§4.5/§4.8, and
       PSEUDOCODE §10.2/§11 now state universal foundation MLIP + ZBL is
       the cascade primary (classical + ZBL the fallback), the universal
@@ -328,7 +328,7 @@
       UPDATE 2026-08-28: the "classical + ZBL the fallback" wording that
       the 2026-08-21 propagation left in place is now GONE from ARCH
       §2.1/§2.3/§5, DESIGN §2.2/§2.6/§3.3/§3.6/§4.5/§4.7/§4.8/§5/§7.4 and
-      PSEUDOCODE §1/§10.2/§11/§12 (Paul: no fallbacks of any kind), and
+      PSEUDOCODE §1/§10.2/§11/§12 (no fallbacks of any kind), and
       §11.2's "seed committee" is retired in favour of
       `build_collection1`. The CODE-side cosmetics (1), (2), (4), (5)
       remain; (1) is overtaken by the heal returning to activate.
@@ -378,7 +378,7 @@
       16370749/50/51) all failed coordination (0.76-0.94, never in
       band) at every energy. So the §4.7-rung-4 trigger to flip
       `UNIVERSAL_CASCADE_MODEL.validated=True` is NOT met. OPEN
-      QUESTION (Paul's call): is the universal cascade genuinely
+      QUESTION (to be decided): is the universal cascade genuinely
       driving Si into a densely over-coordinated disordered state, or
       is the coordination reference/band in `share/activation/Si.toml`
       mis-set (a documented stand-in)? Decide before the flip. These

@@ -24,7 +24,7 @@
       when propagating the ratio's uncertainty, since assuming
       independence would throw away the very cancellation that makes the
       ratio worth testing (`VISION.md` goal 4 and principle 5).
-      UPDATE 2026-08-30 (Paul): the reference pair is NOT part of the
+      UPDATE 2026-08-30: the reference pair is NOT part of the
       same run any more. Each wafer pair is its own PROJECT FOLDER
       (`ARCHITECTURE.md` §1), the person runs the reference as a second
       project, and forms the ratio themselves; SABSIM reports each

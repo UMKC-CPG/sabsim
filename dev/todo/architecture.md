@@ -29,7 +29,7 @@
       (project template comment) is now live. (c) `jobs/si_si`
       libraries predate the whitened ruler and must be rebuilt.
 - [ ] A10. **Project-folder convention — code migration** (decided
-      2026-08-30, Paul; documented top-down in `ARCHITECTURE.md` §1/§4.3,
+      2026-08-30; documented top-down in `ARCHITECTURE.md` §1/§4.3,
       `DESIGN.md` §1.1/§10, `PSEUDOCODE.md` §2/§14). One wafer pair per
       project folder; no study, no members, no relations, no `--only`;
       four stage folders `prep_surf1_<a>/ prep_surf2_<b>/ bond_<a>_<b>/
@@ -78,7 +78,7 @@
       SUBSUMES the multi-node and engine-acquisition items (A14, A15). Recorded
       in `ARCHITECTURE.md` §4.1.
 - [ ] A12. **Restore the trimmed LAMMPS packages when a study needs them**
-      (2026-07-31, Paul flagged). The first conda-toolchain build
+      (flagged 2026-07-31). The first conda-toolchain build
       (`install/build_lammps.sh`) cut `ML-HDNNP`/`DOWNLOAD_N2P2`,
       `VORONOI`/`DOWNLOAD_VORO`, and `WITH_PNG`/`WITH_CURL` to isolate a
       clean core build. None are on the v1 SW/ZBL + deepmd path, but

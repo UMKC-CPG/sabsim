@@ -1,10 +1,12 @@
 
 
-- [x] CL9. Decide whether DESIGN gets a notation section. The
-  template's DESIGN index fixes symbols, units and sign conventions
-  once for all sections; here each section defines its own. If
-  one is wanted, collect the definitions already in sections 2, 5
-  and 6 rather than writing new ones.
-  DECIDED 2026-11-29: no notation section. The DESIGN index lists
-  where the shared terms are defined, and D57 tracks the one gap,
-  the sign of force and stress.
+- [x] CL10. Replace citations of a person with citations of a
+  section. Twenty-eight lines in the chain sections and the task
+  lists give a person's name as the source of a decision. A reader
+  can check a section and a date, not a conversation: cite the
+  section that records the decision and keep the date.
+  DONE 2026-11-29: the 28 citations were all in the task lists and
+  the archive, none in a chain section. Each lost the name and
+  kept its date; the sections they cite were already named beside
+  them. Working notes and `install/tests/LEDGER.md` are records,
+  not specification, and were left as written.
