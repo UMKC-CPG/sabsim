@@ -90,10 +90,10 @@ from the index and descend; never read a whole directory.
   section each one implements.
 - **CODE work:** read the relevant files in `src/`, the pseudocode
   section that governs them, and its design section (the "Design"
-  column of `dev/PSEUDOCODE.md`). The index has no "Governs" column
-  yet, so find the section by searching `dev/pseudocode/` for the
-  routine names in the file.
-  If no section names those routines, say so — that is the
+  column of `dev/PSEUDOCODE.md`). Find the governing section in the
+  "Governs" list of that index, which names the source files each
+  section specifies.
+  If no section claims those files, say so — that is the
   chain gate in `CLAUDE.md`, and the pseudocode must be written
   before the code is touched.
 - **Campaign work:** read the campaign's list under `dev/todo/` and

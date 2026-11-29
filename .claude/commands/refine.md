@@ -37,6 +37,10 @@ rule"). Before anything else, verify, for each index at every depth:
   an entry that has since been repaired, so it can be removed, but do
   not report the irregularities themselves again: they are known and
   each has a task in `dev/todo/chain-layout.md`.
+- The "Governs" list of `dev/PSEUDOCODE.md` names source files that
+  still exist at those paths, and every file under `src/sabsim/`
+  other than an `__init__.py` or `__main__.py` appears in it, under
+  a section or among the files no section claims.
 - The top of `dev/` holds only the four chain documents, `TODO.md`,
   and `README.md`. Report any other file there as misplaced.
 

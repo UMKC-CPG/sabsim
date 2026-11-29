@@ -86,16 +86,73 @@ control flow that threads all of them together.
 <!-- Add a row AND its link line here in the SAME edit that creates
      the file. Numbers are never reused. -->
 
+## Governs
+
+The source files each section specifies, as paths under
+`src/sabsim/`. This is what lets the gate be answered from a source
+file upward: find the file here, and the section that governs it is
+the one to read, and to change first. A file appears under every
+section that specifies part of it. The list was filled from the
+sections each source file cites and from the routines each section
+defines; where neither gave an answer the entry says `unknown`.
+
+- **1** — `pipeline/sequencer.py`, `pipeline/contracts.py`,
+  `pipeline/exec_artifacts.py`
+- **2** — `spec/records.py`, `spec/loader.py`, `spec/references.py`
+- **3** — `pipeline/exec_artifacts.py`
+- **4** — `pipeline/measures.py`
+- **5** — `pipeline/sequencer.py`, `pipeline/exec_artifacts.py`
+- **6** — `pipeline/skeleton_stages.py`
+- **7** — `structure/slab_builder.py`,
+  `structure/amorphized_assembly.py`, `structure/wafer_tags.py`,
+  `driver/bulk_relax.py`, `driver/biaxial_stiffness.py`,
+  `pipeline/live_stages.py`
+- **8** — `unknown`. None of the fourteen routines this section
+  defines exists under its name in `src/`. The analyzer stage runs
+  today as `run_analyzer_live` in `pipeline/live_stages.py`, on the
+  reductions in `driver/analysis.py`.
+- **9** — `driver/press_pull.py`, `driver/analysis.py`,
+  `driver/commands.py`, `driver/engine.py`,
+  `driver/lammps_engine.py`, `pipeline/live_stages.py`
+- **10** — `driver/cascade.py`, `driver/cascade_potential.py`,
+  `driver/activation_gate.py`, `driver/environment_library.py`,
+  `driver/descriptors.py`, `driver/commands.py`,
+  `pipeline/activation_adapter.py`, `pipeline/live_stages.py`
+- **11** — `bootstrap/recipe.py`, `bootstrap/collection1.py`,
+  `bootstrap/label.py`, `bootstrap/harvest.py`,
+  `bootstrap/subcell.py`, `bootstrap/command.py`,
+  `deploy/library_files.py`, `driver/environment_library.py`,
+  `driver/descriptors.py`
+- **12** — none yet. Step 8 is mocked by `run_characterization` in
+  `pipeline/skeleton_stages.py`; none of this section is built.
+- **13** — `driver/resume.py`, `driver/press_pull.py`,
+  `driver/lammps_engine.py`, `pipeline/live_stages.py`
+- **14** — `cli.py`, `catalog.py`, `catalog_recipe.py`,
+  `deploy/check_environment.py`, `deploy/config.py`,
+  `deploy/init_project.py`, `deploy/prepare.py`,
+  `deploy/project_file.py`, `deploy/registry.py`, `deploy/roots.py`,
+  `deploy/scratch.py`, `deploy/setup_install.py`, `deploy/submit.py`,
+  `pipeline/pair_jobs.py`, `pipeline/handoff.py`
+
+**No section claims** `driver/cascade_subprocess.py` (the
+out-of-process cascade engine) or `pipeline/run_options.py` (the
+trajectory-dump options). Each needs a section, or a paragraph in
+one, before it is next changed. The package `__init__.py` files and
+`__main__.py` hold no logic and are not listed.
+
+<!-- Keep this list current when code moves: add a new source file
+     here in the SAME edit that creates it. -->
+
 ## Irregularities carried from the single-file document
 
 These are recorded so that a reader is not misled by them, and each
 has a task in `todo/chain-layout.md`. None is to be repaired in
 passing.
 
-- **No "Governs" column yet.** No section names the source files it
-  specifies, so the gate cannot yet be answered from a source file
-  upward. Until the column exists, find the governing section by
-  searching `dev/pseudocode/` for the routine names in the file.
+- **"Governs" is a list, not a column.** The source paths are too
+  long for a table row of 80 characters, so they stand in a section
+  of their own below the table. The section files themselves still
+  do not name the source files they specify.
 - **Section numbers do not track DESIGN.** Sections 1 to 6 are the
   first, walking-skeleton pass and sections 7 to 14 the depth passes,
   in the order they were written; the "Design" column above is the

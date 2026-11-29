@@ -17,9 +17,8 @@ CODE, or non-chain (notes, figures, tooling, ledgers).
 **Step 2: Chain gate check**
 
 For every changed file under `src/`, name the `dev/pseudocode/`
-section that governs it. The index has no "Governs" column yet, so
-find it by searching `dev/pseudocode/` for the names of the routines
-that changed. If a source change
+section that governs it, found in the "Governs" list of
+`dev/PSEUDOCODE.md`. If a source change
 has no governing section, or the section does not actually describe
 the change, stop and report it: this is the gate described in
 `CLAUDE.md`, and a commit is exactly the wrong moment to quietly

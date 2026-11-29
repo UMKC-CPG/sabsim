@@ -19,7 +19,7 @@
   ruling on whether a comment-only path repair may pass the
   pseudocode gate.
 
-- [ ] CL2. Add a "Governs" column to the PSEUDOCODE index, naming the
+- [x] CL2. Add a "Governs" column to the PSEUDOCODE index, naming the
   source files each section specifies. No section names its files
   today, so fill the column from the routine names each section
   defines and where `src/sabsim/` defines them; write `unknown`
