@@ -12,7 +12,10 @@
 > in the same edit.
 
 - [ ] CL13. Carry what this migration taught back to the project
-  template (`MIGRATING.md`): a document's old preamble may be too
-  specific to distill and is better carried whole into the index;
-  and a project may lack the template's reflow scripts, which the
-  template's `/bigcommit` assumes.
+  template. The fifteen lessons are written out, each with a
+  proposed change, in
+  `notes/layout-migration/lessons-for-the-template.md`. They cover
+  `MIGRATING.md`, the task list, the PSEUDOCODE index, and two
+  faults in `rewrap_prose.py`. What is left is to apply them to the
+  template itself, which lives outside this repository and needs
+  its owner's say-so.

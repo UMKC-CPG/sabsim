@@ -126,7 +126,9 @@ them; the figure itself specifies nothing.
 `notes/layout-migration/` holds the cut lists that record exactly
 where each single-file document was cut when this layout was adopted.
 With `.claude/commands/scripts/split_document.py --verify` they let
-anyone confirm that a split moved text without changing it.
+anyone confirm that a split moved text without changing it. The same
+directory holds `lessons-for-the-template.md`, what the migration
+taught that the group's project template should take back.
 
 ## The other directories
 
