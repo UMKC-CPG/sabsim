@@ -1,0 +1,17 @@
+# Cut list for dev/todo/archive.md (as of commit a78b145) ->
+# dev/todo/archive/
+#
+# The archive passed 1,500 lines once the resolved entries and the
+# histories of distilled entries had moved into it, so it is split
+# along its own sections, one file per list.
+#
+# The head (the 13 lines above "From ARCHITECTURE") stayed in
+# archive.md, which became the index of the directory.
+
+head   archive.head.md
+14     archive/architecture.md
+442    archive/design.md
+655    archive/pseudocode.md
+726    archive/code.md
+928    archive/chain-layout.md
+976    archive/histories.md

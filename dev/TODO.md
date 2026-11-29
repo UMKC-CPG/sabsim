@@ -11,7 +11,7 @@ The layout rule that governs this file and its directory is stated
 once, in `README.md`. This is a work queue, not a level of the chain.
 
 To see what is open without reading the lists whole, search them for
-unticked boxes: `grep -n '^ *- \[ \]' dev/todo/*.md`. An entry
+unticked boxes: `grep -rn '^ *- \[ \]' dev/todo/`. An entry
 marked `- [~]` is partly done; its text says what remains.
 
 ## Lists by chain level
@@ -36,10 +36,10 @@ code base.
 
 ## Archive
 
-[`archive.md`](todo/archive.md) is where resolved items go. It holds
-them grouped by the list each was resolved in. Its last section,
-"Histories of entries still open", holds the former text of open
-entries that were distilled to what remains.
+[`archive.md`](todo/archive.md) is where resolved items go. It is an
+index over `todo/archive/`, with one file per list the entries were
+resolved in. One more file there, `histories.md`, holds the former
+text of open entries that were distilled to what remains.
 
 <!-- Add a row here in the SAME edit that creates the file. -->
 
@@ -75,7 +75,7 @@ an entry nobody can check against anything.
 chain documents, from commit messages, and from other entries. A new
 entry takes the number after the highest its tag has ever had, and
 the archive must be counted too, because a resolved entry keeps its
-number there: `grep -ohE '^- \[.\] D[0-9]+' dev/todo/*.md`.
+number there: `grep -rohE '^- \[.\] D[0-9]+' dev/todo/`.
 
 **Cite another entry by its tag,** never by its position ("the item
 above"): entries move to the archive, and a position does not
@@ -96,13 +96,13 @@ is ticked nobody reads it again. Move the detail up and leave the
 entry pointing at the section. See "Chain Discipline" in
 `../CLAUDE.md`.
 
-**Completed items move to `todo/archive.md`** with a `- [x]`, under
-the heading for the list they came from and with their text
+**Completed items move to `todo/archive/`** with a `- [x]`, into
+the file for the list they came from and with their text
 unchanged, so that a citation of an entry by its title still
 resolves. Moving them is what keeps each list short enough to read
 whole: a list that is half ticked boxes hides the half that matters.
 An entry marked `- [~]` stays in its list until it is finished.
 
 **A list that outgrows one file splits by topic.** `code.md` becomes
-an index over `code/`, with one file per subsystem. The archive
-splits the same way, by list or by year.
+an index over `code/`, with one file per subsystem. The archive is
+already split this way, by list.

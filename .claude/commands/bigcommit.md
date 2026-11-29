@@ -45,7 +45,7 @@ For each changed source file or document:
 - Check that the affected `dev/vision/`, `dev/architecture/`, and
   `dev/design/` sections still accurately describe the system.
 - Check that completed TODO items are marked `- [x]` and moved to
-  `dev/todo/archive.md`, under the heading for their list.
+  the file for their list under `dev/todo/archive/`.
 - Check that new design decisions are recorded in the appropriate
   document rather than only in the commit message.
 
