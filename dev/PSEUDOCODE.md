@@ -12,10 +12,11 @@
 > deep per-module algorithm, marking the place `[DEPTH-FIRST]`.
 > Sections 7 to 12 are the depth-first passes that followed, one per
 > module, each written behind its already-frozen contract; sections
-> 13 and 14 specify resuming a run and deployment. The
-> `[DEPTH-FIRST]` marks of pass 1 were left in place, and most do
-> not name the section that later filled them; the "Design" column
-> below is the map. Those in section 12 mark what waits on Imago.
+> 13 to 15 specify resuming a run, deployment, and the reporting
+> layer. The `[DEPTH-FIRST]` marks of pass 1 were left in place, and
+> most do not name the section that later filled them; the "Design"
+> column below is the map. Those in section 12 mark what waits on
+> Imago.
 >
 > The skeleton of sections 1 to 6 is the **Si/Si walking-skeleton
 > thread** (ARCHITECTURE §5.3, "Wave 0"): steps 1-2 skipped behind a
@@ -69,6 +70,7 @@ control flow that threads all of them together.
 | 12 | [Step-8 characterization — algorithms (step 8)][12] | 8 |
 | 13 | [Resuming an interrupted run — algorithms][13] | 11 |
 | 14 | [Deployment — preparing and running][14] | 10 |
+| 15 | [Run artifacts and reporting — algorithms][15] | 9 |
 
 [1]: pseudocode/01-tier-a-sequencer.md
 [2]: pseudocode/02-pair-project-specification.md
@@ -84,6 +86,7 @@ control flow that threads all of them together.
 [12]: pseudocode/12-step-8-characterization.md
 [13]: pseudocode/13-resuming-interrupted-run.md
 [14]: pseudocode/14-deployment.md
+[15]: pseudocode/15-run-artifacts-reporting.md
 
 <!-- Add a row AND its link line here in the SAME edit that creates
      the file. Numbers are never reused. -->
@@ -137,6 +140,8 @@ defines; where neither gave an answer the entry says `unknown`.
   `deploy/project_file.py`, `deploy/registry.py`, `deploy/roots.py`,
   `deploy/scratch.py`, `deploy/setup_install.py`, `deploy/submit.py`,
   `pipeline/pair_jobs.py`, `pipeline/handoff.py`
+- **15** — none yet. The reporting layer is not built (task D24);
+  §15.1 lists the existing files it will read from.
 
 Every source file is claimed by a section. The package
 `__init__.py` files and `__main__.py` hold no logic and are not
@@ -158,7 +163,7 @@ repair one in passing.
   of their own below the table. The section files themselves still
   do not name the source files they specify.
 - **Section numbers do not track DESIGN.** Sections 1 to 6 are the
-  first, walking-skeleton pass and sections 7 to 14 the depth passes,
+  first, walking-skeleton pass and sections 7 to 15 the later passes,
   in the order they were written; the "Design" column above is the
   only map between the two numberings.
 - **Each section file opens with its original heading,** "## 7."

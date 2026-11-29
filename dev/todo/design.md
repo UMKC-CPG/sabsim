@@ -6,6 +6,17 @@
 <!-- Tasks related to algorithms and data structures, mathematical
 foundations, interaction rules. -->
 
+- [ ] D58. **Settle the five questions PSEUDOCODE §15.6 lists, in
+      DESIGN §9.** The pseudocode for the reporting layer is written
+      (PSEUDOCODE §15, 2026-11-29) and took a provisional reading of
+      each: whether there is one summary per stage or per project;
+      whether the summary is JSON, as §9.1 names it, or TOML like
+      every other deliverable; whether the summary replaces
+      `measure_vector.toml` or points at it; how the four per-atom
+      dump columns of §9.3 are written; and whether a summary is
+      written when a gate halts the stage. D24 cannot be coded past
+      any of them until it is decided. Opened by `/refine`.
+
 - [ ] D57. **State the sign convention for force and stress in the
       chain.** The Engine contract says grip reactions are positive
       in tension (`driver/engine.py`), and LAMMPS pressure is positive
@@ -422,6 +433,9 @@ foundations, interaction rules. -->
       convenience. NOTE: §10.7 `label_activated_skin` (deferred in Phase 2)
       is now LOAD-BEARING — it is the per-atom `activated-skin` group value
       the dump colours by.
+      Governed by PSEUDOCODE §15 (written 2026-11-29), which also
+      lists what exists today to build on; D58 holds the questions
+      to settle first.
 - [ ] D26. **Run ONE Si/Si pair end to end for real — what is left of
       the four steps.** (1) The activation gate fails only on depth:
       the 2026-07-21 sweep (job 15124543) found no sputtering at 40 to
