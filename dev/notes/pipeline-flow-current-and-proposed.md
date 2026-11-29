@@ -35,7 +35,8 @@ PRESERVED, not shrunk to 37. Rejected pure-equality (would give 27 Å and
 invalidate the anchor) and gate-reference-depth (would couple the
 login-node build to per-material reference data). `build_halves` records
 the achieved bulk margin on the SharedCell note. Propagated to DESIGN §2.5
-(concrete floor wiring) + V1_VALUES (sizing knobs) + module docstring.
+(concrete floor wiring) + `v1-values.md` (sizing knobs) + module
+docstring.
 
 **§2.4 OUT-OF-PLANE RELAX — WIRED this session (post-Phase-B).** The gap
 was real: `tile_slab_to_shared_cell` applies only the in-plane strain

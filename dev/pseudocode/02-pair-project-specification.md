@@ -171,10 +171,10 @@ record NumericalKnobs:
     frame_budget:           integer   # max frames to step 8; §1.2 knob
 
 record EnsembleKnobs:
-    # TWO sampling axes, not one (V1_VALUES; DESIGN §6.6). The amorphized
-    # skin and the thermal state are independent sources of run-to-run
-    # spread, so each gets its own realization count; the §6.6 error bar
-    # is taken over their product.
+    # TWO sampling axes, not one (notes/v1-values.md; DESIGN §6.6). The
+    # amorphized skin and the thermal state are independent sources of
+    # run-to-run spread, so each gets its own realization count; the §6.6
+    # error bar is taken over their product.
     master_seed:         integer  # one master seed; every per-realization
                                   # seed is derived from it (DESIGN §1.2)
     amorphization_count: integer  # independent cascade realizations, i.e.

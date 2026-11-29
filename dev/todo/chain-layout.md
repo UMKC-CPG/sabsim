@@ -8,7 +8,7 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL1. Repair the nine comment lines under `src/` that still name
+- [x] CL1. Repair the nine comment lines under `src/` that still name
   `PRIOR_ART.md`: `src/sabsim/driver/commands.py` (5),
   `activation_gate.py` (2), `cascade.py` and `cascade_potential.py`.
   Comment text only; the record is now `dev/notes/prior-art.md`. In

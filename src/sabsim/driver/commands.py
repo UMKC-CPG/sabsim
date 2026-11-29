@@ -836,10 +836,10 @@ class CascadeGeometry:
     at the bottom that absorbs recoil so the slab does not drift), a
     Langevin thermostat BORDER just above it (the heat sink that drains
     the cascade at a physical rate — the piece prior art's frozen-base-only
-    design lacks, so its shock REFLECTS, `PRIOR_ART.md` §1.9), and the NVE
-    interior that is everything above the border up to the free surface.
-    The projectile is born ``spawn_height`` above the surface, in the open
-    ``p p f`` vacuum, and flies down onto it.
+    design lacks, so its shock REFLECTS, `dev/notes/prior-art.md` §1.9),
+    and the NVE interior that is everything above the border up to the
+    free surface. The projectile is born ``spawn_height`` above the
+    surface, in the open ``p p f`` vacuum, and flies down onto it.
     """
 
     frozen_base_thickness: float = 4.0   # Å: immobile bottom anchor depth
@@ -854,13 +854,13 @@ class CascadeGeometry:
 _PROJECTILE_SPAWN_HALF_THICKNESS = 1.0   # Å: half-depth of the spawn band
 
 # Adaptive-timestep bounds for the violent NVE cascade (DESIGN §3.3,
-# `PRIOR_ART.md` §1.9). ``fix dt/reset`` shrinks the step so no atom moves
-# more than a small fraction of an ångström per step — a fast recoil at a
-# fixed step can jump straight THROUGH the steep ZBL wall into an overlap.
-# The MAX step is the spec's cascade_timestep; the MIN and the max-move are
-# documented stand-ins, and the fix is REMOVED for the thermostatted
-# relaxation (an adaptive step destabilises Nose-Hoover). Pinning these is
-# a §4.7 follow-on.
+# `dev/notes/prior-art.md` §1.9). ``fix dt/reset`` shrinks the step so no
+# atom moves more than a small fraction of an ångström per step — a fast
+# recoil at a fixed step can jump straight THROUGH the steep ZBL wall into
+# an overlap. The MAX step is the spec's cascade_timestep; the MIN and the
+# max-move are documented stand-ins, and the fix is REMOVED for the
+# thermostatted relaxation (an adaptive step destabilises Nose-Hoover).
+# Pinning these is a §4.7 follow-on.
 _ADAPTIVE_MIN_TIMESTEP_STANDIN = Quantity(1.0e-5, "ps")   # ~0.01 fs floor
 _ADAPTIVE_MAX_MOVE_STANDIN = 0.1        # Å: cap on per-step atom motion
 _ADAPTIVE_TIMESTEP_CHECK_INTERVAL = 1   # recompute dt every step
@@ -918,7 +918,7 @@ def cascade_integrator_commands(
     directed motion is never counted as heat — the same bias-removal the
     press border uses. Together the cascade stays BALLISTIC in the interior
     while the border drains the shock at a physical rate, the fix prior art
-    lacks (`PRIOR_ART.md` §1.9).
+    lacks (`dev/notes/prior-art.md` §1.9).
 
     The border/substrate target temperature is the ambient the experiment
     sits at; v1 reads ``press_temperature`` for it (the room-temperature
@@ -945,7 +945,7 @@ def cascade_adaptive_timestep_commands(
     :data:`_ADAPTIVE_MAX_MOVE_STANDIN` per step, between a small floor and
     the spec's ``cascade_timestep`` ceiling. This is what stops a fast
     recoil from tunnelling through the steep ZBL wall into an overlap
-    (`PRIOR_ART.md` §1.9). It is removed again by
+    (`dev/notes/prior-art.md` §1.9). It is removed again by
     :func:`cascade_fixed_timestep_commands` for the thermostatted
     relaxation, where an adaptive step would destabilise the thermostat.
     """
@@ -1030,8 +1030,8 @@ def cascade_halt_commands(duration: float) -> list:
     when it passes ``duration``. Sizing the cascade by TIME, not a constant
     step count, is what stops a high-energy impact being cut off early: the
     exact defect of prior art's fixed ``run 5000`` under an adaptive step
-    (`PRIOR_ART.md` §1.9). Re-snapshotting ``cascade_start`` here resets the
-    clock for each impact.
+    (`dev/notes/prior-art.md` §1.9). Re-snapshotting ``cascade_start`` here
+    resets the clock for each impact.
     """
     return [
         "variable cascade_start equal $(time)",

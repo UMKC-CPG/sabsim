@@ -193,7 +193,7 @@ def load_activation_references(species) -> ActivationReferences:
 # Minimum-image is applied in the two PERIODIC in-plane directions only
 # (the z-boundary is open, `p p f`); the stand-in assumes an orthogonal
 # in-plane cell, and the real gate uses the triclinic kernel prior art got
-# right (`PRIOR_ART.md` §1.8).
+# right (`dev/notes/prior-art.md` §1.8).
 # ---------------------------------------------------------------------
 
 def coordination_numbers(
@@ -223,9 +223,9 @@ def pair_correlation(
     A histogram of pairwise distances (minimum-image in-plane) normalized
     by the ideal-gas count in each spherical shell — shell volume times the
     LOCAL slab number density, the density-reference normalization that is
-    the sound prior-art kernel (`PRIOR_ART.md` §1.5): using the slab's own
-    density, not a full-cell density, keeps sputtering losses from
-    inflating the peaks. Returns the recorded curve.
+    the sound prior-art kernel (`dev/notes/prior-art.md` §1.5): using the
+    slab's own density, not a full-cell density, keeps sputtering losses
+    from inflating the peaks. Returns the recorded curve.
     """
     positions = np.asarray(positions, float)
     cell = np.asarray(cell, float)

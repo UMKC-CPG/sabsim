@@ -113,7 +113,7 @@ def derive_seeds(master_seed: int, count: int) -> tuple:
     A single recorded master seed reproduces the whole ensemble
     (`VISION.md` goal 3); every per-impact seed is drawn from it
     deterministically, so a run replays exactly. Prior art's rewrite uses
-    unseeded randomness and does not reproduce (`PRIOR_ART.md` §1.9).
+    unseeded randomness and does not reproduce (`dev/notes/prior-art.md` §1.9).
     """
     generator = np.random.default_rng(master_seed)
     return tuple(

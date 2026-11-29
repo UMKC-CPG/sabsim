@@ -35,7 +35,8 @@ from sabsim.driver.commands import ForceModel, _lammps_number
 # SHORT core gives every substrate-substrate pair a hard wall that must
 # switch off well BELOW the bond length (~1.6 Å for Si) so normal bonding
 # is untouched (DESIGN §3.3, §4.7; the values follow prior art's working
-# cascade, `PRIOR_ART.md` §1.9). Pinning them is a §4.7 DESIGN follow-on.
+# cascade, `dev/notes/prior-art.md` §1.9). Pinning them is a §4.7 DESIGN
+# follow-on.
 _LONG_CORE_INNER_STANDIN = 0.5      # Å: projectile-substrate ZBL turns on
 _LONG_CORE_OUTER_STANDIN = 2.0      # Å: projectile-substrate ZBL faded out
 _SHORT_CORE_INNER_STANDIN = 0.5     # Å: substrate-substrate ZBL turns on
