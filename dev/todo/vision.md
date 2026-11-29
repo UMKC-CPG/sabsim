@@ -5,7 +5,7 @@
 
 <!-- Tasks related to goals and principles. -->
 
-- [ ] Bond-outcome metric — now defined as a work of separation per
+- [ ] V1. Bond-outcome metric — now defined as a work of separation per
       unit area (J/m2), commensurable with the Maszara blade test and
       calibrated on relative trends / ratios, not absolute values (see
       `VISION.md` goal 4, `ARCHITECTURE.md` §2.3). v1 runs BOTH the
@@ -29,7 +29,7 @@
       (`ARCHITECTURE.md` §1), the person runs the reference as a second
       project, and forms the ratio themselves; SABSIM reports each
       pair's numbers and never grades a comparison (`DESIGN.md` §1.1).
-- [ ] Define what "characterize the bond" (step 8) actually outputs,
+- [ ] V2. Define what "characterize the bond" (step 8) actually outputs,
       and how those numbers turn into experimental advice
       (`VISION.md` goal 4). Headline output now decided — a work of
       separation per area; still open is the fuller set of measures and

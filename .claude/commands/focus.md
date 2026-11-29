@@ -20,8 +20,8 @@ that contains a `Sections` table is an index: follow the table down
 to the file that holds the content, and read that.
 
 `$ARGUMENTS` may name a topic, a chain section (`DESIGN §3.5`,
-`PSEUDOCODE §14`), a source file, or nothing at all. Follow these
-steps precisely.
+`PSEUDOCODE §14`), a task number (`C12`, `CL7`), a source file, or
+nothing at all. Follow these steps precisely.
 
 **Step 1: Find the pending tasks**
 
@@ -35,25 +35,25 @@ statement of each open item is all this step needs.
 **Step 2: Summarize**
 
 Present the pending items grouped by list, with the count per list
-and each item's bold title (entries carry no tag or number yet):
+and each item's own tag and number:
 
 ```
 Pending items by level:
 
 VISION (N):
-  - <item>
+  - V1. <item>
 
 ARCHITECTURE (N):
-  - <item>
+  - A7. <item>
 
 DESIGN (N):
-  - <item>
+  - D21. <item>
 
 PSEUDOCODE (N):
-  - <item>
+  - P9. <item>
 
 CODE (N):
-  - <item>
+  - C12. <item>
 ```
 
 Write "(none)" for a level with no pending items. If the project has

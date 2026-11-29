@@ -11,11 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL5. Give every task entry a tag and a number (`A12.`, `D7.`,
-  `C31.`), as this list has. Entries are cited today by bold title
-  and date, which no search can resolve reliably, and `/focus` can
-  only show titles.
-
 - [ ] CL6. Move plan-level detail out of the task lists. The
   ARCHITECTURE and DESIGN lists average more than twenty lines an
   entry, and several name the functions, the files and the call

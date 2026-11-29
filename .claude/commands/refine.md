@@ -103,7 +103,8 @@ what makes a chain unreviewable by eye.
 
 Read the lists under `dev/todo/` that cover the scope (all of them
 except the archive, in a full pass). Verify that every unchecked item
-cites a chain section, that no completed work is still listed as
+carries its tag and number and cites a chain section, that no
+number is used twice, that no completed work is still listed as
 pending, that ticked items have moved to the archive, that no
 pending work is missing, and — importantly — that no entry has
 grown into a

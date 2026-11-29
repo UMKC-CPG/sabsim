@@ -5,7 +5,7 @@
 
 <!-- Tasks related to layout, modules, build. -->
 
-- [ ] **T-45 fallout (2026-09-23).** (a) DONE 2026-09-28: a job is
+- [ ] A7. **T-45 fallout (2026-09-23).** (a) DONE 2026-09-28: a job is
       held only to the environment libraries it opens
       (`libraries_a_job_opens`, `check_project_references(...,
       libraries_needed=)`; DESIGN §10.2) — silicon prep 17238481 had
@@ -28,7 +28,7 @@
       a cell like that, and the beta-cristobalite stand-in question
       (project template comment) is now live. (c) `jobs/si_si`
       libraries predate the whitened ruler and must be rebuilt.
-- [ ] **Project-folder convention — code migration** (decided
+- [ ] A10. **Project-folder convention — code migration** (decided
       2026-08-30, Paul; documented top-down in `ARCHITECTURE.md` §1/§4.3,
       `DESIGN.md` §1.1/§10, `PSEUDOCODE.md` §2/§14). One wafer pair per
       project folder; no study, no members, no relations, no `--only`;
@@ -53,7 +53,7 @@
       Old job folders archived to `jobs/archive/` (gitignored, kept);
       `$CPG_SHARE/share/environment_libraries` renamed `..._OLD_shared_repo`.
 
-- [ ] **Clean deployment-environment rebuild (`sabsim_dev`) — the ROOT fix
+- [ ] A11. **Clean deployment-environment rebuild (`sabsim_dev`) — the ROOT fix
       for the engine failures** (opened 2026-07-31). The hand-built env had
       NO recorded recipe AND a fatal flaw: sabsim loads LAMMPS in-process
       (`import lammps`), and a competing conda `liblammps.so` (glibc 2.34)
@@ -77,7 +77,7 @@
       engine + activate + bond, THEN retire the old env + repoint the rc.
       SUBSUMES the multi-node and engine-acquisition items below. Recorded
       in `ARCHITECTURE.md` §4.1.
-- [ ] **Restore the trimmed LAMMPS packages when a study needs them**
+- [ ] A12. **Restore the trimmed LAMMPS packages when a study needs them**
       (2026-07-31, Paul flagged). The first conda-toolchain build
       (`install/build_lammps.sh`) cut `ML-HDNNP`/`DOWNLOAD_N2P2`,
       `VORONOI`/`DOWNLOAD_VORO`, and `WITH_PNG`/`WITH_CURL` to isolate a
@@ -86,7 +86,7 @@
       `libpng`/`libcurl` for PNG/CURL, n2p2/voro self-download) if a later
       study needs HDNNP potentials, Voronoi analysis, or image/curl
       output. Also noted at the package list in `build_lammps.sh`.
-- [ ] **Engine acquisition — adopt the CPG LAMMPS module scheme; DeePMD
+- [ ] A15. **Engine acquisition — adopt the CPG LAMMPS module scheme; DeePMD
       needs a dedicated site build (de-risked 2026-07-28).**
       SUPERSEDED for the `sabsim_dev` env (see the rebuild item above): the
       site `cpg_lammps` modules are OpenMPI 4.1.5 and MISMATCH the conda
@@ -196,7 +196,7 @@
       removed (its own TODO above). Provenance still says
       `classical-stand-in` (resolve_potential unwired).
 
-- [ ] **REMOVE the TEMPORARY OOD relax scaffold once the seam is green
+- [ ] A16. **REMOVE the TEMPORARY OOD relax scaffold once the seam is green
       (CODE).** `commands.contact_relax_commands` currently does damped,
       displacement-CAPPED dynamics + a reflecting wall INSTEAD OF a
       minimize, purely so a not-yet-in-distribution model (the first bulk
@@ -211,7 +211,7 @@
       drop the joint relax entirely if the per-slab re-anneal replaces it)
       when task #8's seam test is proven. Do NOT build on this.
 
-- [ ] **General-triclinic support — lift the orthogonal-cell boundary
+- [ ] A18. **General-triclinic support — lift the orthogonal-cell boundary
       (documented 2026-07-29 in `ARCHITECTURE.md`).** The facing-pair
       builder reduces any REMOVABLE in-plane tilt to zero
       (`slab_builder.orthogonalize_in_plane`), which lands every v1 Si and
@@ -232,7 +232,7 @@ the DESIGN level and should be resolved before DESIGN.md is filled in.
 Raised in the 2026-07-03 refine of VISION + ARCHITECTURE; the first two
 were not previously tracked anywhere. -->
 
-- [ ] Quality-gate architecture — partly resolved (2026-07-07). Now
+- [ ] A19. Quality-gate architecture — partly resolved (2026-07-07). Now
       split into two checks in `ARCHITECTURE.md` §2.3: a potential-
       quality gate (stiffness, surface energies vs VASP / experiment)
       and a separate bond-debond outcome metric (work of separation per
@@ -248,7 +248,7 @@ were not previously tracked anywhere. -->
       owns each check and **stores its reference data**, and whether the
       reference set is per-material-pair
       (`ARCHITECTURE.md` §2.3, §3; `VISION.md` goal 4 and principle 5).
-- [ ] Inner/outer loop coupling — DEFERRED by decision (2026-07-07).
+- [ ] A20. Inner/outer loop coupling — DEFERRED by decision (2026-07-07).
       ALF is centered on MLIP generation, agnostic to the application,
       so the coupling is NOT about application knobs: the outer loop
       steers ALF by supplying training systems that populate the
@@ -258,7 +258,7 @@ were not previously tracked anywhere. -->
       dopant, activation level, pressure, temperature, Miller faces).
       Revisit then (`ARCHITECTURE.md` §2.3 step 2, §3; `VISION.md`
       principle 5).
-- [ ] Outer-loop convergence — DEFERRED by decision (2026-07-07), tied
+- [ ] A21. Outer-loop convergence — DEFERRED by decision (2026-07-07), tied
       to the loop-coupling item above. Near-term goal is narrower: get a
       SINGLE pass of the outer loop working end to end first; only then
       design the repeat logic (weakness-to-new-data mapping, iteration
@@ -274,7 +274,7 @@ table also marked close-before-DESIGN, kept here so it is not lost. The
 three [RISK] items do NOT block DESIGN structure but must be on record
 so they are not discovered late (two touch non-negotiable goals). -->
 
-- [ ] Long-range electrostatics for ionic / polar pairs — RESIDUAL from
+- [ ] A24. Long-range electrostatics for ionic / polar pairs — RESIDUAL from
       STRUCTURAL 1a (2026-07-08), deferred with v1's covalent Si/SiO2
       scope. A short-range MLIP (DeePMD `se_e2_a`) is defensible for
       covalent pairs but may miss charge transfer and long-range
@@ -289,36 +289,36 @@ so they are not discovered late (two touch non-negotiable goals). -->
       ionic/polar pair enters scope; keep the builder + potential
       species-generic with hooks documented until then.
       (`ARCHITECTURE.md` §2.3 MLIP bullet.)
-- [ ] [RISK] Traceability across six codes. Goal 3 (funded -> every
+- [ ] A28. [RISK] Traceability across six codes. Goal 3 (funded -> every
       guidance number traceable to its exact inputs, versions, settings)
       rests on "provenance by discipline" spanning VASP -> ALF -> LAMMPS
       -> ASE -> Imago with no central store. Discipline across
       heterogeneous tools is fragile for a non-negotiable goal; flag now,
       revisit when the provenance-owner boundary (below) is settled.
       (`ARCHITECTURE.md` §2.3 and §4; `VISION.md` goal 3, principle 6.)
-- [ ] [RISK] Retarget cost reality. "Point at a new material pair and run
+- [ ] A29. [RISK] Retarget cost reality. "Point at a new material pair and run
       mostly automatically" (goal 2) automates the WORKFLOW, not the
       COST: a new pair silently triggers a full step-1 VASP campaign plus
       step-2 ALF training from scratch. Make this explicit so turn-key is
       not oversold. (`ARCHITECTURE.md` §2.1 steps 1-2; `VISION.md`
       goal 2.)
-- [ ] [RISK] Critical-path dependency on unfinished Imago deliverables.
+- [ ] A30. [RISK] Critical-path dependency on unfinished Imago deliverables.
       Step 8 is blocked until three parallel Imago efforts land: the fast
       lightweight analysis mode, the ASE -> Imago adapter, and the
       initial-guess potential database (`ARCHITECTURE.md` §4 cross-
       project dependencies). Currently unowned and undated; track as a
       schedule risk on SABSIM's own deliverable.
 
-- [ ] Outer orchestrator — partly resolved (2026-07-08). The execution
+- [ ] A31. Outer orchestrator — partly resolved (2026-07-08). The execution
       model is now set in `ARCHITECTURE.md` §4.1: three tiers (thin
       sequencer / opaque ALF + Kaleidoscope Parsl / direct jobs), NO
       Parsl-in-Parsl, Parsl as the common dispatch substrate with plain
       `sbatch` for v1. Still OPEN: the heavier workflow / provenance
       manager that may sit on top (Snakemake / jobflow / AiiDA) and the
       triggers for graduating to it (`ARCHITECTURE.md` §4, §4.1).
-- [ ] Make the step 3/4/5 ordering a flexible setting, not hardcoded
+- [ ] A33. Make the step 3/4/5 ordering a flexible setting, not hardcoded
       (`ARCHITECTURE.md` §2.1).
-- [ ] Carry "what to run" vs "where to run it" separation into the
+- [ ] A35. Carry "what to run" vs "where to run it" separation into the
       module boundaries — located (2026-07-08), STRUCTURE decided
       (2026-07-12): the "where" is a single machine-local deployment
       config with TWO sections — a hardware inventory (the per-cluster
@@ -493,18 +493,18 @@ so they are not discovered late (two touch non-negotiable goals). -->
       what makes the (A) scripts self-sufficient. Optional later: a
       tasks_per_node<=capacity ceiling check (like the walltime one);
       per-study walltime override on prepare (§10.7 follow-on).
-- [ ] Decide which module owns provenance-by-discipline record-keeping
+- [ ] A40. Decide which module owns provenance-by-discipline record-keeping
       (each step recording its inputs, exact tool version, and
       settings) (`ARCHITECTURE.md` §2.3 / §4, `VISION.md` goal 3 and
       principle 6).
-- [ ] Validate the DeePMD backend end-to-end once real step-1 data and
+- [ ] A41. Validate the DeePMD backend end-to-end once real step-1 data and
       a GPU node exist: train + freeze an ensemble (`.pth`, deepmd-kit
       v3 PyTorch backend) and confirm committee `energy_stdev` in ALF's
       sampler (`ARCHITECTURE.md` §2.3, step 2). Converter round-trip is
       already unit-tested.
-- [ ] Decide whether the SNAP "how cheap can we go" benchmark backend
+- [ ] A42. Decide whether the SNAP "how cheap can we go" benchmark backend
       is in scope for v1 or deferred (`ARCHITECTURE.md` §2.3, step 2).
-- [ ] Wire UDD as a first-class knob: expose ALF's `use_bias` /
+- [ ] A43. Wire UDD as a first-class knob: expose ALF's `use_bias` /
       `E_en_bias_weight` on the committee calculator — a small,
       backend-independent ALF-side change (`ARCHITECTURE.md` §2.3,
       step 2). **Promoted from convenience to load-bearing** by
@@ -513,7 +513,7 @@ so they are not discovered late (two touch non-negotiable goals). -->
       bias respond to the same committee spread with opposite intent —
       a production run avoids it to make a measurement, a data-
       generation run seeks it to find the potential's holes.
-- [ ] Add a `LICENSE` file (deferred 2026-07-03). Leaning Apache-2.0
+- [ ] A44. Add a `LICENSE` file (deferred 2026-07-03). Leaning Apache-2.0
       (explicit patent grant — the SAB process has a patent landscape)
       or BSD-3-Clause (simpler, matches scientific-Python and LANL ALF).
       Before committing one, confirm the grant terms and clear it with

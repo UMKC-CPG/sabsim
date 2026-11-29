@@ -16,13 +16,13 @@ marked `- [~]` is partly done; its text says what remains.
 
 ## Lists by chain level
 
-| File | Holds tasks that change |
-| --- | --- |
-| [`vision.md`](todo/vision.md) | Goals and principles |
-| [`architecture.md`](todo/architecture.md) | Layout, modules, build |
-| [`design.md`](todo/design.md) | Algorithms and data structures |
-| [`pseudocode.md`](todo/pseudocode.md) | Algorithm specifications |
-| [`code.md`](todo/code.md) | The implementation under `src/` |
+| File | Tags | Holds tasks that change |
+| --- | --- | --- |
+| [`vision.md`](todo/vision.md) | V | Goals and principles |
+| [`architecture.md`](todo/architecture.md) | A | Layout, modules, build |
+| [`design.md`](todo/design.md) | D | Algorithms and data structures |
+| [`pseudocode.md`](todo/pseudocode.md) | P | Algorithm specifications |
+| [`code.md`](todo/code.md) | C | The implementation under `src/` |
 
 ## Lists by campaign
 
@@ -46,9 +46,10 @@ them grouped by the list each was resolved in.
 Each has a task in `todo/chain-layout.md`. None is to be repaired in
 passing.
 
-- **Entries carry no tag or number,** except in `chain-layout.md`.
-  An entry is cited by its bold title and its date, not by a tag
-  such as `D12`.
+- **Numbers follow position, not age.** Each list was numbered from
+  the top as it stood when the single file was split, so `A1` is not
+  the oldest ARCHITECTURE entry. Entries added since take the next
+  free number.
 - **Many entries are long.** Some hold a plan detailed enough to
   code from, which belongs in a `pseudocode/` section (see below).
 - **Each list opens with its original heading,** "## CODE" and not
@@ -56,10 +57,22 @@ passing.
 
 ## How to write an entry
 
-Give each entry a one-line statement of what must be true when it is
-done, and the chain section it touches ("DESIGN §3.5", "PSEUDOCODE
-§14.10"). An entry with no citation is an entry nobody can check
-against anything.
+```
+- [ ] D57. **One-line statement of what must be true when done.**
+      The chain section it touches (DESIGN §3.5), and any constraint
+      the doer needs.
+```
+
+Give each entry its tag and number, a one-line statement of what
+must be true when it is done, and the chain section it touches
+("DESIGN §3.5", "PSEUDOCODE §14.10"). An entry with no citation is
+an entry nobody can check against anything.
+
+**A number is never reused.** Tags and numbers are cited from the
+chain documents, from commit messages, and from other entries. A new
+entry takes the number after the highest its tag has ever had, and
+the archive must be counted too, because a resolved entry keeps its
+number there: `grep -ohE '^- \[.\] D[0-9]+' dev/todo/*.md`.
 
 **Keep entries short on purpose.** When a task's plan grows detailed
 enough to implement from — naming the functions, the files, and the

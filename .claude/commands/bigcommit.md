@@ -80,7 +80,7 @@ Stage and commit with a comprehensive message:
 - First line: brief summary, imperative mood, <= 72 characters
 - Blank line
 - Body: what changed, why, and which document sections are affected
-  (cite them by number: `D3.2`, `P1.4`)
+  (cite sections by number, `DESIGN §3.5`, and tasks by tag, `C12`)
 - Blank line
 - Include this trailer:
   `Co-Authored-By: Claude <noreply@anthropic.com>`

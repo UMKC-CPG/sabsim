@@ -12,7 +12,7 @@ so a citation of an entry by its title or tag still resolves here. -->
 
 ### From ARCHITECTURE
 
-- [x] **`sabsim submit` — the guide's chain handed to the scheduler**
+- [x] A1. **`sabsim submit` — the guide's chain handed to the scheduler**
       (2026-11-08; DESIGN §10.1 revised + §10.12, PSEUDOCODE §14.10,
       ARCHITECTURE §4.1 wall 4 + §4.2). The §10.1 wall forbids a process
       that LIVES on the login node, not a `sbatch` that returns at once,
@@ -30,7 +30,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `deploy/submit.py` + 9 tests. Follow-on: none planned; a
       `--walltime` override is the obvious next knob if it is wanted.
 
-- [x] **`submit` carried into everything a student reads** (2026-11-09;
+- [x] A2. **`submit` carried into everything a student reads** (2026-11-09;
       DESIGN §10.5 + §10.12 closing paragraph, §10.7 two overtaken
       statements, PSEUDOCODE §14.4/§14.5, ARCHITECTURE §4.4). The guide
       `prepare` writes is rebuilt around the command: the jobs as the
@@ -50,7 +50,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       Project folders prepared before this keep their old guide until
       `sabsim prepare` is run in them again.
 
-- [x] **Login-node commands import no science module; `slurmlog/`;
+- [x] A3. **Login-node commands import no science module; `slurmlog/`;
       `check-environment`** (2026-11-09; ARCHITECTURE §4.1 rule, DESIGN
       §10.8 + §10.13, PSEUDOCODE §14.5 + §14.11). Prompted by the MS5
       session: the VAST export answered each file open in 0.1–0.2 s
@@ -64,13 +64,13 @@ so a citation of an entry by its title or tag still resolves here. -->
       times it. Every script now logs to `<project>/slurmlog/`, which
       `prepare` makes and `submit` re-makes (sbatch will not).
 
-- [x] **The project file carries the termination** (2026-09-28;
+- [x] A4. **The project file carries the termination** (2026-09-28;
       DESIGN §2.5/§10.11). `termination_index` is a required key of
       each wafer table, the wafer is cut on it, `init` copies it from
       the entry's recipe, the reference check refuses one the face
       does not have, and a library cut differently is warned about.
 
-- [x] **Materials catalog** (Paul, 2026-09-23; ARCHITECTURE §1,
+- [x] A5. **Materials catalog** (Paul, 2026-09-23; ARCHITECTURE §1,
       DESIGN §10.9/§10.11, PSEUDOCODE §14.7/§14.9). `share/catalog/
       <formula>_<phase>_<face>/` = material.toml + CIF + recipe.toml;
       `sabsim catalog list [formula]`, `sabsim catalog add`; `init`
@@ -80,7 +80,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       a second catalog under SABSIM_LOCAL. Codfish (Imago) is the
       upstream fetch; the CIF file is the handoff.
 
-- [x] **Pull zones carved from the restored atoms, not the assembly**
+- [x] A6. **Pull zones carved from the restored atoms, not the assembly**
       (Paul's stale-`built` question, 2026-09-23; DESIGN §5.4,
       PSEUDOCODE §9.2/§9.5/§13, LEDGER T-41). The si_si bond
       16873514 timed out because the pull's top grip, carved from the
@@ -90,7 +90,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       OPEN: rerun a bond under the fix (T-45's chain once the Si/quartz
       cell is solved, or si_si after its libraries are rebuilt).
 
-- [x] **`sabsim setup`, `init --materials`, library builds from
+- [x] A8. **`sabsim setup`, `init --materials`, library builds from
       `prepare`, melt verification** (Paul, 2026-09-10; DESIGN §10.2,
       §10.9, §10.10, §4.8 family 3; PSEUDOCODE §14.4, §14.7, §14.8,
       §11.1). `setup` checks clone/conda/venv/share/engine/scratch and
@@ -109,7 +109,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       path, so a `run-<id>` layout there needs a "latest" pointer.
       OPEN: the silica recipe's melt settings, from LEDGER T-43.
 
-- [x] **`sabsim init` — the §1.4 generator as a command** (Paul,
+- [x] A9. **`sabsim init` — the §1.4 generator as a command** (Paul,
       2026-09-07; `DESIGN.md` §10.9, `PSEUDOCODE.md` §14.7,
       `ARCHITECTURE.md` §1). Writes a project folder from
       `share/templates/` (project file, rc, four stage folders, a
@@ -121,7 +121,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       (LiNbO3 next); a generator for `.sabsim/sabsimrc` (install intro
       still says "copy an existing one").
 
-- [x] **RESOLVED — the OpenMPI-5 sysadmin request is NOT needed**
+- [x] A13. **RESOLVED — the OpenMPI-5 sysadmin request is NOT needed**
       (2026-07-31). Paul's contingency idea. The fabric test (job 15551674)
       showed conda OpenMPI 5.0.10 + UCX ALREADY drives this cluster's
       InfiniBand fabric at ~12 GB/s (UCX picks `rc_mlx5`) — a site-compiled
@@ -129,7 +129,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       whole stack is ONE MPI (conda 5.0.10), so there is nothing for it to
       collide with. Do not file the request.
 
-- [x] **RESOLVED — multi-node launch works; the blocker was a SLURM env
+- [x] A14. **RESOLVED — multi-node launch works; the blocker was a SLURM env
       conflict, not the interconnect** (2026-07-31). Not conda-vs-site MPI
       either: the allocation exports `SLURM_MEM_PER_NODE` and
       `SLURM_MEM_PER_CPU` together, and the nested `srun` that OpenMPI 5's
@@ -142,7 +142,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       works. Bake the unset into the generated run scripts
       (`src/sabsim/deploy/prepare.py`).
 
-- [x] **Deployment: add a MEMORY knob to `[usage.*]` (CODE) — DONE
+- [x] A17. **Deployment: add a MEMORY knob to `[usage.*]` (CODE) — DONE
       2026-08-05.** E5 (job 15697360) OOM-killed the activate cascade on
       the partition default; `deployment_rc`/`prepare.py` emitted no
       `#SBATCH --mem`, so E5 only passed with a hand-added `--mem=96G`
@@ -162,7 +162,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `memory` field per usage block (no silent default) — regenerate or
       hand-add it to any existing `deployment.toml` before `prepare`.
 
-- [x] Member-specification knobs — RESOLVED for v1 (2026-07-07): the knob
+- [x] A22. Member-specification knobs — RESOLVED for v1 (2026-07-07): the knob
       set is now split in `ARCHITECTURE.md` §2.3 into material knobs
       (crystal structure + one surface face per wafer, material
       identity) and protocol knobs (activation species, activation
@@ -171,7 +171,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       them is the deferred outer-loop work. Follow-on: settle the exact
       settings-file shape at DESIGN time.
 
-- [x] [STRUCTURAL 1] Bootstrap coverage (was: bootstrap + one-vs-many).
+- [x] A23. [STRUCTURAL 1] Bootstrap coverage (was: bootstrap + one-vs-many).
       One half now resolved, one half open.
       **1a one-vs-many — RESOLVED (2026-07-08):** the MLIP is ONE
       multi-species potential over the union of the pair's species. A
@@ -232,7 +232,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       consumer-side wiring is tracked in the MLIP-integration checklist
       + status table below.
 
-- [x] [STRUCTURAL 2] Where the headline J/m2 number is computed —
+- [x] A25. [STRUCTURAL 2] Where the headline J/m2 number is computed —
       RESOLVED (2026-07-08). Decision: compute BOTH as a **measure
       vector**, not either/or. (1) A MECHANICAL MD work-integral over the
       step-7 pull is the headline and schedule fallback — pure post-
@@ -248,7 +248,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `ARCHITECTURE.md` §2.3 (analyzer + Imago bullets) and `VISION.md`
       goal 4; DESIGN follow-ons in the DESIGN section below.
 
-- [x] [STRUCTURAL 3] Interface blind spot of the two-gate model —
+- [x] A26. [STRUCTURAL 3] Interface blind spot of the two-gate model —
       RESOLVED (2026-07-08). The potential-quality gate gains an
       interface-fidelity check so an interface-coverage failure is caught
       as a POTENTIAL (data) problem instead of masquerading as protocol.
@@ -270,7 +270,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       interface-subcell size, and the report's diagnostic-label schema.
       (`ARCHITECTURE.md` §2.3, §3; `VISION.md` goal 4 and principle 5.)
 
-- [x] [STRUCTURAL 4] Lateral lattice matching for the facing pair
+- [x] A27. [STRUCTURAL 4] Lateral lattice matching for the facing pair
       (step 5) — RESOLVED for v1 (2026-07-08). Reframe: surface
       amorphization makes the interface an amorphous–amorphous contact
       with NO registry requirement (this is why dissimilar bonding works
@@ -292,14 +292,14 @@ so a citation of an entry by its title or tag still resolves here. -->
       must cover. (`ARCHITECTURE.md` §2.1 step 5, §2.3; `VISION.md`
       goal 2.)
 
-- [x] Decide which step-6/7 snapshots get sent to Imago, how many,
+- [x] A32. Decide which step-6/7 snapshots get sent to Imago, how many,
       and how they are chosen — RESOLVED by `DESIGN.md` §8.3
       (2026-07-10). The three detectors, run on the §8.2 subcell atom
       set, gated by prominence, merged by event; "how many" is a logged,
       refinable frame budget; endpoints always included. (See the §8
       snapshot-selection item below for the full resolution.)
 
-- [x] Decide where the ZBL close-range physics is added in the LAMMPS
+- [x] A34. Decide where the ZBL close-range physics is added in the LAMMPS
       simulations — RESOLVED (2026-07-08, via STRUCTURAL 1b): ZBL is
       overlaid in the classical potential that runs the violent step-4 Ar
       cascade; the MLIP stages (gentle anneal, steps 6-7) need no ZBL,
@@ -307,7 +307,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       pressing is a DESIGN-level option (`ARCHITECTURE.md` §2.3 MLIP +
       surface-dynamics bullets).
 
-- [x] **RESOLVED 2026-08-06 (ARCHITECTURE ↔ DESIGN): the MLIP re-anneal's
+- [x] A36. **RESOLVED 2026-08-06 (ARCHITECTURE ↔ DESIGN): the MLIP re-anneal's
       resource class.** Settled by the universal-first cascade pivot: the
       activate job's resource class FOLLOWS the cascade potential's tier —
       the default universal MLIP makes activate GPU (so the re-anneal
@@ -319,7 +319,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       reframed "universal-first, classical optional." Was: §4.1 marked the
       re-anneal GPU while §10.2 folded it into the CPU activate job.
 
-- [x] **PSEUDOCODE for `DESIGN.md` §11 (resume) — DONE 2026-07-27 as
+- [x] A37. **PSEUDOCODE for `DESIGN.md` §11 (resume) — DONE 2026-07-27 as
       `PSEUDOCODE.md` §13** ("Resuming an interrupted run"). A dedicated
       top-level section (chosen over folding into §9) so resume stays
       coherent in one place at every level, mirroring DESIGN §11 1:1; the
@@ -333,7 +333,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `checkpoint_cadence` is a `RunControl` engineering setting (beside
       `chunk_steps`), value a §5.9 task.
 
-- [x] **CODE follow-on for `DESIGN.md` §11 / `PSEUDOCODE.md` §13
+- [x] A38. **CODE follow-on for `DESIGN.md` §11 / `PSEUDOCODE.md` §13
       (resume) — DONE (2026-07-29).** Design, pseudocode, AND code are all
       done; the compute-node smoke passed (`RESUME SMOKE: PASS`, the SMOKE
       RUN note below in this item). Kept in place for its detailed record;
@@ -420,7 +420,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       hardcode a versionless path — the modulefile itself is correct (see
       the engine-acquisition item).
 
-- [x] **MPI: rank-0-guard `resume.write_checkpoint`'s ledger write —
+- [x] A39. **MPI: rank-0-guard `resume.write_checkpoint`'s ledger write —
       DONE 2026-07-27.** Surfaced writing the smoke test. `write_restart`
       is collective (all ranks, one file) and stays on all ranks; the
       `ledger.json` write and the two `os.replace` renames now run only on
@@ -440,7 +440,7 @@ so a citation of an entry by its title or tag still resolves here. -->
 
 ### From DESIGN
 
-- [x] **Define the recipe record `PSEUDOCODE.md` §11 threaded but never
+- [x] D5. **Define the recipe record `PSEUDOCODE.md` §11 threaded but never
       declared** — DONE 2026-07-24. `ForceModelRecipe` and its two
       sub-records (`ReferenceSettings`, `StartingCollection`) are written
       into §11.1, covering all eight parts of DESIGN §4.8 plus the
@@ -451,7 +451,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       record is a pseudocode declaration, and the Python dataclass lands
       when the bootstrap is built.
 
-- [x] **Phase-three validation: do the referenced artifacts exist?** —
+- [x] D6. **Phase-three validation: do the referenced artifacts exist?** —
       DONE 2026-07-24 (this was gap G4 from the 2026-07-23 audit). New
       `spec/references.py` holds the crystal-path resolver (moved out of
       `live_stages` so the checker and the stages search the SAME places
@@ -466,7 +466,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       the environment, or a measurement the pipeline must first produce.
       It immediately found a real defect — see the cristobalite item.
 
-- [x] **Retire the `_silica_only` marker in the cascade registry** —
+- [x] D8. **Retire the `_silica_only` marker in the cascade registry** —
       DONE 2026-07-24 (surfaced the same day by §4.8's domain analysis).
       The registry keyed on a frozen set of SPECIES, but two entries
       legitimately cover {Si, O} — the Munetoh Tersoff that spans the
@@ -490,7 +490,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       specification cannot yet CARRY a domain, so a Si/SiO₂ run reaches
       the ambiguity refusal rather than passing a choice through.
 
-- [x] STRUCTURAL 2 DESIGN follow-ons — RESOLVED by `DESIGN.md` §5-§6
+- [x] D9. STRUCTURAL 2 DESIGN follow-ons — RESOLVED by `DESIGN.md` §5-§6
       (2026-07-09), except (d). (a) **Both:** a constrained-minimization
       ladder at prescribed interface openings is the primary reversible
       curve, and relaxing the dynamic-pull snapshots is a cheap second
@@ -511,7 +511,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       command-sequence tweaks only), not the `$OLCAO_RC` convention. See
       the §8 skeleton-prep item below.
 
-- [x] Activation pipeline wiring — the build->amorphize->assemble chain
+- [x] D25. Activation pipeline wiring — the build->amorphize->assemble chain
       runs inside the pipeline, node-validated (2026-07-20, `4f6f689`;
       `ARCHITECTURE.md` §4.3, `PSEUDOCODE.md` §1/§7.1/§10.1). The member
       chain is file-handoff stages — build-standalone-halves ->
@@ -537,7 +537,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       halves (63+109 survivors -> facing pair, 1.49 Å clash relief). 150
       unit tests green.
 
-- [x] STRUCTURAL 3 DESIGN follow-ons — RESOLVED by `DESIGN.md` §7
+- [x] D27. STRUCTURAL 3 DESIGN follow-ons — RESOLVED by `DESIGN.md` §7
       (2026-07-09), except the bare numbers. The diagnostic-label schema
       is §7.8 (verdict / cause / basis / fired / unresolved / power /
       remedy / provenance). The interface-subcell *size* is no longer a
@@ -552,7 +552,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       diagnosed) and a `basis` field recording whether `protocol` was
       reached by direct evidence or by elimination (§7.7).
 
-- [x] §6.4 defect FIXED (2026-07-09), recorded for the lesson it
+- [x] D28. §6.4 defect FIXED (2026-07-09), recorded for the lesson it
       carries: the interface-fidelity check originally read `M4 - M2`
       with M4 on a subcell and M2 on the full cell, conflating the
       fidelity difference with a box-size difference. It is now M4 minus
@@ -562,7 +562,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       Worth checking for the same shape wherever else the chain compares
       quantities computed different ways.
 
-- [x] Wording audit, deferred from the Imago rename — RESOLVED
+- [x] D33. Wording audit, deferred from the Imago rename — RESOLVED
       (2026-07-10). Ruling from the programmer: Imago inherits the OLCAO
       input *format* (only file-layout and command-sequence tweaks), so
       "structure in OLCAO format" is legitimate, not stale, and OLCAO
@@ -573,7 +573,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       convention, invocation, and `$OLCAO_RC` machinery do not.
       Captured in `DESIGN.md` §8.4 and §8.9.
 
-- [x] §6 follow-ons opened by the analyzer evaluation (`notes/prior-art.md`
+- [x] D47. §6 follow-ons opened by the analyzer evaluation (`notes/prior-art.md`
       §1.8) — RESOLVED by `DESIGN.md` §6 (2026-07-09). The schema is
       machine-readable with per-record uncertainty, units, fidelity,
       method and status (§6.6); bond cutoffs are derived per species
@@ -585,7 +585,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       distinct from **species** — one field per job, where prior art had
       one field doing both (§6.2).
 
-- [x] Thermodynamic work of adhesion (§6) — RESOLVED (2026-07-09).
+- [x] D48. Thermodynamic work of adhesion (§6) — RESOLVED (2026-07-09).
       Written from scratch; prior art's spec is not adopted. **Two named
       references**, because they answer different questions: pieces are
       identified by bonded-cluster connectivity, then
@@ -602,7 +602,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       temperature, whose ensemble may be smaller because it needs a
       phonon calculation per endpoint (`DESIGN.md` §6.4 M2).
 
-- [x] §8 snapshot selection — RESOLVED by `DESIGN.md` §8.3 (2026-07-10).
+- [x] D49. §8 snapshot selection — RESOLVED by `DESIGN.md` §8.3 (2026-07-10).
       Adopted the SHAPE of prior art's unbuilt `select_snapshots` (PE
       hold-minima, PE pull-maxima, σ_zz drop spikes, near-duplicates
       merged), with three fixes it lacked: the detectors run on the §8.2
@@ -613,7 +613,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       RMSD. Endpoints are always included; the frame budget is a
       numerical setting whose drops are logged.
 
-- [x] §8 skeleton prep — RESOLVED by `DESIGN.md` §8.4 (2026-07-10). A
+- [x] D50. §8 skeleton prep — RESOLVED by `DESIGN.md` §8.4 (2026-07-10). A
       NEW build against the **Imago** seam, a pure function of a
       structure and a settings object (no clock, no working directory,
       no environment), testable by exact comparison against a known-good
@@ -623,7 +623,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `$OLCAO_RC` working-directory-as-config convention (the §1.2 item 7
       antipattern) or any script from that lineage.
 
-- [x] Settings-file shape — RESOLVED by `DESIGN.md` §1 (2026-07-09).
+- [x] D51. Settings-file shape — RESOLVED by `DESIGN.md` §1 (2026-07-09).
       The configured object is a **study** (members + relations), because
       §7.4's criterion is a ratio and a ratio belongs to a *pair* of
       members; a member still stands alone and studies may be assembled
@@ -640,7 +640,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       settings**. `ARCHITECTURE.md` §2.3's member-spec bullet amended in
       the same commit.
 
-- [x] Value pinning RATIFIED (2026-07-13): the literature-anchored v1
+- [x] D54. Value pinning RATIFIED (2026-07-13): the literature-anchored v1
       knob values in `dev/notes/v1-values.md` are accepted. The three forks
       resolved: **Ar energy 500 eV** default (user-overridable across
       50-500 eV, optionally lower e.g. 50 eV); **3 amorphization seeds**;
@@ -653,7 +653,7 @@ so a citation of an entry by its title or tag still resolves here. -->
 
 ### From PSEUDOCODE
 
-- [x] `/refine` note — sequencing check RAN (2026-07-12). The standing
+- [x] P3. `/refine` note — sequencing check RAN (2026-07-12). The standing
       ask (does the pseudocode's SHAPE — build order, skeleton-first —
       obey `ARCHITECTURE.md` §5.3's waves, not just its content?) was
       executed. Result: Wave-0 order (§6 vs §5.3), the steps-3/4/5 reorder
@@ -667,7 +667,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       pre-existing per-atom-committee-spread question stays filed in the
       DESIGN section, tagged "a code-level question for PSEUDOCODE".
 
-- [x] `/refine` leftover — FIXED (2026-07-12): the §6 walking-skeleton
+- [x] P4. `/refine` leftover — FIXED (2026-07-12): the §6 walking-skeleton
       snippet had shown the PRE-ripple bare-`slabs` flow, contradicting
       §1's post-ripple `ActivatedSlabs` unpack. Now updated to
       `(slab_A, slab_B, shared) = build_slabs(...)` ->
@@ -676,7 +676,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       prose honoring note below it was already correct (`PSEUDOCODE.md`
       §6).
 
-- [x] Second whole-chain `/refine` after §11 (2026-07-12): chain
+- [x] P5. Second whole-chain `/refine` after §11 (2026-07-12): chain
       consistent (VISION->ARCH, ARCH->DESIGN untouched; DESIGN->PSEUDOCODE
       faithful — §11 maps 1:1 onto DESIGN §4.5; PSEUDOCODE->Code still
       N/A). ONE finding, FIXED same turn: the potential-quality gate was
@@ -691,7 +691,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       (`exec_full_study`, `bootstrap_potential`) with manual v1 ordering —
       consistent by design (`PSEUDOCODE.md` §5, §11.6).
 
-- [x] §9.4 SETTLE SEQUENCING — RESOLVED (2026-07-17, option 1). Found on
+- [x] P8. §9.4 SETTLE SEQUENCING — RESOLVED (2026-07-17, option 1). Found on
       a compute node (stage 5, 2026-07-16): the press reached contact on
       the dual criterion at chunk 37, then `settle_reference` died with
       `ERROR: lammps_extract_fix(): Fix hold_bottom does not exist`. Three
@@ -724,7 +724,7 @@ so a citation of an entry by its title or tag still resolves here. -->
 
 ### From CODE
 
-- [x] **Three small wins landed 2026-08-26 (Paul's direction).** (1) The
+- [x] C2. **Three small wins landed 2026-08-26 (Paul's direction).** (1) The
       force models are named in the study file's `[potential]` block
       (`universal_model`, `universal_weights`, `production_weights`,
       `allow_unvalidated`); the environment variables
@@ -744,7 +744,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       Items below that ask for classical-path work are moot. See
       `dev/notes/state-of-sabsim-2026-08-26.md`.
 
-- [x] Wave-0 walking skeleton BUILT and tested (2026-07-13) — the
+- [x] C11. Wave-0 walking skeleton BUILT and tested (2026-07-13) — the
       `ARCHITECTURE.md` §5.3 Wave-0 target reached: the Tier-A thread runs
       end-to-end on Si/Si to an HONESTLY UNTRUSTED measure. What exists
       under `src/sabsim/`: the study-spec loader + records (`spec/`, no
@@ -756,7 +756,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       `PSEUDOCODE.md` §7 minus the matcher). 25 tests pass (loader 9,
       sequencer 11, slabs 5). Commits `8537d69`, `c576c9e`, `1ca43cc`.
 
-- [x] Phase-sequence press + settle + pulls into a `BondDebondResult` —
+- [x] C13. Phase-sequence press + settle + pulls into a `BondDebondResult` —
       DONE (`run_bond_debond_md_live`, `pipeline/live_stages.py`): it
       presses, settles (writing the reference data file), then pulls each
       rung on a FRESH engine restored from that file. The per-rung-filename
@@ -793,7 +793,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       several pull rungs would overwrite one file — add the rate/rung to
       the name when the ladder is sequenced.
 
-- [x] Apply the atom-count conservation gate in the pull (`/refine` #4) —
+- [x] C15. Apply the atom-count conservation gate in the pull (`/refine` #4) —
       DONE (verified in code 2026-08-07). `pull_at_rate`
       (`driver/press_pull.py`) captures `starting_atom_count` into the
       ledger at pull start (the §5.6 baseline, resume-safe), reads the
@@ -804,7 +804,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       note ("pull_at_rate never calls it and PullResult omits it") is now
       stale.
 
-- [x] Labeled-group ownership (`/refine` #3) — RESOLVED option C
+- [x] C16. Labeled-group ownership (`/refine` #3) — RESOLVED option C
       (2026-07-15). The DRIVER carves the four depth zones (a frozen base
       OR two grips, the thermostat border, the NVE interior) from the
       builder's per-wafer z-ranges at open time; the builder stays
@@ -822,7 +822,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       invariant is now stated loudly wherever the z-ranges or tags appear
       (decided 2026-07-15). 72 tests still green. Commit PENDING.
 
-- [x] Widen the MeasureVector seam to carry VERDICTS (`/refine` #6). The
+- [x] C17. Widen the MeasureVector seam to carry VERDICTS (`/refine` #6). The
       `PSEUDOCODE.md` §4 seam is a five-field record — provenance,
       geometry, measures, verdicts, checks — but the code
       `MeasureVector` (`pipeline/measures.py`) carries only `measures`,
@@ -834,7 +834,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       vector, and have `run_analyzer` populate it from the
       `PressOutcome`. FIXED below in the same session.
 
-- [x] Relation guards — DESCOPED (2026-07-14, was `/refine` #7).
+- [x] C18. Relation guards — DESCOPED (2026-07-14, was `/refine` #7).
       Comparison judgment — which systems to compare, which variables
       make a FAIR contrast, whether a difference is entailed or
       incidental — stays the USER's to make by hand. There are too many
@@ -849,7 +849,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       NOT build the caveat-surfacing / verdict-withholding machinery once
       planned here, so this effort never competes with core capability.
 
-- [x] SERIAL FILE I/O under MPI — root-caused and fixed (2026-07-21).
+- [x] C19. SERIAL FILE I/O under MPI — root-caused and fixed (2026-07-21).
       SYMPTOM: the 16-rank energy sweep (job 15040489) died on its FIRST
       grid point, then hung until the 8 h wall clock killed it; 15 of 16
       ranks raised `StopIteration` out of `read_standalone_half`, meaning
@@ -883,7 +883,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       which is what protects call sites nobody has written yet — the
       real risk, since this bug is INVISIBLE to single-process tests.
 
-- [x] **Coincidence matcher PHASE B + §2.4 pre-cascade relax — DONE
+- [x] C20. **Coincidence matcher PHASE B + §2.4 pre-cascade relax — DONE
       (2026-08-07).** The dissimilar-pair build is complete: a mismatched
       pair now emerges on ONE commensurate cell and is bombarded relaxed.
       Landings across `pipeline/live_stages.py`, `structure/slab_builder.py`,
@@ -906,7 +906,7 @@ so a citation of an entry by its title or tag still resolves here. -->
       stand-ins the "Run ONE Si/Si member" item above still names as
       constants.
 
-- [x] **Press/pull preamble must tolerate lost atoms so the §5.6 gate
+- [x] C28. **Press/pull preamble must tolerate lost atoms so the §5.6 gate
       can report them (T-18 finding, 2026-08-22). DONE 2026-08-22:**
       `thermo_modify lost warn` added to `restart_preamble_commands`
       (the shared base, so both a fresh `read_data` and a resumed
@@ -955,3 +955,8 @@ so a citation of an entry by its title or tag still resolves here. -->
   text that other entries cite by title, so settle the rule first:
   move all, move by age, or leave in place. `/refine` and
   `/bigcommit` do not ask for the move until this is decided.
+
+- [x] CL5. Give every task entry a tag and a number (`A12.`, `D7.`,
+  `C31.`), as this list has. Entries are cited today by bold title
+  and date, which no search can resolve reliably, and `/focus` can
+  only show titles.

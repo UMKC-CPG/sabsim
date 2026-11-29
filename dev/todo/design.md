@@ -6,7 +6,7 @@
 <!-- Tasks related to algorithms and data structures, mathematical
 foundations, interaction rules. -->
 
-- [ ] **Retire the walking-skeleton residue (Paul, 2026-08-28).** The
+- [ ] D1. **Retire the walking-skeleton residue (Paul, 2026-08-28).** The
       walking skeleton has become a walking person, and some one-off
       scaffolding from the skeleton period is still on the path every
       run takes. Each item names its level; the first two are the
@@ -50,7 +50,7 @@ foundations, interaction rules. -->
       characterization and the placeholder measure records. Reword the
       header to say exactly that.
 
-- [ ] **Rename the study-level "member" to "material pair"** (deferred,
+- [ ] D2. **Rename the study-level "member" to "material pair"** (deferred,
       opened 2026-07-31). The word is overloaded: §1.1/§2.1 and
       `spec/records.py` use "member" for a study-level MATERIAL PAIR,
       while §4.4 uses it for a COMMITTEE member (one of the `n_models`
@@ -61,13 +61,13 @@ foundations, interaction rules. -->
       disambiguation note in §1.1 covers readers for now (added the same
       day); the full rename is NOT urgent — do not scour the code until
       this is scheduled deliberately.
-- [ ] Document the MLIP backend-plugin mechanism when DESIGN work
+- [ ] D3. Document the MLIP backend-plugin mechanism when DESIGN work
       begins: the ANI-HDF5 ↔ DeePMD unit-factor conversion (round-trip
       already prototyped and unit-tested) and the potential-agnostic
       UDD bias math. `ARCHITECTURE.md` §2.3 forward-references both as
       "DESIGN-level detail" but no DESIGN section covers them yet
       (`ARCHITECTURE.md` §2.3, step 2).
-- [ ] **§4.8 follow-ons — the force-model recipe** (opened 2026-07-24,
+- [ ] D4. **§4.8 follow-ons — the force-model recipe** (opened 2026-07-24,
       when §4.8 was written). The section defines what a recipe must
       state; these four discharge it. (a) **Pin the numbers.** Every
       value in §4.8 is a placeholder resolved by the values file:
@@ -93,7 +93,7 @@ foundations, interaction rules. -->
       since a silicon-and-silica recipe legitimately covers a silica-only
       member. (d) **Lift §4.7's registry key to (species, domain)** —
       DONE 2026-07-24, see the item below.
-- [ ] **Restore beta-cristobalite as the Si/SiO₂ counterface** (surfaced
+- [ ] D7. **Restore beta-cristobalite as the Si/SiO₂ counterface** (surfaced
       2026-07-24 by phase-three validation, which refused the shipped
       template). The `si-sio2` member named
       `sio2_beta_cristobalite.cif`, a file that has never existed —
@@ -126,7 +126,7 @@ foundations, interaction rules. -->
       classical form may react badly to. Decide between the idealized
       cell and a distorted lower-symmetry variant, and expect the §2.2
       bulk relax to move it.
-- [ ] §6 numeric follow-ons: the annealing schedule behind
+- [ ] D10. §6 numeric follow-ons: the annealing schedule behind
       `work_of_adhesion_relaxed` (an amorphous surface is kinetically
       trapped, so the schedule is a recorded knob); the constrained
       ladder's opening spacing; the free-energy estimator for the
@@ -136,7 +136,7 @@ foundations, interaction rules. -->
       test run with the potential itself); and the numeric tolerances on
       every check in `DESIGN.md` §6.5 (dissipation >= 0, healing >= 0,
       rate monotonicity, ladder closure, subcell truncation).
-- [ ] RDF + DOS as human-read spectra (added to `DESIGN.md` §6.4, §6.6,
+- [ ] D11. RDF + DOS as human-read spectra (added to `DESIGN.md` §6.4, §6.6,
       §8.6, §8.7 on 2026-07-11). The surface-region partial RDF is
       tracked across named stages and the DOS/partial-DOS come from Imago
       (VASP backstop); both are stored as by-reference curve ARTIFACTS
@@ -151,7 +151,7 @@ foundations, interaction rules. -->
       cell counts when it holds a cross-interface bond midpoint),
       `DESIGN.md` §6.4 + `PSEUDOCODE.md` §8.8. Only its numeric knob
       `contact_grid_spacing` remains to pin, with an insensitivity check.
-- [ ] Interface definition is plural (`DESIGN.md` §6.2, 2026-07-11).
+- [ ] D12. Interface definition is plural (`DESIGN.md` §6.2, 2026-07-11).
       Provenance (build-time identity) is the DEFAULT cross-interface
       test; an alternative — the SURFACE OF MINIMAL BOND STRENGTH (a
       weakest-cut, i.e. the fracture surface) — better handles truly
@@ -161,7 +161,7 @@ foundations, interaction rules. -->
       minimal-strength interface as a §6.7 measure and report its
       DISAGREEMENT with provenance as a true-transfer observable; the §5
       pull's post-fracture M2 pieces are its a-posteriori realization.
-- [ ] Bond/debond MD §5 depth-first pass DONE (`PSEUDOCODE.md` §9,
+- [ ] D13. Bond/debond MD §5 depth-first pass DONE (`PSEUDOCODE.md` §9,
       2026-07-11). The stage-output seam was RENAMED (2026-07-11):
       variable/parameter `bond_debond_trajectory`, type `BondDebondResult`,
       contract `BOND_DEBOND_CONTRACT`; the per-pull `Trajectory` record
@@ -178,7 +178,7 @@ foundations, interaction rules. -->
       `DESIGN.md` §6.4. Also noted: `separation_speed` (ProtocolKnob) is
       the single-rate special case, superseded by
       `numerical.pull_rate_ladder`.
-- [ ] Activation §3 depth-first pass DONE (`PSEUDOCODE.md` §10,
+- [ ] D14. Activation §3 depth-first pass DONE (`PSEUDOCODE.md` §10,
       2026-07-12). The step-4 output became a concrete seam:
       `activate_surfaces` returns ONE `ActivatedSlabs` (both activated
       slabs AND both gate verdicts), guarded by `ACTIVATED_SLABS_CONTRACT`;
@@ -196,7 +196,7 @@ foundations, interaction rules. -->
       `ActivationVerdict` is not yet threaded upward into `MemberResult` /
       the §7 gate. Decide whether the verdict surfaces in the member report
       (a sequencer concern above §10's module scope).
-- [ ] Bootstrap §4 depth-first pass DONE (`PSEUDOCODE.md` §11,
+- [ ] D15. Bootstrap §4 depth-first pass DONE (`PSEUDOCODE.md` §11,
       2026-07-12) — the FIFTH and last buildable-unit pass
       (`ARCHITECTURE.md` §5.2), closing the "all modules at depth" count
       from four to five (the bootstrap had been deferred as "the Wave-2
@@ -221,14 +221,14 @@ foundations, interaction rules. -->
       label -> train -> refine on the universal foundation MLIP, and the
       Collection 2 families are keyed on the press stage ledger (§9.3
       StageLedger, DESIGN §4.8 part 5 / §5.5).
-- [ ] STRUCTURAL 1b DESIGN follow-ons: the amorphous-structure validation
+- [ ] D16. STRUCTURAL 1b DESIGN follow-ons: the amorphous-structure validation
       metrics + thresholds (g(r) / ring / coordination vs DFT +
       experiment), the Collection 1 composition, the bootstrap ALF
       convergence threshold, the heal protocol, and the optional MLIP
       melt-quench upgrade (`ARCHITECTURE.md` §2.3 MLIP + potential-gate
       bullets). The "BKS vs Vashishta silica generator" question is
       moot: the generator is the universal foundation MLIP (2026-08-21).
-- [ ] Cascade generator DESIGN follow-ons (`DESIGN.md` §4.7, written
+- [ ] D17. Cascade generator DESIGN follow-ons (`DESIGN.md` §4.7, written
       2026-07-18, scope (a)). **UNIVERSAL PATH BUILT 2026-08-08**: the
       universal foundation MLIP + ZBL is now the DEFAULT for every material
       behind `resolve_cascade_generator` — `pair_style hybrid/overlay deepmd
@@ -265,7 +265,7 @@ foundations, interaction rules. -->
       resolvers look the study file's / recipe's model name up in that
       table, so a second universal model is a new row, not a resolver
       edit.
-- [ ] **Re-anneal + gate re-architecture (DECIDED 2026-08-08, Paul; flow
+- [ ] D18. **Re-anneal + gate re-architecture (DECIDED 2026-08-08, Paul; flow
       note "RESOLVED 2026-08-08"). REVERSED 2026-08-28 (Paul): the heal
       and the §3.5 gate move BACK into the activation stage, per half,
       at the end of each cascade session (anneal then minimize under the
@@ -310,7 +310,7 @@ foundations, interaction rules. -->
       what lets the press hold a FIXED, recorded cell without the
       `lateral_relax` band-aid, so this relax and the §5.6 rewrite land
       together.
-- [ ] **`coordination_numbers` MISCOUNTS on non-orthogonal cells — the
+- [ ] D19. **`coordination_numbers` MISCOUNTS on non-orthogonal cells — the
       gate coordination failures are a MEASUREMENT ARTIFACT, not
       over-amorphization (diagnostic 2026-08-22).** The gate kernel uses
       `box_x=cell[0][0]`, `box_y=cell[1][1]` with per-axis minimum-image,
@@ -330,7 +330,7 @@ foundations, interaction rules. -->
       coordination, and only THEN judge it against the (still stand-in)
       thresholds. This also subsumes the separate "coordination not
       per-species" review item -- do both in the kernel rewrite.
-- [ ] Activation gate (Phase 2) DESIGN follow-ons (`DESIGN.md` §3.5,
+- [ ] D20. Activation gate (Phase 2) DESIGN follow-ons (`DESIGN.md` §3.5,
       `PSEUDOCODE.md` §10.6, written 2026-07-18). The gate design is a
       metric registry (g(r)/partial g_AB, coordination DISTRIBUTION +
       defect fraction, ring statistics, robust return-to-baseline depth),
@@ -348,7 +348,7 @@ foundations, interaction rules. -->
       references` resolver (repo share first, then SABSIM_SHARE). The
       Phase-1 stand-in `activation_disorder_check` is what this gate
       replaces.
-- [ ] Re-base the gate's v1 SURVIVORS on the disorder score (`DESIGN.md`
+- [ ] D21. Re-base the gate's v1 SURVIVORS on the disorder score (`DESIGN.md`
       §3.5, 2026-08-29). The coordination-defect and ring-statistics
       metrics still rest on a hand-set neighbour count and a silicon
       ring topology; DESIGN marks them "v1, to be re-based". Design the
@@ -357,7 +357,7 @@ foundations, interaction rules. -->
       the whole gate rests on the one library definition of crystalline
       plus the material-agnostic g(r) check. DESIGN first, then
       PSEUDOCODE §10.6, then code.
-- [ ] /refine follow-ons (2026-07-18): (a) §10.7 `label_activated_skin` —
+- [ ] D22. /refine follow-ons (2026-07-18): (a) §10.7 `label_activated_skin` —
       record the activated-skin atom SET from the gate's measured depth —
       is not yet coded (the Phase-1 stand-in returns a verdict only); it
       lands with the Phase-2 gate / live wiring. (b) A dedicated
@@ -367,7 +367,7 @@ foundations, interaction rules. -->
       possible future need, not now. (c) DONE (2026-07-18): the `share/`
       reference-data directory is built and in the `ARCHITECTURE.md` §1
       layout; `share/activation/Si.toml` holds the v1 stand-in references.
-- [ ] Slab size <-> bombardment energy <-> DFT cost: a THREE-WAY
+- [ ] D23. Slab size <-> bombardment energy <-> DFT cost: a THREE-WAY
       accommodation (`DESIGN.md` §2.5 / §3.2 / §3.6 / §6.4; found live
       2026-07-18). The slab must be large enough to ABSORB the cascade
       energy — energy-per-atom sets a thermal spike, and above the
@@ -390,7 +390,7 @@ foundations, interaction rules. -->
       §3.6 frozen 500 eV default and the ~2-3 nm skin-depth target become
       NEGOTIABLE under the DFT budget — re-pin energy, slab size, and depth
       TOGETHER, not independently, once the DFT cell-size budget is known.
-- [ ] Run-artifact + reporting layer — BUILD items (`ARCHITECTURE.md`
+- [ ] D24. Run-artifact + reporting layer — BUILD items (`ARCHITECTURE.md`
       §4.2, `DESIGN.md` §9, designed 2026-07-18; adapt as implementation
       demands). (1) The run bundle: results land in the SUBMISSION dir
       `jobs/<study>/<member>/`, per-run subdirs `run-<id>/` + a `latest`
@@ -411,7 +411,7 @@ foundations, interaction rules. -->
       convenience. NOTE: §10.7 `label_activated_skin` (deferred in Phase 2)
       is now LOAD-BEARING — it is the per-atom `activated-skin` group value
       the dump colours by.
-- [ ] Run ONE Si/Si member end to end FOR REAL — the four steps left after
+- [ ] D26. Run ONE Si/Si member end to end FOR REAL — the four steps left after
       the wiring landed (verified against code 2026-07-20):
       (1) PIN the slab-size/dose so a real amorphized layer forms and the
       gate PASSES — the one genuine physics item (the open §3.6 three-way
@@ -479,7 +479,7 @@ foundations, interaction rules. -->
       triclinic kernel is still needed for those materials, just not for the
       current Si(100) path. `activation_temperature` spec knob — noted, not
       built. Evaluate the Imago ring tool (door-open swap).
-- [ ] §7 numeric follow-ons: the quantile that calibrates the
+- [ ] D29. §7 numeric follow-ons: the quantile that calibrates the
       committee-uncertainty threshold; the significance level for the
       fidelity cross-check; the width of the absolute sanity bracket;
       the committee evaluation stride, the persistence window, and the
@@ -487,7 +487,7 @@ foundations, interaction rules. -->
       bounding the UDD exploration launched at an abort; and the
       composition of the harvested batch (stratified baseline vs
       excursion).
-- [ ] §8 numeric and interface follow-ons (opened by `DESIGN.md` §8.9):
+- [ ] D30. §8 numeric and interface follow-ons (opened by `DESIGN.md` §8.9):
       the smoothing window and prominence threshold behind each of the
       three detectors; the frame budget and the refinement that shows it
       adequate; the merge tolerance (the sub-noise energy gap below which
@@ -500,19 +500,19 @@ foundations, interaction rules. -->
       prices step 8); and Imago's failure taxonomy — which failures are
       retryable and which are structural, since §8.6's coverage-by-class
       rule needs to tell them apart.
-- [ ] §7.7's open question, deliberately surfaced rather than hidden:
+- [ ] D31. §7.7's open question, deliberately surfaced rather than hidden:
       the inventory of protocol checks (rate-ladder convergence, press
       contact quality, the dissipation identity, ladder closure) was
       assembled for other purposes and has **not** been argued to span
       the ways a protocol can be wrong. The `basis: by_elimination`
       count is the instrument that measures how sparse it is.
-- [ ] Confirm whether ALF exposes the **per-atom** committee spread or
+- [ ] D32. Confirm whether ALF exposes the **per-atom** committee spread or
       only the global `energy_stdev`. DeePMD's energy is a sum of atomic
       contributions so the quantity exists; §7.3 uses it to localize the
       potential's ignorance, and §6.4 uses that to center the interface
       subcell. A code-level question for PSEUDOCODE
       (`prototypes/alf_deepmd/`, [[alf-pluggable-mlip-backend]]).
-- [ ] STRUCTURAL 4 DESIGN follow-ons — mostly answered by `DESIGN.md`
+- [ ] D34. STRUCTURAL 4 DESIGN follow-ons — mostly answered by `DESIGN.md`
       §2 (2026-07-09). Settled there: the matcher is a whole-number
       tiling-matrix + in-plane-twist search (Zur-McGill, adopted from
       `pymatgen`) over a strain *tensor*, not a scalar length match; the
@@ -578,7 +578,7 @@ foundations, interaction rules. -->
       §2.4's current total-energy minimum, and couples §2.4 to the §2.5
       depth floor (thickness can only grow above the floor). DECIDE the
       objective function before acting.
-- [ ] **Cell geometry is defined by the universal MLIP, never
+- [ ] D35. **Cell geometry is defined by the universal MLIP, never
       re-derived under the trained committee — self-consistency loop
       left open (noted 2026-08-21, Paul; fine for now).** With the
       universal foundation model as the bootstrap generator, the whole
@@ -594,7 +594,7 @@ foundations, interaction rules. -->
       re-derive the cell under the trained committee and check whether
       the geometry (and thus the training configs) shifts enough to
       warrant an outer iteration.
-- [ ] **Lateral stress accommodation during the press — §5.6 needs a
+- [ ] D36. **Lateral stress accommodation during the press — §5.6 needs a
       recorded exception (review 2026-08-21; Paul approved the
       direction).** Pressing the SiO2/LiNbO3 pair detonates: the
       assembled cell carries large residual stress (frame-0 probes, up to
@@ -648,13 +648,13 @@ foundations, interaction rules. -->
       FREEZE is done via `unfix`, the record is not yet captured to the
       artifact); (b) node-validate the mainline combined-cell-relax
       press on the oxide pair (batched).
-- [ ] Structure-contract schema: the labeled atom groups the builder
+- [ ] D37. Structure-contract schema: the labeled atom groups the builder
       emits (frozen base, thermostat border, NVE interior, activated
       skin, press/pull grips, per-slab id) and consumed across the
       step-3/4/5/6/7 seam — introduced in `DESIGN.md` §2.6, needs its
       concrete field list. Prior art re-derives these regions ad hoc in
       every LAMMPS input from hardcoded layer thicknesses.
-- [ ] Slab-thickness convergence: `DESIGN.md` §2.5 sets the criterion
+- [ ] D38. Slab-thickness convergence: `DESIGN.md` §2.5 sets the criterion
       `slab_thickness >= activated_depth + minimum_bulk_thickness`,
       where `activated_depth` is measured by the §3.5 depth profile.
       WIRED 2026-08-07 (commit `b823133`) as a FLOOR in the build —
@@ -666,7 +666,7 @@ foundations, interaction rules. -->
       `expected_activated_depth` = 7 A, `slab_thickness` = 55 A) by running
       the convergence study, and close the loop that feeds §3.5's MEASURED
       depth back to re-check the build-time estimate (today a manual step).
-- [ ] Minimum amorphous-skin thickness — a work-of-separation convergence
+- [ ] D39. Minimum amorphous-skin thickness — a work-of-separation convergence
       (design discussion 2026-07-20; the user wants the skin as THIN as the
       physics allows, for a cheaper DFT cell). The bond is an INTERFACE
       property — the cross-interface bond density at the contact plane — so
@@ -693,7 +693,7 @@ foundations, interaction rules. -->
       companion to the energy sweep is a DOSE sweep measuring W_sep. Ties
       `DESIGN.md` §2.5 (thickness criterion), §3.5/§3.6 (depth/dose), §8
       (bond metric).
-- [ ] §3.6 depth-anchor RE-CHECK after the pre-cascade minimize (opened
+- [ ] D40. §3.6 depth-anchor RE-CHECK after the pre-cascade minimize (opened
       2026-08-07, from the §2.4 out-of-plane relax landing, commit
       `b92418f`). The §2.4/§2.7 pre-cascade relaxation now runs
       UNCONDITIONALLY (`cascade_prerelax_commands`), so the Si/Si run
@@ -704,7 +704,7 @@ foundations, interaction rules. -->
       settle) or re-pin the threshold. Cheap; the threshold was always
       flagged measurement-anchored, not physics-derived. Ties `DESIGN.md`
       §2.4 / §3.6.
-- [ ] **RESUME HERE (2026-07-21). ONE DECISION IS OPEN AND IT IS THE
+- [ ] D41. **RESUME HERE (2026-07-21). ONE DECISION IS OPEN AND IT IS THE
       USER'S: where the work-of-separation integral STOPS.** The whole
       chain now runs end to end and produces a number, so this is the
       question standing between us and a defensible one.
@@ -739,7 +739,7 @@ foundations, interaction rules. -->
       TO RESUME: pick a rule, then `sbatch jobs/si_si_e2e/slurm_back`
       (reuses the amorphized halves, ~21 min, no re-bombardment). The
       criterion in code today is (a) and has NOT yet been run.
-- [ ] Pull-rate sweep is mis-scaled against the chunk budget: separation
+- [ ] D42. Pull-rate sweep is mis-scaled against the chunk budget: separation
       needs ~25-44 Å of grip travel, but `max_chunks=500` allows only
       5 Å at 1.0 m/s and 16 Å at 3.2 m/s, so ONLY the fastest rate can
       reach separation — the opposite of what the sweep exists for (it
@@ -747,11 +747,11 @@ foundations, interaction rules. -->
       (~800-1000 lets 3.2 m/s finish; 1.0 m/s needs ~3000) and compare
       the work across rates. Costs disk: each rate already writes a
       1.3 GB trajectory.
-- [ ] Trajectory dumps are 1.3 GB per rate, ~3.9 GB per member per run,
+- [ ] D43. Trajectory dumps are 1.3 GB per rate, ~3.9 GB per member per run,
       and will multiply by the 3 amorphization seeds once the ensemble
       loop lands. Revisit `frame_stride` (currently 100) with the
       reporting layer.
-- [ ] DEFERRED (raised 2026-07-21, no action for now) — MODEST BOMBARDMENT
+- [ ] D44. DEFERRED (raised 2026-07-21, no action for now) — MODEST BOMBARDMENT
       PARALLELISM: fire n Ar SIMULTANEOUSLY per round instead of strictly
       one at a time (`DESIGN.md` §3.2/§3.3; would add a §10.3 knob and
       change the §10.4 loop). Today `run_cascade_to_fluence`
@@ -812,32 +812,32 @@ foundations, interaction rules. -->
       across jobs — and where the wider cell makes the separation
       comfortable anyway. Ties the skin-thickness item above (both are
       dose-physics questions on the same cascade).
-- [ ] STRUCTURAL 2 / §5 follow-ons opened by `DESIGN.md` §5
+- [ ] D45. STRUCTURAL 2 / §5 follow-ons opened by `DESIGN.md` §5
       (2026-07-09): the target bonding pressure and hold duration; the
       noise-floor thresholds for the zero-load reference state, for
       "force returned to zero," and for calling a force peak resolved;
       the contact-quality definition's bond-counting cutoff; and the
       ensemble size (amorphization seeds x velocity seeds). Also pin the
       pull-rate ladder's three rates (`DESIGN.md` §5.4, §5.9).
-- [ ] Press-mode seam: `DESIGN.md` §5.2 freezes load-controlled press
+- [ ] D46. Press-mode seam: `DESIGN.md` §5.2 freezes load-controlled press
       for v1 with a displacement-controlled cross-check on the Si/Si
       reference. Specify the seam's contract (both modes emit load AND
       depth reached) and the reversibility comparison between them.
-- [ ] §1 follow-ons: the serialization format and schema mechanism; the
+- [ ] D52. §1 follow-ons: the serialization format and schema mechanism; the
       exact fingerprint definition (which fields it covers, and how a
       field declared irrelevant to comparability is excluded); how
       relations beyond `ratio` are expressed; and the initial sorting of
       difference-set fields into *entailed* vs *incidental*, which is a
       physics judgment, not a schema one, and will need revisiting as
       relations are added (`DESIGN.md` §1.1, §1.4, §1.8).
-- [ ] §1 gave every open numeric follow-on a single home. The values
+- [ ] D53. §1 gave every open numeric follow-on a single home. The values
       themselves — §2's tolerances, §3's gate thresholds, §5's rate
       ladder, §6.5's check tolerances, §7's quantile / stride /
       persistence window / abort budget / bracket width — must all
       appear in the specification file, since nothing may fall back to a
       hidden code default. Pinning them is still open; **housing** them
       no longer is.
-- [ ] Tier-D numeric follow-ons are NOT "pick a value" — they are
+- [ ] D55. Tier-D numeric follow-ons are NOT "pick a value" — they are
       derived or need reference DATASETS (`DESIGN.md` §1.3): lattice
       constants, shared cell / tiling / strain, bond cutoffs, the
       interface-subcell size, the activated depth, and the potential; the
@@ -846,7 +846,7 @@ foundations, interaction rules. -->
       are reclassified out of value-pinning; resolve them via their owning
       section's derivation or convergence study, not by typing a number.
       See `dev/notes/v1-values.md` "Tier D".
-- [ ] Principle recorded by `DESIGN.md` §1.1, worth defending in review:
+- [ ] D56. Principle recorded by `DESIGN.md` §1.1, worth defending in review:
       **report, never restrict.** Refusing to evaluate and refusing to
       certify are different acts, and SABSIM performs only the second. A
       relation whose controls disagree, or which is confounded, is still

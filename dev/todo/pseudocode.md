@@ -5,7 +5,7 @@
 
 <!-- Tasks related to algorithm specifications. -->
 
-- [ ] **§11 gap: Collection 1's dynamics families name no force model.**
+- [ ] P1. **§11 gap: Collection 1's dynamics families name no force model.**
       `GenerationPlan` carries `cascade_model` and `protocol_model`, but
       both describe COLLECTION 2 (§4.8 part 5). Collection 1 has two
       families that also require dynamics — family 3, the bulk
@@ -23,7 +23,7 @@
       warm crystal never does, so decide that explicitly rather than by
       default. Found 2026-08-25 reading the chain against the code.
 
-- [ ] First PSEUDOCODE pass follows `ARCHITECTURE.md` §5.4 — **breadth-
+- [ ] P2. First PSEUDOCODE pass follows `ARCHITECTURE.md` §5.4 — **breadth-
       first shallow, then depth-first per module.** Pass 1 covers only
       control flow and the seam schemas (Tier-A sequencer, member-spec
       load/validate, the labeled-group structure contract, the measure
@@ -34,7 +34,7 @@
       full depth up front is itself a way to code into a box (§5.1). Open
       scope question for the session that starts this: confirm the Si/Si
       walking-thread membership from §5.3 Wave 0 before pseudocoding it.
-- [ ] Step-8 characterization §12 pass DONE (`PSEUDOCODE.md` §12,
+- [ ] P6. Step-8 characterization §12 pass DONE (`PSEUDOCODE.md` §12,
       2026-07-13) — the SIXTH and last module pass, on `DESIGN.md` §8,
       CLOSING the DESIGN->PSEUDOCODE boundary (all five buildable units +
       the frame now at depth). The four SABSIM-side artifacts are pure
@@ -49,7 +49,7 @@
       add them to `src/sabsim/spec/records.py` + the study-spec template
       when step-8 is built (Wave 4). Their VALUES are the DESIGN §8.9
       follow-ons tracked above.
-- [~] §9.2 THERMOSTAT BORDER — border-integration half RESOLVED and
+- [~] P7. §9.2 THERMOSTAT BORDER — border-integration half RESOLVED and
       FIXED (2026-07-17); the grip-integration half stays open. Found on
       a compute node (stage 5, 2026-07-16) by running the real press: the
       border did not move AT ALL. Measured, max |displacement| per group
@@ -75,7 +75,7 @@
       setforce` on the bottom grip acts as a READ-BACK mechanism rather
       than a hold. Deliberately untouched by the border fix; entangled
       with §9.4's "what does the settle hold?" decision.
-- [ ] Note on BOTH findings above: neither is visible to the mock, and
+- [ ] P9. Note on BOTH findings above: neither is visible to the mock, and
       that is structural rather than an oversight in the tests.
       `MockEngine.grip_reaction` returns a scripted number whether or
       not the command stream ever defined the fix it names, and the mock

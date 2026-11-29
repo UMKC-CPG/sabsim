@@ -3,7 +3,7 @@
 > **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
 > for writing an entry.
 
-- [ ] **Environment-library gate** (`DESIGN.md` §3.5/§4.8,
+- [ ] C1. **Environment-library gate** (`DESIGN.md` §3.5/§4.8,
       `PSEUDOCODE.md` §2/§10.1/§10.6/§11.1/§11.2/§11.3/§14.5,
       `ARCHITECTURE.md` §1/§2.3/§4; designed 2026-08-29; engine bound =
       LAMMPS `compute sna/atom`, LEDGER T-35). The docs are done top-down
@@ -48,7 +48,7 @@
       `sabsim bootstrap generate` places the pair in the material folder
       it runs from. Demo chain resubmitted from
       `jobs/demo_si_small_50ev_dpa3i/` (T-40); LEDGER entry to follow.
-- **Zero-impact runs skip the relaxation, so a null control comes out
+- [ ] C3. **Zero-impact runs skip the relaxation, so a null control comes out
   athermal.** `run_cascade_to_fluence` and the out-of-process script
   builder both put the between-impact relaxation INSIDE the per-impact
   loop, so a zero-fluence run issues no `run` command at all and ends
@@ -67,7 +67,7 @@
 
 <!-- Tasks related to implementation. -->
 
-- [ ] CODE — `sabsim bootstrap generate` reuse path: rebuilding the
+- [ ] C4. CODE — `sabsim bootstrap generate` reuse path: rebuilding the
   library today re-runs ALL of Collection 1 (~30 min on an H100 for
   silicon, mostly the melt-quench glass) even when only the descriptor
   cutoff or the warm-run temperature changed (T-36 → the 2026-08-29
@@ -76,7 +76,7 @@
   descriptor-only change re-describes and a warm-only change re-runs
   the warm family alone. Paul asked 2026-08-29.
 
-- [ ] **Dead code: `_reanneal_force_model` has no callers.**
+- [ ] C5. **Dead code: `_reanneal_force_model` has no callers.**
       `pipeline/live_stages.py:677` still defines the gentle re-anneal's
       force-model resolver, but nothing calls it — the 2026-08-08
       cascade-only re-arch (§3.4) moved the heal and the §3.5 gate into
@@ -94,7 +94,7 @@
       under the universal model, from the study's `[protocol.reanneal]`
       schedule — so revive or rewrite that block rather than delete it.
 
-- [ ] **PROPAGATE UP THE CHAIN: two changes landed in CODE on 2026-07-22
+- [ ] C6. **PROPAGATE UP THE CHAIN: two changes landed in CODE on 2026-07-22
       that the documents above do not yet describe.** Both are real
       design decisions, not implementation detail, so they belong in
       ARCHITECTURE/DESIGN before they drift.
@@ -135,7 +135,7 @@
       stays the default, and bringing up a new material is an explicit,
       per-run, job-script-visible choice whose results are provisional.
 
-- [ ] **The non-cubic box fix lives in a JOB SCRIPT, not the builder.**
+- [ ] C7. **The non-cubic box fix lives in a JOB SCRIPT, not the builder.**
       `jobs/bulk_si/run_activation.py:orthogonalize_in_plane` now handles
       a hexagonal surface by swapping in the orthogonal `(a, a + 2b)`
       supercell — needed because alpha-quartz(001) leans at EXACTLY
@@ -148,7 +148,7 @@
       material going through `sabsim run` still has the problem —
       including `si-sio2`.
 
-- [ ] **`si-sio2` names a crystal file that does not exist.**
+- [ ] C8. **`si-sio2` names a crystal file that does not exist.**
       `share/templates/study_spec.toml` points wafer B at
       `src/sabsim/structure/data/sio2_beta_cristobalite.cif`; there is no
       such file, so the member has never been runnable. We now ship
@@ -164,7 +164,7 @@
       cif`; the cristobalite and a LiNbO3 CIF are what to recover. Do
       this with the batched node validations.
 
-- [~] **Silica activation reference — STAND-IN shipped, real numbers
+- [~] C9. **Silica activation reference — STAND-IN shipped, real numbers
       still open.** `share/activation/O_Si.toml` now EXISTS as a
       `real = false` stand-in (Phase-3 item 6, 2026-08-21), so the gate
       RUNS on silica instead of reporting UNRESOLVED for a missing file.
@@ -176,7 +176,7 @@
       operating point + a literature-guided 1.62 A peak / 2.0 A cutoff).
       Same for `Li_Nb_O.toml` (LiNbO3 stand-in, also shipped item 6).
 
-- [ ] **MLIP INTEGRATION STATUS — the socket is built, the plug is
+- [ ] C10. **MLIP INTEGRATION STATUS — the socket is built, the plug is
       prototyped, they have NEVER been connected (2026-07-22).** The whole
       MLIP / ALF / committee layer is design-complete and its riskiest
       claim is prototype-proven, yet it has ZERO integration with the
@@ -253,7 +253,7 @@
       "Design" column; it is the honest bridge between STRUCTURAL 1b
       (design: RESOLVED) and a pipeline that actually runs on the MLIP.
 
-- [ ] NEXT — replace the skeleton stubs with the real Si/Si run, in
+- [ ] C12. NEXT — replace the skeleton stubs with the real Si/Si run, in
       slices, each landing behind its already-frozen contract. Order:
       1a. GENERAL slab builder — DONE (2026-07-14). ONE
          `structure/slab_builder` (retired the Si-only `structure/si_slabs`
@@ -415,7 +415,7 @@
       integration (the two that need LAMMPS). The Wave-4 knob follow-on
       (three §2 NumericalKnobs) is tracked in the PSEUDOCODE section
       above.
-- [ ] Bonded-quality grading — `contact_quality` / cross-interface bonds
+- [ ] C14. Bonded-quality grading — `contact_quality` / cross-interface bonds
       / contact fraction (promoted 2026-07-15 from slice-3 and slice-5
       sub-notes). `driver/analysis.py` computes the geometric contact
       criteria but NOT the bonded-quality grade, which reuses the §8
@@ -423,7 +423,7 @@
       `contact_area_fraction`, `DESIGN.md` §6.4) that is not built yet.
       Ties to the §8 characterization build (Wave 4); tracked separately
       here so the grade is not forgotten inside the press/pull ledger.
-- [ ] Node-validate the MISMATCHED build end to end (opened 2026-08-07,
+- [ ] C21. Node-validate the MISMATCHED build end to end (opened 2026-08-07,
       from Phase B above). Si/silica emerges commensurate in unit tests,
       but the coincidence matcher's real output has only run the
       activate -> assemble -> bond chain node-side for Si/Si (identity). Run
@@ -432,7 +432,7 @@
       the `si-sio2` CIF fix and silica activation references (both open
       items above).
 
-- [ ] **Reconcile the universal-cascade re-arch tails — docs and dead
+- [ ] C22. **Reconcile the universal-cascade re-arch tails — docs and dead
       code lagging a flow that already changed (A.4, review
       2026-08-21).** The code went cascade-only + universal-default,
       but leftovers still describe the old flow: (1) `mlip_reanneal` /
@@ -478,7 +478,7 @@
       §11.2's "seed committee" is retired in favour of
       `build_collection1`. The CODE-side cosmetics (1), (2), (4), (5)
       remain; (1) is overtaken by the heal returning to activate.
-- [ ] **Small code/doc drifts surfaced by the review (A.5,
+- [ ] C23. **Small code/doc drifts surfaced by the review (A.5,
       2026-08-21) — reconcile each toward the correct side.** (1)
       `loader.py` enforces only `len(pull_rate_ladder) >= 1`, but
       PSEUDOCODE §2 and the field doc say ">= 3 rates over a decade".
@@ -492,7 +492,7 @@
       provenance is lost today. (4) The `ZSLGenerator` call omits the
       `max_angle_tol` and `lowest=false` (`slab_builder.py:378`) that
       PSEUDOCODE §7.6 maps the one physical knob onto.
-- [ ] **Analyzer is a hardcoded tuple, not the §6.7 registry, and M1
+- [ ] C24. **Analyzer is a hardcoded tuple, not the §6.7 registry, and M1
       is not per-rate (review 2026-08-21).** `run_analyzer_live`
       (`live_stages.py`) emits a fixed Measure tuple; DESIGN §6.7 /
       PSEUDOCODE §8.1 specify a `registered_measures()` registry the
@@ -503,7 +503,7 @@
       the rate in provenance. Related to the M2/M3/M5 measures build
       (already tracked) and the committee-sigma item (uncertainty is
       still hardcoded 0.0).
-- [ ] **Spec-layer static checks the review found deferred or absent
+- [ ] C25. **Spec-layer static checks the review found deferred or absent
       (2026-08-21).** (1) The §1.5 "pair species-union == potential's
       global type map" check — documented as the SHARPEST static check
       — is in practice deferred to a hardcoded `KNOWN_SPECIES` set
@@ -514,7 +514,7 @@
       the §1.7 exact round-trip is one-way (file->object) only.
       (`controls_disagree` and the difference-set are separately
       tracked / descoped.)
-- [ ] **Universal cascade over-coordinates Si — the coordination
+- [ ] C26. **Universal cascade over-coordinates Si — the coordination
       metric blocks the `validated=True` flip (T-10, review
       2026-08-21).** Full-fluence universal DPA-2.4-7M activation of a
       ~2880-atom Si slab (jobs 16324481 + 16345032) FAILED the §3.5
@@ -529,7 +529,7 @@
       is the coordination reference/band in `share/activation/Si.toml`
       mis-set (a documented stand-in)? Decide before the flip. These
       numbers were never written to LEDGER — capture with a T-10 entry.
-- [ ] **Promote the T-17 probes into src/ + write the belated T-17
+- [ ] C27. **Promote the T-17 probes into src/ + write the belated T-17
       LEDGER entry (Phase-2 mining, 2026-08-21).** The uncommitted
       `t17_dpa_lattice/` probes proved the two pieces A.2/A.3 need,
       with GPU numbers that live only in scratch JSON — capture them in
@@ -591,7 +591,7 @@
       the oxide bond can now run the REAL gate per wafer. REMAINING: real
       DFT/exp reference numbers (the silica/LiNbO3 stand-in items above),
       and the node validation of the oxide bond under the real gate.
-- [ ] **The §5.6 atom-conservation gate has a BLIND SPOT over the press
+- [ ] C29. **The §5.6 atom-conservation gate has a BLIND SPOT over the press
       phase (T-18 correction, 2026-08-22).** `pull_at_rate` captures the
       conservation baseline at PULL start, so any atom lost during the
       PRESS (or settle) is invisible to the gate: T-18-rerun ejected
@@ -605,7 +605,7 @@
       just across the pull. Also: `contact_reached` can fire on
       flying-atom stress spikes, so a press verdict should not rest on it
       alone -- a disintegrated pair is not a bonded one.
-- [ ] **Rebuild the oxide validation pair BEFORE re-validating the press
+- [ ] C30. **Rebuild the oxide validation pair BEFORE re-validating the press
       (T-18 correction, 2026-08-22).** T-18 pressed a thin-ribbon cell
       (`t12_val/match.pkl`: aspect 5.2:1/6.35:1, tilings 1x6/1x5, x = one
       unit cell) built on CIF lattices -- the ~24 GPa configuration the
@@ -622,7 +622,7 @@
       is also the concrete motivation to WIRE item-4's worst-axis metric
       into `match_surfaces` ranking (the A.3 follow-on) and to WIRE the
       §2.2 rescale into the oxide build path.
-- [ ] **Deploy the universal-GPU activate through the mainline
+- [ ] C31. **Deploy the universal-GPU activate through the mainline
       `prepare` path — two coupled regressions in the per-job route
       (review 2026-08-21).** The `prepare`/`run_member_job` activate
       path was last green 2026-07-30 (job 15454930, si-si DEPLOY
