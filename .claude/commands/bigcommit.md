@@ -44,8 +44,8 @@ top holds only the four chain documents, `TODO.md`, and `README.md`;
 For each changed source file or document:
 - Check that the affected `dev/vision/`, `dev/architecture/`, and
   `dev/design/` sections still accurately describe the system.
-- Check that completed TODO items are marked `- [x]` in their list
-  under `dev/todo/`.
+- Check that completed TODO items are marked `- [x]` and moved to
+  `dev/todo/archive.md`, under the heading for their list.
 - Check that new design decisions are recorded in the appropriate
   document rather than only in the commit message.
 

@@ -29,7 +29,7 @@ Read `dev/TODO.md`, which is the index of the task lists. Then search
 the files it names under `dev/todo/` (every one except the archive)
 for unchecked items, with Grep on the pattern `^ *- \[ \]`, and for
 partly done ones, `^ *- \[~\]`. Do not read the lists whole: they are
-long and hold the resolved items too, and the one-line
+long, and the one-line
 statement of each open item is all this step needs.
 
 **Step 2: Summarize**

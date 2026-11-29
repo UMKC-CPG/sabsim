@@ -36,7 +36,8 @@ code base.
 
 ## Archive
 
-[`archive.md`](todo/archive.md) is where resolved items go.
+[`archive.md`](todo/archive.md) is where resolved items go. It holds
+them grouped by the list each was resolved in.
 
 <!-- Add a row here in the SAME edit that creates the file. -->
 
@@ -45,8 +46,6 @@ code base.
 Each has a task in `todo/chain-layout.md`. None is to be repaired in
 passing.
 
-- **Resolved items are still in place.** Ticked entries sit beside
-  the open ones in their original lists; the archive is empty.
 - **Entries carry no tag or number,** except in `chain-layout.md`.
   An entry is cited by its bold title and its date, not by a tag
   such as `D12`.
@@ -71,5 +70,13 @@ is ticked nobody reads it again. Move the detail up and leave the
 entry pointing at the section. See "Chain Discipline" in
 `../CLAUDE.md`.
 
+**Completed items move to `todo/archive.md`** with a `- [x]`, under
+the heading for the list they came from and with their text
+unchanged, so that a citation of an entry by its title still
+resolves. Moving them is what keeps each list short enough to read
+whole: a list that is half ticked boxes hides the half that matters.
+An entry marked `- [~]` stays in its list until it is finished.
+
 **A list that outgrows one file splits by topic.** `code.md` becomes
-an index over `code/`, with one file per subsystem.
+an index over `code/`, with one file per subsystem. The archive
+splits the same way, by list or by year.
