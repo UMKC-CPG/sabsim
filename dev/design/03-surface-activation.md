@@ -93,6 +93,15 @@ border-thermostat + NVE-interior design is standard radiation-damage
 practice and is robust across a *range* of energy and dose, so we design
 the root cause rather than inherit a tuned single point.
 
+The border thermostat's coupling time is the numerical knob
+`langevin_damping` (§1.2). ONE value serves every Langevin border in
+the program: the cascade's heat sink here, the heal of §3.4, and the
+press of §5.2. Its target temperature is `press_temperature`, as
+stated above. A single knob keeps the surfaces prepared and the
+interface pressed under the same heat bath (0.5 ps in the project
+template; added 2026-11-29, the knob was in the code before it was
+written here).
+
 **Per-impact cycle:** insert the projectile above the surface with the
 spec'd velocity → NVE cascade → short border-thermostatted relaxation →
 repeat to the target fluence. Two details the cascade needs
@@ -110,8 +119,12 @@ cascade step spends TEN TIMES the steps for the same physical duration
 — measured at 49% of a whole single-impact run (`install/tests/
 LEDGER.md` T-21) — for no physics. The re-anneal (§3.4) already ran at
 the MD step; the between-impact relaxation was brought into line with
-it on 2026-08-23. And the cascade **duration is sized for the impact
-energy** —
+it on 2026-08-23. Both steps are numerical knobs (§1.2):
+`cascade_timestep` is the LARGEST step the adaptive cascade may take,
+and `md_timestep` is the ordinary step of the relaxation, the heal,
+and every press, settle and pull (0.1 fs and 1.0 fs in the project
+template; named here 2026-11-29, both were in the code before). And
+the cascade **duration is sized for the impact energy** —
 a higher-energy impact deposits more and takes longer to dissipate — not a
 constant step count that would cut a 500 eV cascade off early. **Execution
 uses a persistent LAMMPS driver** — the LAMMPS **Python binding**, held

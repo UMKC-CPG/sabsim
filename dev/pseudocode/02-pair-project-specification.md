@@ -11,6 +11,8 @@ reference pair makes a second project folder.
 
 ```
 record Project:
+    description:       string              # free text, carried into
+                                           # the report as provenance
     pair:              PairSpecification   # exactly ONE
     project_directory: path                # the folder the project file
                                            # sits in, set by the loader
@@ -33,6 +35,26 @@ record PairSpecification:
                                   # not settings
                                   # (DESIGN §1.3); this POINTER is one,
                                   # for provenance (DESIGN §1.6, §6.6).
+    material_domain: string       # the structural and chemical regime
+                                  # the pair lies in; must lie INSIDE
+                                  # the recipe's (DESIGN §4.8, §1.5)
+    potential:     PotentialSpec  # the force models it runs under
+
+record PotentialSpec:
+    # ONE block per project file. It lives here, not in the
+    # environment, because the project file is the provenance record:
+    # what changes the physics is written down (DESIGN §1.6, §4.7).
+    universal_model:    string    # a row of the supported-universal-
+                                  # model table (DESIGN §4.7): derives
+                                  # the lattice (§7.2), runs the cascade
+    universal_weights:  path      # where that model's file is here
+    production_weights: path      # the model of the heal, press, settle
+                                  # and pull: the committee potential_ref
+                                  # names, or one frozen file until the
+                                  # bootstrap (§11) makes a committee
+    allow_unvalidated:  boolean   # the on-record opt-in to a model that
+                                  # has not cleared the §10.6 gate; its
+                                  # results are reported as exploratory
 
 record MaterialKnobs:             # one per wafer; two wafers per pair
     cif_source:        path        # AUTHORITATIVE crystal (a CIF):
@@ -171,6 +193,27 @@ record NumericalKnobs:
     detector_smoothing_window: number  # smooths each §12.2 detector series
     detector_prominence:    number    # min event prominence vs §5.4 floor
     frame_budget:           integer   # max frames to step 8; §1.2 knob
+    md_timestep:            number    # the ordinary MD step: heal,
+                                      # press, settle, pull, and the
+                                      # between-impact relaxation
+                                      # (DESIGN §3.3)
+    cascade_timestep:       number    # the LARGEST step the adaptive
+                                      # cascade may take (§10.2,
+                                      # DESIGN §3.3)
+    langevin_damping:       number    # coupling TIME of every Langevin
+                                      # border: cascade, heal, press
+                                      # (DESIGN §3.3)
+    minimum_cell_width:     number    # narrowest the box may be, as a
+                                      # perpendicular width (DESIGN §2.4)
+    target_footprint_area:  number    # box area the dose is spread
+                                      # over (DESIGN §2.4, §3.6)
+    slab_thickness:         number    # chosen total slab thickness;
+                                      # the §7.4 floor may raise it
+                                      # (DESIGN §2.5)
+    slab_vacuum:            number    # open space above the face, for
+                                      # the projectile (DESIGN §2.5)
+    bulk_cells_per_axis:    integer   # size of the §7.2 bulk-relaxation
+                                      # block, in cells (DESIGN §2.2)
 
 record EnsembleKnobs:
     # TWO sampling axes, not one (notes/v1-values.md; DESIGN §6.6). The

@@ -131,8 +131,10 @@ on it.
   levels of §7.5, the contact-gap averaging window, stress window,
   stress floor, control interval and press time budget of §5.2, the
   settle duration of §5.3, the depth-profile layer width and the
-  disorder scatter multiple of §3.5, slab thickness, cell size. How
-  carefully we compute.
+  disorder scatter multiple of §3.5, slab thickness, cell size; the
+  two MD timesteps and the border thermostat's damping time of §3.3;
+  the vacuum above a slab (§2.5) and the size of the bulk-relaxation
+  block (§2.2). How carefully we compute.
 - **Ensemble** — the master seed and the realization count.
 - **Deployment** — resource class, node counts, walltime, modules. This
   lives in a *separate document* (`ARCHITECTURE.md` §4.1) and the pair

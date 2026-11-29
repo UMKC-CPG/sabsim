@@ -72,6 +72,14 @@ the committee (see below). Two consequences follow:
   learning error and not partly as a settings mismatch between the two
   sides of the comparison.
 
+The relaxation runs on a small periodic block of the bulk crystal:
+`bulk_cells_per_axis` copies of the crystal's own cell along each
+axis (three in the project template). It is a numerical knob (§1.2)
+and not a constant, because a block large enough for one crystal's
+cell need not be large enough for another's. Refine it and the
+derived lattice must not move (added 2026-11-29; the knob was in the
+code before it was written here).
+
 **Cold start.** At the very beginning there is no production committee to
 relax under — the bootstrap (§4.5) has not yet trained one. So "the
 current potential" means the **universal foundation MLIP** — the *same*
@@ -347,7 +355,12 @@ it lays down identical copies of an already-matched cell.
 
 Slab generation itself is adopted machinery: cleave the relaxed bulk
 along the requested Miller face, tile it to the shared cell, add vacuum.
-Three decisions sit on top of it.
+How much vacuum is the numerical knob `slab_vacuum` (§1.2): the open
+space left above the face, which the step-4 projectile is born in
+and falls through (§3.3), so it must exceed the height the projectile
+starts at (30 Å in the project template; added 2026-11-29, the knob
+was in the code before it was written here). Three decisions sit on
+top of slab generation.
 
 **Thickness is a criterion, not a constant.** A slab must retain enough
 undamaged crystal beneath the activated skin to behave like a substrate:
