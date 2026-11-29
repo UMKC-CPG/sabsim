@@ -23,7 +23,8 @@ in its list. Each history is the entry as it stood on 2026-11-29. -->
       (`DESIGN.md` §1.2, §1.4). Serialization FORMAT resolved to **TOML**
       (ratified 2026-07-13, `DESIGN.md` §1.8); the schema mechanism on
       top of it stays a follow-on. Templates authored:
-      `share/templates/study_spec.toml` and `share/templates/deployment_rc.toml`.
+      `share/templates/study_spec.toml` and
+      `share/templates/deployment_rc.toml`.
       ROOT-ESTABLISHING mechanism DECIDED (2026-07-17): the three roots
       (`SABSIM_SCRATCH` / `SABSIM_SHARE` / `SABSIM_LOCAL`) are NOT in the
       deployment TOML — they must exist before Python starts (one names
@@ -404,7 +405,8 @@ in its list. Each history is the entry as it stood on 2026-11-29. -->
       fixed en route: `bulk_relax_commands` now inserts `atom_modify map
       yes` before `read_data` for a message-passing MLIP (it was classical-
       only and silently deepmd-incompatible). Docs propagated (DESIGN
-      §2.2, ARCH §4.4, PSEUDOCODE §7.2); 10 unit tests added; 61 green. CODE STATUS 2026-08-21 (supersedes the 2026-08-06 line above):
+      §2.2, ARCH §4.4, PSEUDOCODE §7.2); 10 unit tests added; 61 green.
+      CODE STATUS 2026-08-21 (supersedes the 2026-08-06 line above):
       the matcher (`match_surfaces`, pymatgen ZSLGenerator) is now
       WIRED through `build_standalone_half`, and the strained
       real-mismatch assembly is BUILT (Phase B, branch

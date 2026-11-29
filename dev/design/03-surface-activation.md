@@ -127,10 +127,14 @@ template; named here 2026-11-29, both were in the code before). And
 the cascade **duration is sized for the impact energy** —
 a higher-energy impact deposits more and takes longer to dissipate — not a
 constant step count that would cut a 500 eV cascade off early. **Execution
-uses a persistent LAMMPS driver** — the LAMMPS **Python binding**, held
-in-process across every impact (`ARCHITECTURE.md` §4.1), *not* a fresh
-process plus a full-slab disk round-trip per impact as prior art does — at
-the doses SAB needs (thousands of impacts) that overhead is prohibitive.
+is ONE engine session per half** — every impact, the strip and the heal
+are written as a single input script and run by one `lmp` process, OUT
+OF PROCESS under the universal model's own bundle (§4.7, ARCHITECTURE
+§4.4) — *not* a fresh process plus a full-slab disk round-trip per impact
+as prior art does; at the doses SAB needs (thousands of impacts) that
+overhead is prohibitive. (Revised 2026-11-29: this sentence had still
+described the in-process Python binding, which the press and pull of §5
+use and the cascade no longer does.)
 
 ### 3.4 The MLIP re-anneal (a SABSIM addition)
 

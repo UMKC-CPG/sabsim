@@ -32,8 +32,8 @@
       with the new setting `minimum_cell_width` (DESIGN §2.3/§2.4,
       LEDGER T-45). OPEN: rerun the si_sio2 chain; rebuild the T-20
       oxide cell (0.4 % short); wire the stiffness-weighted split.
-      Earlier text follows. (b-old) The Si(100)/alpha-quartz(001) shared cell the
-      matcher solved is degenerate — 466,578 atoms, a 1.36 A y-extent
+      Earlier text follows. (b-old) The Si(100)/alpha-quartz(001) shared
+      cell the matcher solved is degenerate — 466,578 atoms, a 1.36 A y-extent
       with 48 A skew — and the cascade aborted; the matcher must refuse
       a cell like that, and the beta-cristobalite stand-in question
       (project template comment) is now live. (c) `jobs/si_si`
@@ -124,7 +124,7 @@
       when task #8's seam test is proven. Do NOT build on this.
 
 - [ ] A18. **General-triclinic support — lift the orthogonal-cell boundary
-      (documented 2026-07-29 in `ARCHITECTURE.md`).** The facing-pair
+      (documented 2026-07-29 in ARCHITECTURE §2.3).** The facing-pair
       builder reduces any REMOVABLE in-plane tilt to zero
       (`slab_builder.orthogonalize_in_plane`), which lands every v1 Si and
       SiO2 face on an orthogonal cell — but a genuinely oblique face (a
@@ -136,8 +136,8 @@
       coordinates against the cell matrix, or the LAMMPS reduced-tilt
       convention). NOT needed for v1's material pairs; this is the single
       known blocker to running an arbitrary crystal face. See the
-      `orthogonalize_in_plane` note further down and the restart round-trip
-      that motivated the reduction (resume-smoke item).
+      `orthogonalize_in_plane` note in A38, with the restart round-trip
+      of the resume smoke test that motivated the reduction.
 
 <!-- Pre-DESIGN priority cluster. These four holes are load-bearing for
 the DESIGN level and should be resolved before DESIGN.md is filled in.
