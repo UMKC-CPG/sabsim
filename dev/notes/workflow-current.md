@@ -1,5 +1,14 @@
 # The SABSIM workflow as it stands — commands, potentials, gaps
 
+> **Document hierarchy:** this is a working note, not a level of the
+> chain (VISION → ARCHITECTURE → DESIGN → PSEUDOCODE → code). It
+> records thinking and specifies nothing. Where something here became
+> a decision, the chain section that holds it is binding and this
+> note is only its provenance.
+>
+> Superseded as the planning reference by
+> `state-of-sabsim-2026-08-26.md`, which says so in its opening.
+
 **Written 2026-08-25** by reading the code, not from memory. Every claim
 below cites the file that makes it true. Where the chain is silent or a
 stage is a stub, this note says so rather than describing the intent as

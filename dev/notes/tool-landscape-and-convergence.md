@@ -1,5 +1,11 @@
 # The tool landscape, the data flow, and what "converged" means
 
+> **Document hierarchy:** this is a working note, not a level of the
+> chain (VISION → ARCHITECTURE → DESIGN → PSEUDOCODE → code). It
+> records thinking and specifies nothing. Where something here became
+> a decision, the chain section that holds it is binding and this
+> note is only its provenance.
+
 > **Status:** A session note, not part of the five-level document chain.
 > Written 2026-07-24 to ground the decision on where the accurate
 > reference-calculation settings should live (the choice between

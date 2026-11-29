@@ -1,5 +1,11 @@
 # SABSIM run flow: current (grounded) and proposed
 
+> **Document hierarchy:** this is a working note, not a level of the
+> chain (VISION → ARCHITECTURE → DESIGN → PSEUDOCODE → code). It
+> records thinking and specifies nothing. Where something here became
+> a decision, the chain section that holds it is binding and this
+> note is only its provenance.
+
 Working note, 2026-08-05. NOT canonical yet — a reviewable synthesis to
 decide what lands in VISION / ARCHITECTURE / DESIGN and at which level.
 

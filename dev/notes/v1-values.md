@@ -1,5 +1,11 @@
 # v1 Knob Values — RATIFIED
 
+> **Document hierarchy:** this is a working note, not a level of the
+> chain (VISION → ARCHITECTURE → DESIGN → PSEUDOCODE → code). It
+> records thinking and specifies nothing. Where something here became
+> a decision, the chain section that holds it is binding and this
+> note is only its provenance.
+
 > **Status:** RATIFIED (2026-07-13). The three open forks are resolved
 > (see "Ratified decisions" immediately below); the serialization format
 > is TOML. These literature-anchored values are now the v1 frozen point.

@@ -11,11 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL11. Give each working note the non-chain preamble that
-  `dev/README.md` asks for. Of the nine notes only
-  `notes/prior-art.md` says in its header that it is not a level of
-  the chain; `notes/v1-values.md` says so under "Role".
-
 - [ ] CL12. Decide which of the rest of the project template to
   adopt. This migration brought the layout rule, the split tool,
   three commands and two `CLAUDE.md` sections. Not brought: the
