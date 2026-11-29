@@ -962,6 +962,17 @@ the tag instead of a position ("the item above"). -->
   and date, which no search can resolve reliably, and `/focus` can
   only show titles.
 
+- [x] CL6. Distill the long task entries. Most of their length is
+  not a plan to code from but a dated journal of finished work, with
+  a short open remainder. Done for the seven longest (A35, C12, A15,
+  D26, D34, C27, D44): each keeps its title, its tag and what
+  remains, and its former text is in the archive under "Histories
+  of entries still open", or in `notes/` for D44. The other entries
+  were then read and left whole, by decision (2026-11-29): distill
+  only what is clearly redundant, and no entry repeats itself or
+  another. Nothing was moved into `pseudocode/`. References to an
+  entry by position now name its tag.
+
 ### Histories of entries still open
 
 <!-- An entry whose open remainder was distilled leaves its former

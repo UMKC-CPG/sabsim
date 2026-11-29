@@ -11,19 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL6. Distill the long task entries. Most of their length is
-  not a plan to code from but a dated journal of finished work, with
-  a short open remainder. For each: keep the title, the tag and what
-  remains; move the former text, unchanged, to the archive under
-  "Histories of entries still open"; and check the remainder against
-  the source, saying so where it looks done. A deferred analysis
-  goes to `notes/` instead. Move text into `pseudocode/` only when
-  the cited section can be shown to lack it. Done for the seven
-  longest (A35, C12, A15, D26, D34, C27, D44). Left: the entries
-  still over about twenty lines, the four "depth-first pass DONE"
-  markers (D13, D14, D15, P6), and D41, "RESUME HERE (2026-07-21)".
-  C10 is a status table and stays whole.
-
 - [ ] CL7. Decide how sections cite each other now that `DESIGN.md`,
   `PSEUDOCODE.md` and `ARCHITECTURE.md` are indexes. The sections
   write "`DESIGN.md` §2.6" several hundred times. These still

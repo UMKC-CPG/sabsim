@@ -53,7 +53,8 @@ passing.
   the oldest ARCHITECTURE entry. Entries added since take the next
   free number.
 - **Many entries are long.** Most of the length is a dated journal
-  of finished work inside an entry that is still open (CL6).
+  of finished work inside an entry that is still open. The seven
+  longest were distilled; the rest are left whole by decision.
 - **Each list opens with its original heading,** "## CODE" and not
   "# Tasks: CODE" as the project template writes it.
 
