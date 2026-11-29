@@ -1,0 +1,24 @@
+# Cut list for dev/DESIGN.md -> dev/design/
+#
+# Read by .claude/commands/scripts/split_document.py. Each line gives
+# the line of DESIGN.md (as of commit b793ecc) at which a section begins
+# and the file that section was moved to. Kept as the record of
+# exactly where the document was cut.
+#
+# The head (the 40 lines above section 1) was folded into the new
+# index, dev/DESIGN.md, and 00-head.md was then deleted. To verify
+# the split again, recover that commit's DESIGN.md, restore the head
+# with `head -n 40` into design/00-head.md, and run --verify.
+
+head   design/00-head.md
+41     design/01-pair-specification.md
+419    design/02-structure-builder.md
+1067   design/03-surface-activation.md
+1602   design/04-mlip-backend-bootstrap.md
+2361   design/05-bond-debond-md.md
+2898   design/06-bond-outcome-analyzer.md
+3349   design/07-quality-gates-diagnosis.md
+3828   design/08-step-8-characterization.md
+4241   design/09-run-artifacts-reporting.md
+4311   design/10-deployment.md
+5274   design/11-resuming-interrupted-run.md
