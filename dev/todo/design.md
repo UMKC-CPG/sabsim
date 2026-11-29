@@ -6,6 +6,16 @@
 <!-- Tasks related to algorithms and data structures, mathematical
 foundations, interaction rules. -->
 
+- [ ] D57. **State the sign convention for force and stress in the
+      chain.** The Engine contract says grip reactions are positive
+      in tension (`driver/engine.py`), and LAMMPS pressure is positive
+      in compression (`driver/lammps_engine.py`), but neither DESIGN
+      nor PSEUDOCODE says so. Write it where the quantities are
+      defined, DESIGN §5 and PSEUDOCODE §9, after checking the wording
+      against what the driver does. An unstated convention once gave
+      a work of separation of the wrong sign that failed no test (C12
+      history). Opened 2026-11-29 by CL9.
+
 - [ ] D1. **Retire the walking-skeleton residue (Paul, 2026-08-28).** The
       walking skeleton has become a walking person, and some one-off
       scaffolding from the skeleton period is still on the path every

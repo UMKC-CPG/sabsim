@@ -11,12 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL9. Decide whether DESIGN gets a notation section. The
-  template's DESIGN index fixes symbols, units and sign conventions
-  once for all sections; here each section defines its own. If
-  one is wanted, collect the definitions already in sections 2, 5
-  and 6 rather than writing new ones.
-
 - [ ] CL10. Replace citations of a person with citations of a
   section. Twenty-eight lines in the chain sections and the task
   lists give a person's name as the source of a decision. A reader

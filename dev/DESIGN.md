@@ -76,6 +76,19 @@ rest) are rows of the table below.
 <!-- Add a row AND its link line here in the SAME edit that creates
      the file. Numbers are never reused. -->
 
+## Where shared terms are defined
+
+DESIGN is written in prose and has no notation section (decided
+2026-11-29): its few symbols are each used in one section only. The
+terms that cross sections are defined once, here:
+
+- **Units** — §1.5. Every value carries its own unit; there is no
+  document-wide unit system.
+- **The measures M1 to M5** — §6.4. Cited from §5, §7, §8 and §10.
+- **Committee uncertainty** (`σ_E`, `σ_F`) — §4.4.
+- **The sign of force and stress** — not yet stated in the chain;
+  task D57.
+
 ## Irregularities carried from the single-file document
 
 These are recorded so that a reader is not misled by them, and each
@@ -84,8 +97,6 @@ passing.
 
 - **Each section file opens with its original heading,** "## 2."
   and not "# Design 2." as the project template writes it.
-- **No notation section.** Symbols, units and sign conventions are
-  defined in the sections that use them rather than once here.
 
 ## Conventions
 

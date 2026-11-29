@@ -1,15 +1,10 @@
 
 
-- [x] CL8. Bring the carried preambles up to date. Each index keeps
-  the old document's preamble unchanged, and three of them describe
-  an earlier state: VISION's status ("first-pass mapping … not yet
-  settled"), PSEUDOCODE's "PASS 1 — the walking skeleton" note and
-  its comment naming six sections where there are now fourteen, and
-  DESIGN's comment on the order in which its sections were filled.
-  The top-level `README.md` likewise still calls DESIGN and
-  PSEUDOCODE scaffolds and lists a `HANDOFF.md` that is gone, and
-  `CLAUDE.md` gives the test command as `pytest tests/` although
-  the suite is under `src/tests/`.
-  DONE 2026-11-29 for the six items named. The ARCHITECTURE status
-  line and DESIGN's prior-art guide were not named here and are
-  unchanged.
+- [x] CL9. Decide whether DESIGN gets a notation section. The
+  template's DESIGN index fixes symbols, units and sign conventions
+  once for all sections; here each section defines its own. If
+  one is wanted, collect the definitions already in sections 2, 5
+  and 6 rather than writing new ones.
+  DECIDED 2026-11-29: no notation section. The DESIGN index lists
+  where the shared terms are defined, and D57 tracks the one gap,
+  the sign of force and stress.
