@@ -39,6 +39,9 @@ the former single-file document, carried over unchanged.
 
 ## Irregularities carried from the single-file document
 
+Each has a task in `todo/chain-layout.md`. None is to be repaired in
+passing.
+
 - **Each section file opens with its original heading** and carries
   no `Parent:` line pointing back at this index.
 - **Citations still use the single-file names.** A section writes

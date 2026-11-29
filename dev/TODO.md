@@ -24,21 +24,32 @@ marked `- [~]` is partly done; its text says what remains.
 | [`pseudocode.md`](todo/pseudocode.md) | Algorithm specifications |
 | [`code.md`](todo/code.md) | The implementation under `src/` |
 
+## Lists by campaign
+
+A campaign cuts across the levels: it is one bounded body of work
+followed from VISION down to code, or one hunt through the whole
+code base.
+
+| File | Tags | Campaign |
+| --- | --- | --- |
+| [`chain-layout.md`](todo/chain-layout.md) | CL | Repairs after the split |
+
 ## Archive
 
 [`archive.md`](todo/archive.md) is where resolved items go.
 
-<!-- Add a row here in the SAME edit that creates the file. A
-     campaign (one bounded body of work followed across the levels,
-     or one hunt through the whole code base) gets its own file and
-     its own table, "Lists by campaign", above the archive. -->
+<!-- Add a row here in the SAME edit that creates the file. -->
 
 ## Irregularities carried from the single-file document
 
+Each has a task in `todo/chain-layout.md`. None is to be repaired in
+passing.
+
 - **Resolved items are still in place.** Ticked entries sit beside
   the open ones in their original lists; the archive is empty.
-- **Entries carry no tag or number.** An entry is cited by its bold
-  title and its date, not by a tag such as `D12`.
+- **Entries carry no tag or number,** except in `chain-layout.md`.
+  An entry is cited by its bold title and its date, not by a tag
+  such as `D12`.
 - **Many entries are long.** Some hold a plan detailed enough to
   code from, which belongs in a `pseudocode/` section (see below).
 - **Each list opens with its original heading** and carries no
