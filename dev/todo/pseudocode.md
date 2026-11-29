@@ -48,7 +48,7 @@
       (`detector_smoothing_window`, `detector_prominence`, `frame_budget`);
       add them to `src/sabsim/spec/records.py` + the study-spec template
       when step-8 is built (Wave 4). Their VALUES are the DESIGN §8.9
-      follow-ons tracked above.
+      follow-ons tracked as D30.
 - [~] P7. §9.2 THERMOSTAT BORDER — border-integration half RESOLVED and
       FIXED (2026-07-17); the grip-integration half stays open. Found on
       a compute node (stage 5, 2026-07-16) by running the real press: the
@@ -75,7 +75,7 @@
       setforce` on the bottom grip acts as a READ-BACK mechanism rather
       than a hold. Deliberately untouched by the border fix; entangled
       with §9.4's "what does the settle hold?" decision.
-- [ ] P9. Note on BOTH findings above: neither is visible to the mock, and
+- [ ] P9. Note on BOTH findings (P7, P8): neither is visible to the mock, and
       that is structural rather than an oversight in the tests.
       `MockEngine.grip_reaction` returns a scripted number whether or
       not the command stream ever defined the fix it names, and the mock

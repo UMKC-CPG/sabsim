@@ -92,7 +92,7 @@ foundations, interaction rules. -->
       be checked to lie INSIDE the recipe's — containment, not equality,
       since a silicon-and-silica recipe legitimately covers a silica-only
       member. (d) **Lift §4.7's registry key to (species, domain)** —
-      DONE 2026-07-24, see the item below.
+      DONE 2026-07-24, see D8.
 - [ ] D7. **Restore beta-cristobalite as the Si/SiO₂ counterface** (surfaced
       2026-07-24 by phase-three validation, which refused the shipped
       template). The `si-sio2` member named
@@ -189,7 +189,7 @@ foundations, interaction rules. -->
       Left for the programmer: (1) pin those knobs' VALUES plus the frozen
       v1 fluence / energy / normal incidence — the validation-metric
       thresholds and the re-anneal protocol are already tracked in the
-      STRUCTURAL 1b follow-on below (g(r) / ring / coordination vs DFT +
+      STRUCTURAL 1b follow-on (D16) (g(r) / ring / coordination vs DFT +
       experiment), so not duplicated here. (2) WIRING decision: `DESIGN.md`
       §3.5 says the activation gate "feeds the potential-quality gate (§7;
       STRUCTURAL 1b)", but §10 only gates the PIPELINE at the §1 seam — the
@@ -411,74 +411,25 @@ foundations, interaction rules. -->
       convenience. NOTE: §10.7 `label_activated_skin` (deferred in Phase 2)
       is now LOAD-BEARING — it is the per-atom `activated-skin` group value
       the dump colours by.
-- [ ] D26. Run ONE Si/Si member end to end FOR REAL — the four steps left after
-      the wiring landed (verified against code 2026-07-20):
-      (1) PIN the slab-size/dose so a real amorphized layer forms and the
-      gate PASSES — the one genuine physics item (the open §3.6 three-way
-      slab<->energy<->DFT-cost accommodation; the node run's 216-atom slab
-      over-sputters at 100 eV; `_LATERAL_REPEAT` / `_MIN_SLAB_THICKNESS` in
-      `live_stages` are stand-in constants — bigger slab or gentler energy).
-      MEASURED (2026-07-21, sweep v3, jobid 15124543 — 20 points, 1h39m,
-      every point clean): on a 4400-atom slab 38.4 Å wide x 55 Å thick,
-      energy {40,50,62,75} eV x dose {0.010...0.030}/Å², **ZERO SPUTTERING
-      AT ALL 20 POINTS** (4400 survivors everywhere) — the drop to 40-75 eV
-      fully solved the over-sputtering. Skin depth spans only 3.95-10.26 Å
-      and SATURATES in both knobs: 75 eV runs 5.97/8.27/8.56/10.25/10.26
-      across the dose row (flat past 0.025), while down the dose-0.030
-      column energy gives 6.57/8.34/8.53/10.26. So ENERGY sets the
-      REACHABLE DEPTH (it is the ion range) and DOSE fills in DISORDER
-      (coordination 0.086->0.219, rings 0.199->0.465, both rising with
-      either knob). CONSEQUENCE — the blocker is no longer the dose but the
-      THRESHOLD: nothing in the clean zero-sputter regime reaches the 20 Å
-      `share/activation/Si.toml` depth stand-in (max 10.26 Å), and the
-      energies that would reach it reintroduce the sputtering just escaped.
-      All 20 points PASS coordination, rings, and RDF and fail ONLY on
-      depth. So step (1) now resolves by LOWERING the threshold to measured
-      physics (the skin-thickness item in the DESIGN section above), NOT by
-      pushing the dose — and the accessible 4-10 Å window BRACKETS the
-      5-10 Å floor that item predicted for Si/Si on registry-decoupling
-      grounds. Candidates: e075_f025 (10.25 Å, coord 0.198, rings 0.455)
-      for the deepest clean skin, e050_f020 (5.95 Å) for a thin one. USER
-      STEERS the number. CAVEATS: ONE seed per point and the noise is real
-      (the 40 eV row ran 3.95->4.36->3.98->8.31->6.57), so treat any
-      single-cell difference as noise and trust only row/column trends; and
-      `radial_distribution` reads exactly 2.375 at ALL 20 points — it is the
-      g(r) first-peak POSITION (Si-Si ~2.35 Å), not a disorder measure, so
-      its >=0.3 threshold passes trivially and contributes nothing to the
-      gate. Worth revisiting when the thresholds are retuned.
-      (2) CONNECT the press/pull + analyzer PIPELINE STAGES to their real
-      code: the press/pull DRIVER (`driver/press_pull.py`) already EXISTS
-      and was validated on real LAMMPS (stage 5) — only the pipeline stages
-      `run_bond_debond_md` + `run_analyzer` (`skeleton_stages`) are still
-      placeholders; each needs a thin connector, NOT new physics.
-      (3) SELECT real-vs-stub stages in the sequencer: it is hardwired to
-      the `skeleton_stages` stubs (so it runs login-node with no LAMMPS); it
-      needs a way to pick the `live_stages` set for a real run while keeping
-      the stubs for quick login-node checks.
-      (4) BUILD the reporting layer (`ARCHITECTURE.md` §4.2 / `DESIGN.md` §9:
-      summary.json, swappable report, cascade trajectory dump + column set,
-      §10.7 skin-label) — designed, NOT yet coded.
-      Independent follow-ons (none block the four above): Si/SiO2 dissimilar
-      — the surface-lattice matcher (`match_surfaces`, ZSL) EXISTS and is
-      used by `build_facing_pair`; missing is wiring it INTO `build_halves`
-      (today each half is cut on its own lattice, so the si-sio2 halves are
-      not commensurate and assembly refuses) AND the strained assembly of a
-      real mismatch (`assemble_facing_pair` raises `NotImplementedError` for
-      non-identity); the SiO2 cascade potential is REGISTERED
-      (`SiO2.vashishta`) but `validated=False`. Real refs: the
-      `share/activation/Si.toml` thresholds are literature stand-ins
-      (real=false) — replace with DFT/exp + the a-Si CRN model (user HAS
-      one). Reuse the STORED bond cutoff: the gate already reads a
-      `bond_cutoff` from the reference; the assembly's `_BOND_CUTOFF=2.8 Å`
-      (`live_stages`) could read that instead of hardcoding (§6.3). Triclinic
-      min-image: the gate's g(r)/coordination kernels assume an ORTHOGONAL
-      in-plane cell, and `orthogonalize_in_plane` only removes a REMOVABLE
-      tilt — it lands Si(100) on an orthogonal cell (that cell is orthogonal
-      under a pymatgen tilt artifact) but does NOT orthogonalize a genuinely
-      oblique cell (a hexagonal or triclinic face stays oblique), so the
-      triclinic kernel is still needed for those materials, just not for the
-      current Si(100) path. `activation_temperature` spec knob — noted, not
-      built. Evaluate the Imago ring tool (door-open swap).
+- [ ] D26. **Run ONE Si/Si pair end to end for real — what is left of
+      the four steps.** (1) The activation gate fails only on depth:
+      the 2026-07-21 sweep (job 15124543) found no sputtering at 40 to
+      75 eV but a skin of at most 10.26 Å against the 20 Å stand-in
+      in `share/activation/Si.toml`. It resolves by lowering the
+      threshold to measured physics (D39), not by raising the dose.
+      (2), (3) Connecting the press/pull and analyzer stages, and
+      choosing the real or the stub stage set: `cli.py` now selects
+      `LIVE_STAGES`, so both look done; confirm. (4) The reporting
+      layer is tracked as D24. Follow-ons the entry lists, none
+      blocking: real reference numbers for `Si.toml`; reading the
+      stored `bond_cutoff` in place of `_BOND_CUTOFF = 2.8` in
+      `live_stages.py` (DESIGN §6.3); gate kernels for an oblique
+      cell (A18, D19); an `activation_temperature` knob; evaluating
+      the Imago ring tool. One finding to carry into any retuning:
+      `radial_distribution` read 2.375 at all twenty sweep points; it
+      is the first-peak position, not a disorder measure, so its
+      threshold passes trivially. History, with the full sweep
+      results: archive, "D26 — history".
 - [ ] D29. §7 numeric follow-ons: the quantile that calibrates the
       committee-uncertainty threshold; the significance level for the
       fidelity cross-check; the width of the absolute sanity bracket;
@@ -512,72 +463,23 @@ foundations, interaction rules. -->
       potential's ignorance, and §6.4 uses that to center the interface
       subcell. A code-level question for PSEUDOCODE
       (`prototypes/alf_deepmd/`, [[alf-pluggable-mlip-backend]]).
-- [ ] D34. STRUCTURAL 4 DESIGN follow-ons — mostly answered by `DESIGN.md`
-      §2 (2026-07-09). Settled there: the matcher is a whole-number
-      tiling-matrix + in-plane-twist search (Zur-McGill, adopted from
-      `pymatgen`) over a strain *tensor*, not a scalar length match; the
-      strain split is weighted by each slab's biaxial stiffness times
-      its thickness (an even split is the equal-weight special case);
-      lattice constants come from a bulk relaxation under the current
-      committee, referenced to VASP; the facing pair (not the slab) is
-      the object the builder constructs. Still OPEN: the exact Si and
-      SiO2 Miller faces (a material knob), the numerical misfit
-      tolerance + cell-area/atom-count budget, cristobalite-vs-quartz,
-      and how many amorphization seeds the bond metric is averaged over
-      (`ARCHITECTURE.md` §2.3 structure-builder bullet; `DESIGN.md` §2).
-      CODE STATUS 2026-08-06: the §2.2 BULK RELAX is now WIRED (commit
-      cf92d30) — a first-class `derive_lattices` stage relaxes each
-      material's cell under the current model (classical seed at cold
-      start; the same seam takes the committee later) and the build
-      rescales onto it, any symmetry (`derive_lattice`,
-      `rescale_crystal_to_cell`, `_coupling_for`), retiring the CIF-lattice
-      cut. CODE STATUS 2026-08-22 (universal-first reaches §2.2, branch
-      `universal-mlip-cascade`): `derive_lattices_live` now derives the
-      working lattice under the UNIVERSAL MLIP by default — the SAME model
-      the step-4 cascade runs under — so the cell and the amorphizing
-      potential AGREE. This closes the specific gap the A.3 note below
-      flags: the dominant oxide residual stress is the §2.2 CIF-vs-DPA
-      offset, which relaxing under classical SW then bombarding under DPA
-      does NOT remove; deriving under DPA does. Because the `.pt2` loads
-      only in the deepmd bundle, the default derivation runs OUT-OF-PROCESS
-      (`bulk_relax_subprocess_script` -> `run_activate_subprocess`, read
-      back by `read_data_box`), mirroring the cascade handoff; an explicit
-      `SABSIM_CASCADE_CLASSICAL` keeps the small in-process path. Also
-      fixed en route: `bulk_relax_commands` now inserts `atom_modify map
-      yes` before `read_data` for a message-passing MLIP (it was classical-
-      only and silently deepmd-incompatible). Docs propagated (DESIGN
-      §2.2, ARCH §4.4, PSEUDOCODE §7.2); 10 unit tests added; 61 green. CODE STATUS 2026-08-21 (supersedes the 2026-08-06 line above):
-      the matcher (`match_surfaces`, pymatgen ZSLGenerator) is now
-      WIRED through `build_standalone_half`, and the strained
-      real-mismatch assembly is BUILT (Phase B, branch
-      `universal-mlip-cascade`, commits `40b9e6a` + `563eb80`):
-      `even_split_shared_cell` + `tile_slab_to_shared_cell` place both
-      slabs on one commensurate cell. Only `assemble_facing_pair` (the
-      crystalline all-in-one null path) still raises
-      `NotImplementedError`, and the real mismatch path no longer
-      needs it. DRIFT that remains (A.3, review 2026-08-21): the split
-      is EVEN (`even_split_shared_cell`, `slab_builder.py:546`), NOT
-      the §2.4 stiffness-weighted split the docs describe. The
-      `biaxial_stiffness * thickness` weighting needs each material's
-      elastic constants under the potential — the SAME constants the
-      potential-quality gate computes (§2.4:677) — which are not yet
-      measured. CORRECTED by the T-17 evidence (2026-08-21): the
-      MEASURED biaxial moduli are close (SiO2 ~234, LiNbO3 ~276 GPa,
-      ratio ~1.18, `build_stiffness_probe.py`), so the even split sits
-      NEAR the stiffness-weighted split — the weighting is a MODEST
-      refinement for this pair, NOT the detonation cause. The dominant
-      residual stress is the §2.2 CIF-vs-DPA-lattice offset (~7-8 GPa
-      per material, `relax_lattice.py`), which mainline `build_halves`
-      already removes via `derive_lattices` but the t12/t14/t15
-      harnesses skipped; the one-time box-relax is the demonstrated fix
-      (see the §5.6 lateral-stress item below). THICKNESS
-      AS A STRESS LEVER (Paul, 2026-08-21, capture-not-act): thickness
-      enters the stiffness weight, so thickening the STIFFER slab moves
-      strain onto the softer one and lowers PEAK stress — but that
-      optimizes a DIFFERENT objective (min-peak or equal stress) than
-      §2.4's current total-energy minimum, and couples §2.4 to the §2.5
-      depth floor (thickness can only grow above the floor). DECIDE the
-      objective function before acting.
+- [ ] D34. **STRUCTURAL 4 follow-ons — the strain split and its
+      objective.** DESIGN §2 settled the matcher, the bulk relaxation
+      and the facing pair, and all three are wired. Still open: (a)
+      the split is EVEN (`even_split_shared_cell`), not the
+      stiffness-weighted split DESIGN §2.4 describes;
+      `measure_biaxial_modulus` exists but nothing feeds it to the
+      split. The T-17 moduli are close (ratio about 1.18), so for the
+      oxide pair this is a modest refinement. (b) DECIDE the
+      objective before using thickness as a stress lever: thickening
+      the stiffer slab lowers peak stress, which is a different
+      objective from §2.4's total-energy minimum and couples §2.4 to
+      the §2.5 depth floor. (c) The numerical misfit tolerance and
+      the cell-area and atom-count budget. (d) Cristobalite or
+      quartz, tracked as D7. The entry also lists the Miller faces
+      and the seed count as open; the materials catalog (A5) and
+      `notes/v1-values.md` have since fixed both: confirm. History:
+      archive, "D34 — history".
 - [ ] D35. **Cell geometry is defined by the universal MLIP, never
       re-derived under the trained committee — self-consistency loop
       left open (noted 2026-08-21, Paul; fine for now).** With the
@@ -751,67 +653,15 @@ foundations, interaction rules. -->
       and will multiply by the 3 amorphization seeds once the ensemble
       loop lands. Revisit `frame_stride` (currently 100) with the
       reporting layer.
-- [ ] D44. DEFERRED (raised 2026-07-21, no action for now) — MODEST BOMBARDMENT
-      PARALLELISM: fire n Ar SIMULTANEOUSLY per round instead of strictly
-      one at a time (`DESIGN.md` §3.2/§3.3; would add a §10.3 knob and
-      change the §10.4 loop). Today `run_cascade_to_fluence`
-      (`driver/cascade.py:290`) is a strict serial loop — insert ONE
-      projectile, run the halted NVE cascade, relax, repeat — and the
-      16-way parallelism is LAMMPS spatial decomposition WITHIN a single
-      impact. Cost is linear in impact count at ~10.0 s/impact with a
-      ~zero intercept (measured across sweep 15124543), so n-at-a-time
-      would cut a dose point's wall clock by roughly n.
-      THIS IS A MODEL CHANGE, NOT A SCHEDULING CHANGE — it must be
-      VALIDATED, never assumed. Two conditions must both hold:
-      (a) SPATIAL — the cascades must not overlap. Best min-image
-          separation for n sites on the 38.4 Å square torus is 27.2 Å
-          (n=2, L/sqrt(2)), 23.8 Å (n=3, 0.620 L), 19.2 Å (n=4, L/2). At
-          40-75 eV the measured skin is only 4-8 Å deep and the lateral
-          damage radius is comparable (~10 Å, ~15 Å counting elastic
-          disturbance), so n=2-3 has real margin while n=4 is the first
-          that is genuinely tight.
-      (b) THERMAL — with no sputtering essentially the WHOLE ion energy
-          thermalizes into the slab: one 50 eV impact raises all 4400
-          atoms by ~88 K, four at once by ~350 K in one pulse. Since
-          amorphization here IS a thermal-spike-and-quench process, a 4x
-          larger global pulse may over-anneal the damage the quench is
-          meant to freeze in. Langevin cooling is exponential, so
-          draining 4x the energy costs an extra ~tau*ln(4) (a few tenths
-          of a ps), which trims the speedup to ~3x rather than defeating
-          it — the relax duration must grow with n, not stay fixed.
-      FIRST STEP, BEFORE ANYTHING ELSE — MEASURE THE CASCADE FOOTPRINT:
-      run a SINGLE impact and record the lateral radius of atoms
-      displaced past a threshold. That replaces the ~10 Å estimate above
-      with a measured number, and the separation rule then follows from
-      DATA rather than from argument. Costs ~10 s of compute.
-      THEN validate equivalence: the same (energy, dose) at n = 1 / 2 / 4,
-      comparing skin depth, coordination, and ring statistics. Needs >= 3
-      SEEDS per condition — the sweep's 40 eV row ran 3.95 -> 4.36 ->
-      3.98 -> 8.31 -> 6.57 Å, so a single-seed comparison would "confirm"
-      whatever it happened to draw.
-      DESIGN RULE if it is ever built: n must SCALE WITH AREA, never be a
-      fixed count. Expose an area-per-simultaneous-impact knob (about
-      (2 x footprint radius)^2) and DERIVE n from it, or the physics
-      changes silently the moment someone widens the cell (`VISION.md`
-      principle 1). At ~625 Å²/ion today's cell supports n=2; a 76.8 Å
-      cell would support ~9.
-      IMPLEMENTATION (modest, all local to `driver/cascade.py`): group
-      `impact_seeds` into rounds of n; sample the n sites per round under
-      a min-image minimum-separation rejection test (deterministic from
-      the seeds that already exist); insert all n projectiles before the
-      single `run`. The physical-time halt and the fire-and-forget
-      structure work unchanged, since the halt keys on elapsed time and
-      not on a projectile count. RECORD n IN THE MANIFEST — a run at n=4
-      is NOT trajectory-comparable to one at n=1 even given identical
-      seeds.
-      NOT NEEDED FOR SWEEPS, which is why this is deferred: fanning grid
-      points out as separate jobs buys the same wall clock at ZERO physics
-      risk (`ARCHITECTURE.md` §4.3, the C-EXPANSION fan-out). The payoff
-      case is the single large PRODUCTION run at a realistic 2-3 nm skin,
-      where one member carries hundreds of impacts and cannot be split
-      across jobs — and where the wider cell makes the separation
-      comfortable anyway. Ties the skin-thickness item above (both are
-      dose-physics questions on the same cascade).
+- [ ] D44. **DEFERRED — modest bombardment parallelism** (raised
+      2026-07-21; DESIGN §3.2, §3.3). Fire n projectiles per round
+      instead of one, to cut a dose point's wall clock by about n.
+      It is a MODEL change, to be validated and never assumed, and
+      its first step is to measure the footprint of a single cascade.
+      Not needed for sweeps, which fan out as separate jobs. The full
+      analysis (the two conditions, the validation plan, the design
+      rule and the implementation sketch) is in
+      `notes/bombardment-parallelism.md`. Related: D39.
 - [ ] D45. STRUCTURAL 2 / §5 follow-ons opened by `DESIGN.md` §5
       (2026-07-09): the target bonding pressure and hold duration; the
       noise-floor thresholds for the zero-load reference state, for

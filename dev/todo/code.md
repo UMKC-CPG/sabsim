@@ -182,7 +182,7 @@
       claim is prototype-proven, yet it has ZERO integration with the
       running pipeline. This item makes that gap first-class so the
       consumer side is never assumed from the producer side. It
-      COMPLEMENTS, and does not duplicate, two open items above: the
+      COMPLEMENTS, and does not duplicate, two open items (A41, D3): the
       producer-side validation ("train + freeze an ensemble once a GPU +
       step-1 data exist") and the DESIGN write-up ("document the
       backend-plugin mechanism"). Those cover MAKING a committee; this
@@ -253,168 +253,22 @@
       "Design" column; it is the honest bridge between STRUCTURAL 1b
       (design: RESOLVED) and a pipeline that actually runs on the MLIP.
 
-- [ ] C12. NEXT — replace the skeleton stubs with the real Si/Si run, in
-      slices, each landing behind its already-frozen contract. Order:
-      1a. GENERAL slab builder — DONE (2026-07-14). ONE
-         `structure/slab_builder` (retired the Si-only `structure/si_slabs`
-         stand-in) reads a crystal from a CIF (the authoritative
-         structure, `DESIGN.md` §1.2) plus a Miller face, cuts the slab
-         (pymatgen `SlabGenerator`), and assembles the facing pair through
-         pymatgen's Zur-McGill matcher (`DESIGN.md` §2.3 — the ADOPTED
-         algorithm, NOT hand-written). No per-material or per-pair script:
-         Si/Si is just the first INPUT and exercises the matcher's
-         identity/null case (`DESIGN.md` §2.548). `MaterialKnobs` gained a
-         CIF source (`spec/records.py`); the loader and study-spec template
-         moved with it (no hidden defaults, §1.4). Ships a real Si diamond
-         CIF as reference data. 7 unit tests on Si/Si (build, identity
-         match, gap, box, type map, LAMMPS round-trip). Login-node geometry
-         (pymatgen + ASE membrane), NO force engine. Commit `PENDING`.
-      1b. Wire the builder into the pipeline — DEFERRED, coupled to the
-         compound build (wave 3). `build_slabs` / `assemble_pair` cannot
-         switch to the real builder yet: the live study runs the SiO2/Si
-         member, whose real build needs the strained-mismatch assembly
-         (`DESIGN.md` §2.4), the SiO2 CIF, and surface-energy termination
-         — all wave-3 / execution-layer work. Slice 1a REFUSES a real
-         mismatch rather than faking it, so wiring waits for that wave (or
-         a Si/Si-only integration path). The skeleton stub stands until
-         then; the pipeline stays green end-to-end.
-      2. Driver command-generation — DONE (2026-07-14). New `driver/`
-         package: `driver/commands.py` maps a `BuiltPair` + protocol/
-         numerical knobs to the ordered LAMMPS command stream for the
-         press (§9.3) and pull (§9.5). PURE `{value,unit}` -> command
-         mapping (metal-units conversion + pressure->force), no LAMMPS.
-         The force-model line is a PARAMETER (`ForceModel`): classical
-         stand-in (`classical_si_stand_in`) now, trained MLIP
-         (`deepmd_model`) later — BOTH served by one generator. BOTH
-         control modes generated (load = ramped `aveforce`, displacement
-         = `fix move`), one command apart (`DESIGN.md` §5.2). Region
-         carving, bias-removed Langevin thermostat (§5.2), grip drives,
-         and strided recording all pure functions. 15 unit tests; full
-         suite 42 passed. NOTE: the mid-run STOP conditions (dual contact,
-         separation) are slice 3, and the region thicknesses + load-ramp
-         schedule are documented §3/§5.9 stand-ins, flagged in code.
-      3. Control + analysis math — DONE (2026-07-14). `driver/analysis.py`
-         is the pure numerics the live driver reads back with:
-         density dividing-surfaces + interface opening (§2.6), the
-         no-impact gate + DUAL contact criterion (§9.3), the two
-         settle-reference gates (§9.4), and the displacement-windowed
-         averaged force curve (leading warm-up dropped), its
-         re-expression vs interface opening, the separation point, and
-         the atom-count gate (§9.6). PURE array math, NO LAMMPS. 13 unit
-         tests; full suite 55 passed. NOTE deferred: the bonded-quality
-         grading (`contact_quality`, cross-interface bonds + contact
-         fraction) reuses §8 geometric machinery not yet built; the
-         quasistatic margins are documented §5.9 stand-ins.
-      4. Bulk-relaxation execution — MOCK SIDE DONE (2026-07-14). The
-         FIRST, smallest use of the force engine: relax the bulk under the
-         current (classical stand-in) model to DERIVE the lattice, so the
-         hardcoded 5.43 A stand-in is retired (`DESIGN.md` §2.2 cold
-         start). Introduced the narrow engine seam `driver/engine.py`
-         (`Engine` ABC + `MockEngine`) so the orchestration is written
-         ONCE and tested with NO LAMMPS. `driver/bulk_relax.py` builds the
-         `p p p` box/relax minimize stream and derives the cubic lattice
-         from the relaxed box; `structure/slab_builder.write_bulk_data`
-         writes the bulk block. 9 tests; full suite 64 passed. COMPUTE
-         SIDE NOW DONE (2026-07-16, commit `e1a1e30`): the real adapter
-         runs, `Si.sw` loads, and the emitted stream parses. SW silicon
-         relaxes to a = 5.4309 A at -4.3366 eV/atom, matching SW's own
-         parameterisation (5.431 A; 2*epsilon = 4.3366). Started
-         deliberately 2% DILATED so the answer could not be confused
-         with a relaxation that did nothing: it moved 5.5386 -> 5.4309 A,
-         shedding 1.3812 eV. Caught one real bug the mock could not —
-         both data writers omitted the `Masses` section (ASE defaults
-         `masses=False`), which LAMMPS refuses outright; a data file
-         identifies species ONLY through `Masses`, so ASE read it back
-         with the right atom COUNT and every Si silently relabelled H,
-         which is exactly why the count-only round-trip test passed over
-         it. NOTE for later materials: Si is the benign case where the
-         model and published lattices nearly coincide (5.4309 vs
-         5.4300), so this run is a WEAK demonstration of why §2.2 exists;
-         the gap should matter far more for SiO2 and LiNbO3.
-      5. Press/pull execution layer — MOCK SIDE DONE (2026-07-14).
-         `driver/press_pull.py` is the three §9 control loops — press to
-         the DUAL contact criterion (§9.3), settle to the gated zero-load
-         reference (§9.4), pull to complete separation then reduce (§9.5,
-         §9.6) — written ENTIRELY against the `Engine` seam, so each
-         mid-run decision is exercised against a SCRIPTED `MockEngine`
-         (opening closes, stress turns positive, force decays) with NO
-         LAMMPS. Extended the seam with `positions` / `normal_stress` /
-         `grip_reaction`. 6 tests; full suite 70 passed. STATUS:
-         (a) the REAL `Engine` adapter — DONE and VALIDATED (2026-07-16,
-         commit `e1a1e30`, LAMMPS 22 Jul 2025, at 1 and 4 MPI ranks). All
-         four `# VERIFY` items resolved, each against an INDEPENDENT
-         reference rather than its own assumption: `extract_fix` is
-         0-BASED (fz = index 2), `pzz` is positive in compression and so
-         already matches §9.3 (the feared flip was unnecessary),
-         `gather_atoms` returns the builder's own write order, and
-         `get_thermo` is not cached across chunks. Two real faults fixed:
-         `positions` called `lmp.numpy.gather_atoms`, which does not
-         exist, and the grip reactions came back tension-NEGATIVE while
-         the mock scripted tension-POSITIVE — §8.4 would have integrated
-         a NEGATIVE work of separation while failing nothing. The
-         `Engine` contract now STATES the sign convention (positive in
-         tension, load-cell sense) instead of leaving each implementation
-         to guess; that silence was the actual defect.
-         (b) PARTLY EXERCISED on a compute node (stage 5, 2026-07-16),
-         then UNBLOCKED at the design/code level (2026-07-17). The press
-         reached contact on the dual criterion (chunk 37, tiny 32-atom
-         Si/Si cell) but the settle died; the §9.2 border and §9.4 settle
-         findings are both now resolved (see the PSEUDOCODE items above):
-         the border is integrated, the grip gauges are shared across all
-         three phases, the press drive is released before the settle, the
-         load-driven grip has its own integrator (option 1), and the
-         settle writes the reference data file the pull restores from.
-         COMPUTE-NODE RE-RUN DONE (2026-07-17, single rank, exit 0): the
-         full press -> settle -> pull SEQUENCE now runs end to end on real
-         LAMMPS via a throwaway driver (`jobs/bulk_si/run_press_settle_
-         pull.py`, gitignored) — the §9.4 settle CRASH is gone (settle ran
-         and gated), the pull runs and reduces with NO lost atoms, and the
-         load-grip integrator + border integration run clean. It ALSO
-         found and FIXED a real load-magnitude bug: `fix aveforce` sets the
-         per-atom AVERAGE force but `press_drive_commands` passed the TOTAL
-         P*A, so the grip felt N_grip x too much — a nominal 500 MPa read
-         back 72730 bar (~7.3 GPa). FIXED by dividing by `count(top_grip)`
-         at runtime; the re-run then read 4014 bar, the right order.
-         (c) the bonded-quality grading (§8 machinery, still deferred).
-      FOUR items the 2026-07-17 re-run left open (none a settle/border
-      regression):
-      1. RAMP SAWTOOTH — CONFIRMED on a compute node (2026-07-17). The
-         load drives with `ramp(0.0,-F)/count(top_grip)` while
-         `press_and_bond` advances in a LOOP of short `run` chunks, and
-         LAMMPS `ramp()` interpolates over the CURRENT run's timesteps.
-         A `fix ave/time` probe of `v_press_fz` over eight 200-step chunks
-         (`jobs/bulk_si/probe_press_force.py`) showed it climb 0 -> target
-         within each chunk and RESET to the one-step value at every 200-
-         step boundary, perfectly periodic — so the load never rose once
-         and HELD, and its time-average was roughly half the target.
-         FIXED (2026-07-17): the drive now uses the ABSOLUTE step via a
-         boolean blend — `step<R` selects the rising fraction `step/R`,
-         `step>=R` holds at 1 (LAMMPS has no scalar `min()`) — over a
-         documented §5.9 rise-time STAND-IN `_LOAD_RISE_TIME_STANDIN =
-         10 ps` (commands.py). Re-probed: `v_press_fz` climbs once over
-         10 ps then holds flat, with NO reset at any chunk boundary. The
-         real load RISE-TIME as a first-class SPEC knob stays a §5.9
-         follow-on. A press-drive issue, distinct from the settle work.
-      2. CONTACT NOT REACHED at the now-correct gentle ~0.4 GPa load
-         within the smoke budget — EXPECTED, a tuning matter (more steps,
-         a modestly higher test load, or a smaller start gap), not a bug.
-      3. REGISTRY CAVEAT: a same-material identity pair (Si/Si) tiled and
-         stacked is in PERFECT lateral registry, so pressing it heals
-         toward BULK (gamma_AB -> 0), not a bond — no number from the
-         smoke test is a real adhesion measurement. The real pipeline
-         breaks registry via activation (step 4) and the §2.6 lateral-
-         shift ensemble variable, both absent here. A DESIGN §2.6/§3 point
-         for the same-material reference, not just the driver.
-      4. FOUR-RANK LAUNCH: plain `srun -n 4 python` ran 4 INDEPENDENT
-         serial copies (each rank 0 of a size-1 world); `srun --mpi=pmix`
-         fails on this cluster (PMIx psec/munge). The known-good multi-
-         rank launcher is OpenMPI `mpirun` in the allocation (already how
-         stage 4 validated 4-rank gather order). A launcher-wiring task,
-         not a code gap.
-      Slices 1-3 are login-node work; slices 4-5 are compute-node
-      integration (the two that need LAMMPS). The Wave-4 knob follow-on
-      (three §2 NumericalKnobs) is tracked in the PSEUDOCODE section
-      above.
+- [ ] C12. **Replace the skeleton stubs with the real Si/Si run — two
+      follow-ons remain.** The slab builder, the command generator,
+      the control and analysis math, the bulk relaxation and the
+      press/pull layer are built and validated on real LAMMPS. Still
+      open by this entry's own account: (a) the load RISE TIME as a
+      spec knob (DESIGN §5.9); today it is the stand-in
+      `_LOAD_RISE_TIME_STANDIN` of 10 ps in `driver/commands.py`.
+      (b) The REGISTRY caveat: a same-material pair stacked in
+      perfect lateral registry heals toward bulk when pressed, so no
+      number from it is an adhesion measurement until activation and
+      the §2.6 lateral shift break the registry; a DESIGN §2.6 and
+      §3 point for the same-material reference. Bonded-quality
+      grading is tracked as C14. Slice 1b, wiring the builder into
+      the pipeline, was deferred here and D34 records it wired on
+      2026-08-21. History, with each slice and the bugs the node
+      runs found: archive, "C12 — history".
 - [ ] C14. Bonded-quality grading — `contact_quality` / cross-interface bonds
       / contact fraction (promoted 2026-07-15 from slice-3 and slice-5
       sub-notes). `driver/analysis.py` computes the geometric contact
@@ -424,13 +278,13 @@
       Ties to the §8 characterization build (Wave 4); tracked separately
       here so the grade is not forgotten inside the press/pull ledger.
 - [ ] C21. Node-validate the MISMATCHED build end to end (opened 2026-08-07,
-      from Phase B above). Si/silica emerges commensurate in unit tests,
+      from Phase B, C20). Si/silica emerges commensurate in unit tests,
       but the coincidence matcher's real output has only run the
       activate -> assemble -> bond chain node-side for Si/Si (identity). Run
       a genuine mismatch (Si/SiO2) on a compute node — the first exercise
       of the strained build + pre-cascade relax on real LAMMPS. Gated on
       the `si-sio2` CIF fix and silica activation references (both open
-      items above).
+      items, C8 and C9).
 
 - [ ] C22. **Reconcile the universal-cascade re-arch tails — docs and dead
       code lagging a flow that already changed (A.4, review
@@ -529,68 +383,21 @@
       is the coordination reference/band in `share/activation/Si.toml`
       mis-set (a documented stand-in)? Decide before the flip. These
       numbers were never written to LEDGER — capture with a T-10 entry.
-- [ ] C27. **Promote the T-17 probes into src/ + write the belated T-17
-      LEDGER entry (Phase-2 mining, 2026-08-21).** The uncommitted
-      `t17_dpa_lattice/` probes proved the two pieces A.2/A.3 need,
-      with GPU numbers that live only in scratch JSON — capture them in
-      a T-17 LEDGER entry BEFORE the code is discarded. Promotion
-      candidates (each needs the standard doc-chain treatment +
-      Engine-seam wiring, NOT a raw lift):
-      - `box_relax_probe.py` (`fix box/relax x 0 y 0` + minimize, job
-        16453628) -> the #8 combined-cell relax routine (§5.6/§2.6):
-        add provenance-record of the relaxed cell + FREEZE x,y. The
-        DEMONSTRATED A.2 fix.
-      - `build_stiffness_probe.py` (+/-1% strain -> stress slope) -> a
-        new `biaxial_stiffness.py` beside `bulk_relax.py` (§2.4).
-        DONE 2026-08-21 (Phase-3 item 5): `biaxial_stiffness.py` added
-        (Engine-seam'd like `bulk_relax`; `measure_biaxial_modulus`
-        walks a `change_box` strain sweep reading in-plane stress, and
-        `fit_biaxial_modulus` CODES the slope->modulus fit that was
-        missing from the probe -- modulus = -slope, since LAMMPS
-        pressure is positive in compression). Added `Engine.
-        in_plane_stress` (ABC + MockEngine + LammpsEngine `pxx/pyy`
-        mean). DESIGN §2.4 updated. 4 unit tests (fit recovers a known
-        modulus ignoring the surface offset; the sweep orchestration).
-        Full suite green. REMAINING (A.3, separate item): WIRE the
-        measured modulus into a stiffness-weighted `split_strain`,
-        replacing `even_split_shared_cell`'s even midpoint.
-      - `square_cell_search.py::_worst_axis_strain` -> `slab_builder.py`.
-        DONE 2026-08-21 (Phase-3 item 4): `_worst_axis_strain` added
-        (generalized to substrate/film; reuses `_coplanar_2d` +
-        `_polar_rotation` like `even_split_shared_cell`), and
-        `SurfaceMatch.worst_axis_strain` now carries the honest per-axis
-        ceiling beside the misleading scalar; `match_surfaces` populates
-        it. 2 unit tests (a ribbon reads 0.05% scalar vs 1.25% per-axis;
-        identity -> 0). REMAINING (a §2.3 design call, separate item):
-        RANK `match_surfaces` by the honest metric + a ribbon-shape
-        penalty (`_cell_shape` aspect/angle, `_twist_degrees`) instead
-        of pure area -- needs the objective decided (smallest area vs
-        lowest worst-axis vs least-ribbon) since it changes which cell
-        gets built.
-      - a thin login-node/CLI entry over `build_halves` (retires the
-        hand-inlined `t12/build_matched_halves.py`).
-      - the global->model TYPE-REMAP on assembly (t13) ->
-        `write_lammps_data`/`amorphized_assembly`, keyed off the bond
-        model's declared type_map.
-      Cross-cutting: consolidate `_rescale_crystal` (copied 3-5x) at
-      `slab_builder.rescale_crystal_to_cell`; the gate-bypass demo
-      monkeypatch copied across t11/t13/t15 is the tell that the oxide
-      gate (per-material refs + per-wafer species key) is the missing
-      src/ piece.
-      OXIDE GATE DONE 2026-08-21 (Phase-3 item 6, A1+B1 per Paul): the
-      §3.5 gate keys each wafer by its DECLARED species set, not the
-      pair's global type map (`gate_healed_surfaces`, `press_pull.py`).
-      `Slab.species` recorded at activation (half type_map minus
-      projectile); `BuiltPair.wafer_a_species`/`_b_species` carried
-      through `assemble_amorphized_pair`; gate loads each wafer's ref by
-      its set, falling back to the global map for a same-material pair.
-      `real=false` stand-in refs shipped: `share/activation/O_Si.toml`
-      (silica) + `Li_Nb_O.toml` (lithium niobate). DESIGN §3.5 updated.
-      2 regression tests (per-wafer keying; the same-material fallback).
-      Full suite green. This retires the demo gate-bypass monkeypatch --
-      the oxide bond can now run the REAL gate per wafer. REMAINING: real
-      DFT/exp reference numbers (the silica/LiNbO3 stand-in items above),
-      and the node validation of the oxide bond under the real gate.
+- [ ] C27. **Promote the T-17 probes into `src/` — what remains.**
+      Done: `biaxial_stiffness.py`, `_worst_axis_strain`, the oxide
+      gate keyed per wafer, and the LEDGER T-17 entry. Still open by
+      this entry's own account: (a) record the relaxed cell and the
+      per-slab strains to provenance in the combined-cell relax
+      (D36); (b) wire the measured modulus into a stiffness-weighted
+      split (D34); (c) a thin login-node entry over `build_halves`,
+      retiring the hand-inlined `t12/build_matched_halves.py`; (d)
+      the global-to-model TYPE REMAP on assembly, keyed off the bond
+      model's type map; (e) real reference numbers for the oxide
+      stand-ins (C9) and the node validation of the oxide bond under
+      the real gate (C30). Two items look done since: ranking
+      `match_surfaces` by per-axis strain, and consolidating
+      `_rescale_crystal`, of which only archived probe copies
+      remain; confirm. History: archive, "C27 — history".
 - [ ] C29. **The §5.6 atom-conservation gate has a BLIND SPOT over the press
       phase (T-18 correction, 2026-08-22).** `pull_at_rate` captures the
       conservation baseline at PULL start, so any atom lost during the

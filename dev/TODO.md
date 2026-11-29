@@ -37,7 +37,9 @@ code base.
 ## Archive
 
 [`archive.md`](todo/archive.md) is where resolved items go. It holds
-them grouped by the list each was resolved in.
+them grouped by the list each was resolved in. Its last section,
+"Histories of entries still open", holds the former text of open
+entries that were distilled to what remains.
 
 <!-- Add a row here in the SAME edit that creates the file. -->
 
@@ -50,8 +52,8 @@ passing.
   the top as it stood when the single file was split, so `A1` is not
   the oldest ARCHITECTURE entry. Entries added since take the next
   free number.
-- **Many entries are long.** Some hold a plan detailed enough to
-  code from, which belongs in a `pseudocode/` section (see below).
+- **Many entries are long.** Most of the length is a dated journal
+  of finished work inside an entry that is still open (CL6).
 - **Each list opens with its original heading,** "## CODE" and not
   "# Tasks: CODE" as the project template writes it.
 
@@ -73,6 +75,16 @@ chain documents, from commit messages, and from other entries. A new
 entry takes the number after the highest its tag has ever had, and
 the archive must be counted too, because a resolved entry keeps its
 number there: `grep -ohE '^- \[.\] D[0-9]+' dev/todo/*.md`.
+
+**Cite another entry by its tag,** never by its position ("the item
+above"): entries move to the archive, and a position does not
+survive the move.
+
+**An entry is not a journal.** When part of an entry is finished,
+say so in a line and keep what remains; do not accumulate the dated
+record of each step inside an open entry. That record belongs in
+the commit message, in `install/tests/LEDGER.md` for a node run, or
+in the archive when the entry closes.
 
 **Keep entries short on purpose.** When a task's plan grows detailed
 enough to implement from — naming the functions, the files, and the
