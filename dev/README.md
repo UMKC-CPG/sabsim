@@ -100,6 +100,11 @@ Each of the four documents is an index. The numbered sections live in
 `vision/NN-topic.md`, `architecture/NN-topic.md`,
 `design/NN-topic.md`, and `pseudocode/NN-topic.md`.
 
+Cite a section by document and number, "DESIGN §2.6", without the
+file name. The older form "`DESIGN.md` §2.6" is widespread in the
+sections and in source comments; it still resolves through the
+index and is left where it stands.
+
 ## Not the chain
 
 `TODO.md` + `todo/` tracks tasks. It is a work queue, not a

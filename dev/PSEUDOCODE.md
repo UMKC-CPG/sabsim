@@ -159,16 +159,20 @@ passing.
   only map between the two numberings.
 - **Each section file opens with its original heading,** "## 7."
   and not "# Pseudocode 7." as the project template writes it.
-- **Citations still use the single-file names.** A section writes
-  "`DESIGN.md` §2.6" or "`ARCHITECTURE.md` §5.4". Read these as
-  citations by number: the section is found through that document's
-  index.
 
 ## Conventions
 
 **Numbering is stable.** Sections are cited by number from DESIGN,
 from TODO, from other sections, and from source comments. Append
 rather than renumber.
+
+**Cite a section by document and number: "DESIGN §2.6".** Do not
+write the file name ("`DESIGN.md` §2.6") in new text. Both forms
+are in the chain and in the source comments, in about equal
+numbers, and both resolve through the index, so the older form is
+left where it stands (decided 2026-11-29) and is not to be
+rewritten in passing. A bare "§2.6" means a section of the
+document it is written in.
 
 **A large section becomes a directory.** When a section file passes
 roughly 1,500 lines, split it along its numbered subsections by the

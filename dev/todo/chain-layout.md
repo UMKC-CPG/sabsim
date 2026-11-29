@@ -11,14 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL7. Decide how sections cite each other now that `DESIGN.md`,
-  `PSEUDOCODE.md` and `ARCHITECTURE.md` are indexes. The sections
-  write "`DESIGN.md` §2.6" several hundred times. These still
-  resolve as citations by number, so the default is to leave them;
-  the alternative is one mechanical rewrite to "DESIGN §2.6". The
-  two notes that moved (`notes/prior-art.md`, `notes/v1-values.md`)
-  cite the chain documents by paths that were relative to `dev/`.
-
 - [ ] CL8. Bring the carried preambles up to date. Each index keeps
   the old document's preamble unchanged, and three of them describe
   an earlier state: VISION's status ("first-pass mapping … not yet

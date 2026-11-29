@@ -44,15 +44,20 @@ passing.
 
 - **Each section file opens with its original heading,** "## 2."
   and not "# Architecture 2." as the project template writes it.
-- **Citations still use the single-file names.** A section writes
-  "`DESIGN.md` §10" or "see `TODO.md`". Read these as citations by
-  number or by list: the text is found through that document's index.
 
 ## Conventions
 
 **Numbering is stable.** Sections are cited by number from DESIGN,
 from PSEUDOCODE, from TODO, from `.gitignore`, and from source
 comments ("ARCHITECTURE §4.1"). Append rather than renumber.
+
+**Cite a section by document and number: "DESIGN §2.6".** Do not
+write the file name ("`DESIGN.md` §2.6") in new text. Both forms
+are in the chain and in the source comments, in about equal
+numbers, and both resolve through the index, so the older form is
+left where it stands (decided 2026-11-29) and is not to be
+rewritten in passing. A bare "§2.6" means a section of the
+document it is written in.
 
 **Cite upward.** When a boundary or a dependency direction is forced
 by a VISION goal or principle, name it by number.
