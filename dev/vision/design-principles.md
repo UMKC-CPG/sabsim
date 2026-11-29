@@ -1,0 +1,51 @@
+## Design Principles
+
+<!-- Non-negotiable constraints. Every architecture, design, and code
+decision must be consistent with these. -->
+
+1. **Separate "what" from "where" from the machinery.** Keep the
+   changeable choices (which structures, how precise — the control
+   parameters) separate from the deployment (which cluster, how many
+   nodes, how long) and both separate from the fixed algorithm.
+   Mixing run-specific choices into code is where bugs sneak in, and
+   deployment must stay a freely-turnable knob so the *same*
+   experiment can be run several ways and compared.
+2. **Don't build what you can adopt.** Adopt commodity machinery
+   (VASP and its error recovery for physics runs; an active-learning
+   framework — LANL ALF — with a pluggable machine-learned-potential
+   backend, DeePMD / SNAP / HIPPYNN, for potential training). Build
+   only the unique edge — for the potential that edge is just a thin,
+   config-selected backend adapter, not a fork. Re-implementing an
+   existing tool "but worse" is the classic trap.
+3. **Thin orchestration; Kaleidoscope owns step 8 and nothing more.**
+   Kaleidoscope dispatches and tracks *one kind* of job (Imago runs)
+   in a batch and resists becoming anything heavier. The moment we are
+   tempted to bolt a results-database onto it, that is the signal to
+   adopt an existing heavy tool instead.
+4. **ASE is a membrane, not a straitjacket.** Use ASE as the glue and
+   format translator that connects the pieces, but never let its
+   standard vocabulary (energy, forces, motion) dictate what Imago is
+   *for*. Imago's special outputs ride a separate native channel;
+   depth lives in the niche, breadth comes through the ecosystem.
+5. **Two nested loops — adopt the inner, build the outer.** Making a
+   good potential is itself a make-data / train / find-gaps *cycle*;
+   adopt that inner loop as a single black box (LANL ALF), selecting
+   its potential backend by config (DeePMD / SNAP / HIPPYNN) rather
+   than forking it. The *outer* loop — "does the model reproduce the
+   real-world quantities *we* care about for bonding?" — is ours to
+   build and is the scientific heart of the deliverable. In v1 that
+   outer loop is only a **reporter**: it evaluates the model and
+   reports pass or fail. Automatically *closing* it — feeding the gaps
+   back to ALF as new training systems — is the eventual target, not
+   the first milestone.
+6. **Start lean; graduate only under real pressure.** Begin the outer
+   orchestration with a simple, teachable spine and handle provenance
+   by discipline (every step records its inputs, exact tool version,
+   and settings). Adopt a heavier provenance system only when a
+   genuine need forces it — querying across hundreds of runs, or
+   genuinely complex loops.
+7. **Right tool for each kind of work.** Group the work by *kind of
+   job*, not by step number, and pick the natural tool for each. In
+   particular, use VASP for the violent, distorted training
+   configurations and reserve Imago for the calm, near-equilibrium
+   bonded interfaces where its all-electron accuracy genuinely shines.
