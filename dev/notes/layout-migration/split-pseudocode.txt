@@ -1,0 +1,28 @@
+# Cut list for dev/PSEUDOCODE.md -> dev/pseudocode/
+#
+# Read by .claude/commands/scripts/split_document.py. Each line gives
+# the line of PSEUDOCODE.md (as of commit 77b1f69) at which a section
+# begins and the file that section was moved to. Kept as the record
+# of exactly where the document was cut.
+#
+# The head (the 34 lines above section 1) was folded into the new
+# index, dev/PSEUDOCODE.md, and 00-head.md was then deleted. To
+# verify the split again, recover that commit's PSEUDOCODE.md,
+# restore the head with `head -n 34` into pseudocode/00-head.md, and
+# run --verify.
+
+head   pseudocode/00-head.md
+35     pseudocode/01-tier-a-sequencer.md
+291    pseudocode/02-pair-project-specification.md
+542    pseudocode/03-structure-trajectory-contracts.md
+694    pseudocode/04-measure-vector-schema.md
+798    pseudocode/05-quality-gates-precedence.md
+896    pseudocode/06-walking-skeleton-configuration.md
+946    pseudocode/07-structure-builder.md
+1444   pseudocode/08-bond-outcome-analyzer.md
+1886   pseudocode/09-bond-debond-md.md
+2364   pseudocode/10-surface-activation.md
+3082   pseudocode/11-bootstrap.md
+4070   pseudocode/12-step-8-characterization.md
+4346   pseudocode/13-resuming-interrupted-run.md
+4642   pseudocode/14-deployment.md

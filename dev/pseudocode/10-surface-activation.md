@@ -1,0 +1,718 @@
+## 10. Surface activation — algorithms (step 4)
+
+This is the **fourth (and final) depth-first module pass**
+(`ARCHITECTURE.md` §5.4), on `DESIGN.md` §3. It refines the
+`activate_surface` body — the step-4 seam inside each prep stage
+(§1, §7.1), guarded by `ACTIVATED_HALF_CONTRACT` — to code-readiness,
+and it defines the concrete form of that contract. Like §9 it runs on
+a persistent LAMMPS driver, and the cascade runs under a
+`hybrid/overlay` splice of the universal foundation MLIP with two ZBL
+cores, **not** the committee (DESIGN §4.7); the heal (§10.5), on the
+same model, delegates back to §9.7.
+
+Prior art built and RAN this stage, so its failures are concrete
+(`PRIOR_ART.md` §1.2, §1.5): argon-only ZBL channels, SiO₂-hardcoded
+metrics, a whole-slab NVT that over-couples and QUENCHES the cascade
+before damage accumulates, a newest tree that dropped the frozen layer
+and `p p f` so it fails to amorphize AT ALL, a fresh LAMMPS process plus
+a full-slab disk round-trip PER IMPACT, an impact-COUNT dose, unseeded
+randomness, and a report-only "verification" with no threshold. Every
+routine below refuses one of those.
+
+### 10.1 Top-level shape, the pluggable mechanism, and the contract
+
+Activation is **per-wafer**: each surface is amorphized independently in
+vacuum, BEFORE the two ever face each other — that is the whole point of
+surface-activated bonding (`DESIGN.md` §3.1). **Revised 2026-08-28 (§3.4):
+activation is cascade + heal + gate again.** Each half is bombarded,
+stripped of the projectile, healed (anneal then minimize, §10.5) and judged
+by the §3.5 gate (§10.6) in its own session, and only two passing halves are
+assembled. So `activate_surface` returns the concrete form of
+`ACTIVATED_HALF_CONTRACT` — ONE healed slab with its verdict, the
+deliverable of its prep stage (revised 2026-08-30); a failed verdict halts
+that prep at this seam, before any assembly. (From 2026-08-08 to 2026-08-28
+the heal and gate rode the bond flow on the assembled pair at a wide gap;
+that placement existed only because the heal then ran under a potential
+whose engine lived in the bond job, and one universal model for cascade and
+heal dissolved the reason.)
+
+```
+record ActivatedHalf:
+    # The concrete form of §1's ACTIVATED_HALF_CONTRACT (revised
+    # 2026-08-30; from 2026-08-28 to then an ActivatedSlabs pair
+    # carried both halves at once): ONE healed slab and its §3.5
+    # verdict, the deliverable of one prep stage. The contract checks
+    # the slab is amorphized AND the verdict passed; a failure halts the
+    # prep here, before any assembly.
+    slab:    Structure             # the healed half (grips still unset)
+    verdict: ActivationVerdict     # its healed-surface gate (§10.6)
+    wafer:   tag                   # WAFER_A (bottom) or WAFER_B (top)
+    shared:  SharedCell            # the cell it was built in (§7.1)
+    # The slab also records the MD step at which its heal began
+    # (heal_start_step), written by the cascade session as a marker
+    # beside its recording, so a consumer of the activate movie can
+    # tell the cascade-hot frames from the healed ones (§11.3).
+
+record ActivationVerdict:
+    passed:          boolean    # AND over every registered metric (§10.6)
+    per_metric:      map from metric-name to MetricVerdict
+    activated_depth: number     # MEASURED amorphization depth, A (§10.6)
+    reason:          string     # names the failing metric when not passed
+
+record MetricVerdict:
+    measured:  number or Curve    # scalar OR a human-read curve (g(r), …)
+    reference: string             # which DFT/experimental reference used
+    threshold: number
+    passed:    boolean
+```
+
+`[SEAM — rippled in code, 2026-07-18; re-scoped 2026-08-08; restored
+2026-08-28; per half 2026-08-30]` each prep stage runs
+`prepare_surface` to one `ActivatedHalf`, HALTS unless
+`.verdict.passed` (the "gate, not warn" discipline at the seam where
+failure is cheapest), and the bond stage reads the two halves back to
+feed `assemble_pair`.
+
+Each surface is activated INDEPENDENTLY (both are still in vacuum, not
+yet facing): `activate_surface` (below) is called once per prep stage
+by `prepare_surface` (§7.1), never as a co-activation — the pair does
+not co-exist here. Each call takes a HalfHandle (§7.1): it opens its
+own engine, RE-READS the pristine half from `handle.data_file` (never a
+warm object from `build_half`), amorphizes it, and the prep stage
+writes the result to its folder for `assemble_pair` (§7.5) to read —
+the `ARCHITECTURE.md` §4.3 file handoff. [SERIAL I/O] The snapshot
+taken out of the engine is collective (every rank holds the full atom
+set), but ONE rank writes it and a barrier publishes it, so the reader
+finds it on whichever rank reads it back (§7.1).
+
+Revised 2026-08-30: the two activations no longer share a job.
+Each runs in ITS OWN prep job on the job's FULL core allocation, and
+the scheduler runs the two side by side — the separate-job fan-out
+`ARCHITECTURE.md` §4.3 called Approach C, arriving through the files
+at no cost in stage code. Each call is a pure function of (half, seed)
+handing off through files, so it must stay free of cross-call state
+(# C-EXPANSION). The N realization seeds the ensemble (§10.8) loops
+above multiply the prep jobs, never the bond job.
+
+`[DISTILLATION — in code, 2026-07-19; re-scoped 2026-08-08; restored
+2026-08-28]` the driver (`driver/cascade.py`) runs the cascade and the
+heal, and the gate judges the healed half as it is read back, returning
+an `ActivationResult` carrying the rich `ActivationVerdict`; the pipeline
+distills that to the contract `Verdict` at THIS seam, so the written
+`ActivatedHalf` carries its verdict and the HALT is here.
+
+The mechanism is a SEAM, not a hard-coded procedure (`DESIGN.md` §3.1).
+v1 registers one mechanism — energetic-particle bombardment — but plasma
+or reactive activation slot in behind the SAME signature without touching
+step 4's consumers. An ion beam and a fast-atom beam are identical in
+molecular dynamics, so both are one setting of the projectile spec
+(§10.3), not separate mechanisms.
+
+```
+function activate_surface(handle, pair_specification, potential):
+    # RE-READ the pristine half from disk into a slab — the standalone
+    # geometry plus the beam-declaring type map the handle carries (§7.1),
+    # never a warm object from build_half (ARCHITECTURE §4.3). From here
+    # DOWN the slab is in-memory WITHIN this one engine/stage, which is
+    # exactly what the file discipline allows; it forbids only carrying a
+    # live object ACROSS the seam between two stages.
+    # [SERIAL I/O] Every rank performs this read for itself (§7.1); it is
+    # a local act, NOT a collective, and must never become one.
+    slab = read_standalone_half(handle)          # geometry + type_map
+    # Dispatch on the configured mechanism (DESIGN §3.1) — the same
+    # registry idiom as the §8 measures and the §9 press-control switch.
+    # v1 registers exactly one; the seam is what makes a plasma or
+    # reactive method a NON-invasive addition later.
+    mechanism = ACTIVATION_MECHANISMS[
+        pair_specification.protocol.activation_mechanism]
+    return mechanism(slab, pair_specification, potential)
+```
+
+```
+function energetic_particle_bombardment(slab, pair_specification,
+                                        potential):
+    # The v1 mechanism (DESIGN §3.2–§3.5). Revised 2026-08-28:
+    # cascade, strip, HEAL and GATE, all in this one session. Derive the
+    # concrete impact plan and run the cascade (universal MLIP + ZBL,
+    # §4.7) to the target fluence; strip the projectile; heal (§10.5);
+    # gate the healed surface (§10.6). The verdict travels with the slab.
+    spec    = derive_bombardment_spec(slab, pair_specification)   # §10.3
+    driver  = open_cascade_driver(slab, potential,
+                                  pair_specification)             # §10.2
+    damaged = run_cascade_to_fluence(driver, spec)                  # §10.4
+    damaged = strip_projectile(damaged)                # DESIGN §3.4 cleanup
+    healed  = heal_surface(driver, pair_specification)            # §10.5
+    verdict = activation_gate(healed,
+                              crystalline_reference(pair_specification),
+                              pair_specification,
+                              load_environment_library(
+                                  pair_specification, wafer))     # §10.6
+                              # ^ THIS half's wafer's own library
+    # The skin label records what the cascade amorphized, at the depth the
+    # gate MEASURED (§10.7).
+    healed  = label_activated_skin(healed, verdict.activated_depth)  # §10.7
+    return record{ slab: healed, verdict: verdict }
+```
+
+### 10.2 open_cascade_driver — the correctness core
+
+> **Revised 2026-08-26/28.** The cascade has exactly ONE
+> generator: the universal foundation MLIP the project file names, with
+> the two ZBL cores spliced in (DESIGN §4.7). The analytic forms an
+> earlier draft carried were removed on 2026-08-26 and nothing falls
+> back to anything.
+
+This is the part prior art gets wrong (`DESIGN.md` §3.3). It mirrors
+§9.2's persistent-driver discipline, but the potential and the boundaries
+are cascade-specific.
+
+```
+function open_cascade_driver(slab, potential, pair_specification):
+    # ONE persistent LAMMPS process for the WHOLE impact train, NOT a
+    # fresh process + full-slab disk round-trip per impact (prior art's
+    # antipattern, DESIGN §3.3 — the same one §9.2 refuses). At the doses
+    # SAB needs (thousands of impacts) that overhead is prohibitive.
+    #
+    # POTENTIAL: hybrid/overlay of the UNIVERSAL FOUNDATION MLIP the
+    # project file names (DESIGN §4.7; one row of the supported-model
+    # table, never a hard-coded model) with TWO ZBL hard cores. The MLIP
+    # does the bonding; ZBL #1 (longer cutoff)
+    # the projectile-substrate collision; ZBL #2 (short cutoff, below the
+    # bond) a hard core on every substrate-substrate pair, because a
+    # near-equilibrium model has only FINITE, soft short-range repulsion
+    # and would otherwise let cascade atoms fuse (PRIOR_ART §1.9).
+    # The ZBL Z-pair channels are DERIVED from the species set (§10.3),
+    # never hand-enumerated (prior art's argon-only failure).
+    #
+    # HEAT SINK AND BOUNDARIES — the root cause prior art tuned around:
+    #   frozen_base       -> immobile bottom layer; anchors the slab so it
+    #                        does not drift, and absorbs recoil (§3.3)
+    #   thermostat_border -> Langevin on the lower/side region; drains
+    #                        cascade heat at a PHYSICAL rate
+    #   nve_interior      -> plain NVE, so the cascade stays BALLISTIC and
+    #                        is never artificially quenched (prior art's
+    #                        whole-slab NVT quenches the damage away)
+    # These are the SLAB's OWN geometric regions (a standalone slab in
+    # vacuum), DISTINCT from the pair-level LabeledGroups geometry (§3)
+    # assembly emits later — activation runs before there IS a pair.
+    #
+    # Z-BOUNDARY is `p p f` (or shrink-wrap): sputtered atoms LEAVE rather
+    # than wrap into a periodic image (§3.3) — a true free surface. The
+    # newest prior-art tree dropped this AND the frozen layer, so it fails
+    # to amorphize at all. The LATERAL cell is HELD FIXED, so the recorded
+    # substrate strain does not relax away (same reason as §9.2). The
+    # substrate is held at the target temperature between impacts (§3.3).
+    return driver
+```
+
+### 10.3 derive_bombardment_spec — species-generic, dose as fluence
+
+```
+record BombardmentSpec:
+    projectile_mass:  number         # from the projectile species (§3.2)
+    zbl_channels:     list of Z-pair # DERIVED from the species set
+    energy:           Distribution   # one frozen value in v1 (§3.2)
+    angle:            Distribution   # normal incidence in v1
+    impact_count:     integer        # from fluence x area, NOT a count
+    impact_seeds:     list of integer  # derived from ONE master seed
+    cascade_duration: number         # NVE time per impact (§10.4)
+    between_impact_relaxation: number  # settle between impacts (§10.4)
+
+function derive_bombardment_spec(slab, pair_specification):
+    protocol = pair_specification.protocol
+    ensemble = pair_specification.ensemble
+
+    # PROJECTILE is species-generic (DESIGN §3.2): argon by default, an
+    # OPTIONAL co-species (iron first) co-deposited at a set fraction.
+    # Mass follows from the species — nothing is hand-set per material.
+    projectile_species = species_set_with_cospecies(protocol)
+    species_present    = species_of(slab)
+
+    # ZBL channels are DERIVED from substrate ∪ projectile (DESIGN §3.2),
+    # so a new material or co-species needs NO code change — prior art
+    # hand-enumerated Si/O/Ar and broke on anything else.
+    zbl_channels = zbl_pairs_from_species(
+        union(species_present, projectile_species))
+    projectile_mass = mass_of(protocol.activation_species)
+
+    # DOSE AS FLUENCE (DESIGN §3.2): the impact COUNT follows from
+    # fluence x surface area, so activation is comparable across cell
+    # sizes — an impact COUNT (prior art's knob) is not.
+    surface_area = lateral_area(slab)
+    impact_count = round(protocol.activation_fluence * surface_area)
+
+    # A RECORDED master seed governs impact positions, velocities, and the
+    # LAMMPS seeds (DESIGN §3.2) — for reproducibility (VISION goal 3) AND
+    # so the bond metric can be averaged over amorphization realizations
+    # by varying it (§10.8). Per-impact seeds are DERIVED from the one
+    # master seed; prior art's rewrite is unseeded, so it does not
+    # reproduce.
+    impact_seeds = derive_seeds(ensemble.master_seed, impact_count)
+
+    # v1 FREEZES energy/angle/pattern to single values (the protocol-knob
+    # freeze), but the spec ADMITS distributions since a real beam is
+    # neither monoenergetic nor unidirectional (DESIGN §3.2). Here each is
+    # the degenerate one-value distribution.
+    return BombardmentSpec{
+        projectile_mass: projectile_mass, zbl_channels: zbl_channels,
+        energy: single_value(protocol.activation_energy),
+        angle:  single_value(protocol.activation_angle),
+        impact_count: impact_count, impact_seeds: impact_seeds,
+        cascade_duration: protocol.cascade_duration,
+        between_impact_relaxation: protocol.between_impact_relaxation }
+```
+
+### 10.4 run_cascade_to_fluence — the per-impact loop
+
+```
+function run_cascade_to_fluence(driver, spec):
+    # The per-impact cycle (DESIGN §3.3), run on the PERSISTENT driver so
+    # there is no per-impact relaunch or disk round-trip.
+    for each seed in spec.impact_seeds:
+        # Insert the projectile above the surface with the spec'd velocity
+        # (sampled from the energy/angle distributions; v1 = one value).
+        position = sample_impact_position(driver, seed)
+        velocity = sample_impact_velocity(spec.energy, spec.angle, seed)
+        insert_projectile(driver, spec.projectile_mass, position, velocity)
+
+        # NVE cascade: the collision stays ballistic in the interior while
+        # the Langevin border drains the heat (§10.2). Run with an ADAPTIVE
+        # timestep — it shrinks so no atom leaps THROUGH the steep ZBL wall
+        # in one step — restored to the fixed step for the relaxation below
+        # (an adaptive step destabilizes Nose-Hoover). `cascade_duration`
+        # is SIZED FOR THE IMPACT ENERGY (a 500 eV cascade needs longer
+        # than a 50 eV one), NOT a constant across energies; v1's single
+        # energy fixes one value (PRIOR_ART §1.9).
+        run_nve_cascade(driver, spec.cascade_duration)
+
+        # Short border-thermostatted relaxation back toward the target
+        # temperature BETWEEN impacts (DESIGN §3.3), so the next impact
+        # starts from an equilibrated substrate, not a hot one.
+        relax_border_thermostat(driver, spec.between_impact_relaxation)
+
+        # Atoms sputtered THROUGH the `p p f` boundary have left; a non-
+        # periodic box drops them, and here that loss is EXPECTED (a free
+        # surface) — the OPPOSITE of the pull's atom-count GATE (§9.6),
+        # where the box is closed and a lost atom is a failure.
+    return damaged_slab_snapshot(driver)
+```
+
+### 10.5 heal_surface — anneal, then minimize (`DESIGN.md` §3.4)
+
+A stage prior art does NOT have (DESIGN §3.4): the cascade MADE the
+disorder; the heal re-equilibrates GENTLY under the same universal model
+so the surface the gate judges and the press meets is settled, not
+cascade-hot — the first rung of the fidelity ladder (§4.5).
+
+**Revised 2026-08-28: back in the activate stage, per half.** The
+heal runs at the end of each half's own cascade session, in vacuum, on
+the SAME driver (§10.2): after the projectile strip, the project's
+`[protocol.reanneal]` schedule is applied — hold the mobile atoms hot,
+cool to the press temperature — and THEN the slab is minimized. It
+DELEGATES to §9.7's `anneal_then_minimize`. A kinetically trapped glass
+will not fully rearrange, so the cascade start must be a reasonable
+basin (STRUCTURAL 1b). (From 2026-08-08 to 2026-08-28 a single joint
+heal ran on the assembled pair at a wide gap in the bond flow; that
+existed only because the heal then ran under a potential whose engine
+lived in the bond job.)
+
+```
+function heal_surface(driver, pair_specification):
+    # Same driver, same universal model, after the last impact and the
+    # projectile strip. The frozen base stays frozen; the mobile atoms
+    # take the recorded schedule; the result is a 0 K healed half.
+    schedule = pair_specification.protocol.reanneal_schedule
+    return anneal_then_minimize(current_slab(driver), driver.potential,
+                                schedule)                          # §9.7
+```
+
+### 10.6 activation_gate — pass/fail with pluggable metrics (`§3.5`)
+
+```
+function activation_gate(healed_surface, crystalline_slab,
+                         pair_specification, environment_library):
+    # A GATE, not a report (DESIGN §3.5). Revised 2026-08-28: it
+    # is called from the ACTIVATE stage (§10.1), once per half, on the
+    # HEALED half as it is read back from its cascade session — before
+    # assembly, where a failure is cheapest. Revised 2026-08-29:
+    # "crystalline" is decided per atom against the ENVIRONMENT LIBRARY
+    # (below), never against a hand-set neighbour count; the depth
+    # metric is re-based on it first, the coordination and ring metrics
+    # keep their v1 form until a follow-on re-bases them too.
+    # Judgment is PER REALIZATION: each metric judges ONE healed surface;
+    # the seed-ensemble spread is taken ABOVE (§10.8). Prior art only
+    # PRINTED an unthresholded g(r) RMSD (PRIOR_ART §1.8). Each metric
+    # measures ONE property against a reference with a real THRESHOLD; the
+    # gate is the AND.
+    #
+    # References + thresholds live OUTSIDE the physics spec — a threshold is
+    # a criterion of the GATE, not a knob of the experiment (DESIGN §3.5) —
+    # so they are looked up here, keyed by the species set.
+    references = load_activation_references(
+        species_of(activated_slab), pair_specification)
+
+    # One disorder score per atom, computed ONCE and shared by every
+    # metric that wants it (the depth metric today; the others as they
+    # are re-based). Computed here, not inside a metric, so no two
+    # metrics can disagree about which atoms are disordered.
+    disordered = disordered_atoms(
+        activated_slab, environment_library,
+        pair_specification.numerical.disorder_scatter_multiple)
+
+    # Everything a metric may want, in ONE record, so the survivors and
+    # the re-based metrics share a signature (the code's GateContext).
+    context = GateContext{
+        activated: activated_slab, crystalline: crystalline_slab,
+        references: references, disordered: disordered,
+        library: environment_library,
+        pair_specification: pair_specification }
+
+    per_metric = empty map
+    for each metric in ACTIVATION_METRICS:   # a registry, like §8 measures
+        per_metric[metric.name] = metric.evaluate(context)
+
+    # The depth metric supplies the MEASURED activated_depth that build_slab
+    # only ESTIMATED a-priori (§7.4) and that §10.7 uses to label the skin.
+    activated_depth = per_metric["amorphization_depth"].measured
+
+    # PASS iff EVERY metric passes; one failure fails the gate, and the
+    # reason names WHICH, so the §1 halt is diagnosable.
+    passed = all(v.passed for v in per_metric.values)
+    reason = "" if passed else first_failing_metric(per_metric)
+    return ActivationVerdict{
+        passed: passed, per_metric: per_metric,
+        activated_depth: activated_depth, reason: reason }
+```
+
+```
+function load_activation_references(species, pair_specification):
+    # References + thresholds are NOT physics-spec knobs (DESIGN §3.5). Read
+    # them keyed by the species set — so a new material adds a reference
+    # FILE, not code — searching an easily-locatable, version-controlled
+    # `share/` directory FIRST (the small v1 STAND-INS travel with the
+    # code), then the deployment SABSIM_SHARE root (large real references: a
+    # DFT/exp g(r), the group's a-Si continuous-random-network model). A
+    # reference a required metric needs but cannot find leaves that metric
+    # UNRESOLVED, which never passes — a stand-in is explicit, never
+    # silently defaulted (DESIGN §1.4 no-defaults). Each entry is tagged
+    # real | stand-in so a report can say which criteria are provisional.
+    return activation_reference_set   # curves + thresholds, per metric
+```
+
+The registered metrics (`ACTIVATION_METRICS`, DESIGN §3.5). Each returns
+the `MetricVerdict` of §10.1 (`measured` — a scalar or a curve — plus the
+`reference`, `threshold`, and `passed`). Bonds, where a metric needs them,
+are taken to the first minimum of the relevant partial g(r).
+
+```
+function radial_distribution_metric.evaluate(context):
+    activated, refs = context.activated, context.references
+    # One partial per species pair DERIVED from the slab (Si-only => Si-Si).
+    # DENSITY-REFERENCE normalization: the reference density is the LOCAL
+    # near-surface slab's, not the whole cell's, or sputtering loss inflates
+    # the peaks (the sound prior-art kernel, PRIOR_ART §1.5).
+    curve = { (A, B): pair_correlation(
+                  activated, A, B, density=local_slab_density(activated))
+              for (A, B) in species_pairs(activated) }
+    # The DISCRIMINATOR is the SECOND-neighbour structure and the first
+    # minimum, NOT the shared first peak. The curve is RECORDED for human
+    # inspection (report-leaning, by-hand comparison); the automated pass is
+    # a COARSE second-shell RMSD, so a wildly-off curve still fails.
+    score = second_shell_rmsd(curve, refs.gr)
+    return MetricVerdict{
+        measured: curve, reference: refs.gr_name,
+        threshold: refs.gr_threshold,
+        passed: refs.has_gr and score <= refs.gr_threshold }
+```
+
+```
+function coordination_metric.evaluate(context):
+    # v1 SURVIVOR (DESIGN §3.5): still coordination-based until re-based
+    # on context.disordered; it reads the same record as every metric.
+    activated, crystalline, refs = (context.activated,
+                                    context.crystalline,
+                                    context.references)
+    # The MEAN is the wrong number: amorphous silicon stays ~4-fold. Measure
+    # the DISTRIBUTION and the fraction of 3- and 5-coordinated defects, PER
+    # species. The reference coordination is the crystalline slab's (a
+    # self-reference); the target is an amorphous defect-fraction band.
+    defect_fraction = fraction_off_reference_coordination(
+        activated, crystalline)
+    return MetricVerdict{
+        measured: defect_fraction,
+        reference: "crystalline self-reference + a-Si band",
+        threshold: refs.coordination_defect_band,
+        passed: defect_fraction within refs.coordination_defect_band }
+```
+
+```
+function ring_statistics_metric.evaluate(context):
+    # v1 SURVIVOR (DESIGN §3.5), silicon-shaped until re-based.
+    activated, refs = context.activated, context.references
+    # The network-topology discriminator: crystalline silicon is all
+    # SIX-membered rings; the amorphous network carries FIVE- and
+    # SEVEN-membered rings. Build the bond graph and enumerate rings through
+    # a PLUGGABLE BACKEND (DESIGN §3.5): v1 = networkx King / shortest-path
+    # rings; a purpose-built tool (Imago bond_analysis.py) may replace it
+    # behind RING_BACKEND after a narrowness evaluation (standing rule).
+    graph = bond_graph(activated)
+    ring_histogram = RING_BACKEND.ring_size_histogram(graph)
+    non_six_fraction = fraction_of_non_six_rings(ring_histogram)
+    return MetricVerdict{
+        measured: ring_histogram, reference: refs.ring_name,
+        threshold: refs.ring_target,
+        passed: non_six_fraction >= refs.ring_target }
+```
+
+```
+record EnvironmentLibrary:
+    # DESIGN §3.5 / §4.8 part 2 (2026-08-29): what the undamaged material
+    # looks like, atom by atom, as second-shell bispectrum vectors. MADE
+    # by the bootstrap (§11.2), never written by hand.
+    model_name:       string        # the universal model the source
+                                    # structures were made under; must
+                                    # equal the project's universal_model
+    engine:           string        # which descriptor engine computed
+                                    # every vector here (ARCHITECTURE
+                                    # §2.3: LAMMPS sna/atom, a Python
+                                    # library, or Imago)
+    settings:         DescriptorSettings  # cutoff, expansion order, per-
+                                    # species weights — the gate REUSES
+                                    # these, never its own copy
+    environments:     map of species -> list of vector
+                                    # every cataloged environment of
+                                    # that species: families 1, 4, 6
+    warm_mean:        map of species -> vector
+    whitening:        map of species -> matrix (K x K)
+                                    # the RULER (DESIGN §3.5, 2026-09-10):
+                                    # a vector is judged as
+                                    # (v - warm_mean) @ whitening, so each
+                                    # direction is in units of its own
+                                    # thermal standard deviation (the
+                                    # warm-run covariance, floored at
+                                    # COVARIANCE_RIDGE_FRACTION of its
+                                    # mean variance). Stored, so the gate
+                                    # and the self-check use ONE ruler
+    thermal_scatter:  map of species -> number
+                                    # the typical WHITENED distance of a
+                                    # warm-run atom from its nearest
+                                    # cold-bulk environment; the unit the
+                                    # tolerance is counted in
+    warm_distances:   map of species -> list of number
+                                    # every warm-run atom's nearest-cold
+                                    # distance, kept so the FALSE-ALARM
+                                    # RATE — the depth profile's
+                                    # baseline — can be recomputed at
+                                    # whatever scatter multiple a project
+                                    # names, not only the recipe's
+    self_check:       record{ scatter_multiple: number,
+                              warm_disordered: number,
+                              melt_quench_disordered: number }
+                                    # DESIGN §3.5: a sound tolerance keeps
+                                    # the first near zero and the second
+                                    # near one; both are recorded so the
+                                    # separation is auditable
+    warm_run_temperature: Quantity  # the LOWEST temperature among the
+                                    # warm runs cataloged: what the
+                                    # thermal scatter was measured at.
+                                    # The project loader's warn/refuse
+                                    # band (DESIGN §3.5) is judged
+                                    # against this
+    provenance:       record{ families: list, frame_counts: map,
+                              surfaces: list of (species, face) }
+                                    # what was cataloged; the validator
+                                    # checks the wafer's face is here
+
+
+function load_environment_library(pair_specification, wafer):
+    # DESIGN §3.5 / §4.8 part 2 / ARCHITECTURE §2.3 and §1. The library
+    # is a run-time input found PER WAFER in the project folder, in
+    # that wafer's prep folder `prep_surfN_<label>/` (revised
+    # 2026-08-29 after LEDGER T-39, folder renamed 2026-08-30; the project
+    # file names no path). Three
+    # refusals and one warn/refuse band, all decidable on the login
+    # node; the §2 validator runs the same rules
+    # (check_environment_libraries) so no node-hour is spent on a
+    # mismatch.
+    path    = wafer.preparation_directory / "environment_library.toml"
+    if not exists(path):
+        halt("wafer '<identity>' has no environment library at <path>; "
+             "run `sabsim bootstrap generate` in that folder, or copy "
+             "a prepared prep_surf*_<label>/ folder there (ARCH §1)")
+    library = read_environment_library(path)     # the .toml + .npz pair
+
+    if library.model_name != pair_specification.potential.universal_model:
+        halt("environment library was built under '<library model>', the "
+             "project runs '<project model>' — rebuild the library")
+    if library.engine != DESCRIPTOR_ENGINE.name:
+        halt("environment library was computed with '<engine>', this "
+             "deployment binds '<bound engine>' — both sides of the "
+             "comparison must use one engine (ARCHITECTURE §2.3)")
+    # Face and species only — NOT the termination (2026-08-29):
+    # every cataloged surface is bombarded to an amorphous skin before
+    # it matters, so which atomic plane the clean cut ended on makes no
+    # difference to the gate. Only THIS wafer's face: the other wafer
+    # has a library of its own.
+    face = (wafer.species, wafer.face)
+    if face not in library.provenance.surfaces:
+        halt("environment library catalogs no clean <face> "
+             "surface; the slab's own faces would read as damage — "
+             "add the face to the recipe's surfaces and rebuild")
+
+    # The warn/refuse band (DESIGN §3.5, 2026-08-29): the gate
+    # judges at the heal's cool-to target, the press temperature.
+    judged_at = pair_specification.protocol.press_temperature
+    if judged_at > library.warm_run_temperature:
+        if judged_at > 1.20 * library.warm_run_temperature:
+            halt("project judges the gate at <judged_at>, more than 20 % "
+                 "above the library's warm runs at <warm>; the tolerance "
+                 "no longer describes the slab — rebuild the library "
+                 "with a warm run at the project's temperature")
+        warn("project judges the gate at <judged_at>, above the library's "
+             "warm runs at <warm>: the tolerance was measured a little "
+             "tight, some crystalline atoms may read as disordered")
+    return library
+
+
+function disordered_atoms(slab, library, scatter_multiple):
+    # DESIGN §3.5: an atom is CRYSTALLINE if the library holds an
+    # environment of its species within scatter_multiple thermal
+    # scatters of it — "does this neighbourhood exist anywhere in the
+    # undamaged material?" — and DISORDERED otherwise. Asked that way,
+    # not "is it what THIS atom used to have", so a displaced atom the
+    # heal re-settled onto a good site is crystalline, and both slab
+    # faces are in the library through the surface family: no special
+    # case for the frozen base, none for a healed-clean top.
+    vectors = DESCRIPTOR_ENGINE.describe(slab, library.settings)
+    #   ^ the SAME engine and settings the library was built with
+    #     (ARCHITECTURE §2.3); a mismatch is a validator refusal, not a
+    #     silent difference in what "crystalline" means
+    flags = empty list
+    for each atom in slab:
+        # Both sides whitened by the library's ruler for this species
+        # (DESIGN §3.5, 2026-09-10): distance in units of thermal
+        # motion, direction by direction.
+        query     = whiten(library, atom.species, vectors[atom])
+        nearest = min over library.environments[atom.species] of
+                  euclidean_distance(query, whiten(library, atom.species,
+                                                   environment))
+        tolerance = scatter_multiple * library.thermal_scatter[atom.species]
+        flags.append(nearest > tolerance)
+    return flags                      # true = disordered, one per atom
+
+
+function amorphization_depth_metric.evaluate(activated, crystalline, refs,
+                                            disordered, library,
+                                            pair_specification):
+    # DESIGN §3.5 (revised 2026-08-29). Disorder(z): the FRACTION of
+    # disordered atoms in each horizontal layer of depth_bin_width, from
+    # the free surface down. Every layer is judged — a layer of four
+    # atoms is four verdicts, not noise — so there is NO sparse-layer
+    # cut-off (the Phase-1 stand-in's fixed 10-atom cut-off skipped the
+    # real skin of LEDGER T-34's half B).
+    width   = pair_specification.numerical.depth_bin_width
+    surface = free_surface_height(activated)
+    profile = []                      # (layer_top, layer_bottom, fraction)
+    for each layer of thickness width from surface DOWN to the slab base:
+        atoms_in_layer = atoms of activated with layer_bottom <= z < layer_top
+        fraction = count(disordered[a] for a in atoms_in_layer)
+                   / count(atoms_in_layer)      # 0 for an empty layer
+        profile.append((layer_top, layer_bottom, fraction))
+
+    # The BASELINE is the library's own false-alarm rate — what the
+    # tolerance calls disordered in a slab that was never bombarded —
+    # never a number measured on the damaged slab being judged. (The
+    # earlier "deep third of the slab" baseline included the frozen
+    # bottom face, whose atoms are under-coordinated by construction,
+    # and the polluted baseline swallowed the real skin: T-34.)
+    multiple = pair_specification.numerical.disorder_scatter_multiple
+    baseline = max over species present of
+        fraction of library.warm_distances[species]
+            > multiple * library.thermal_scatter[species]
+
+    # Scan the WHOLE profile: the depth is the free surface to the LOWER
+    # edge of the DEEPEST layer still above baseline — not the first
+    # crystalline-looking layer from the top (prior art's 0 A bug,
+    # DESIGN §3.5; the top-contiguous walk is that bug under another
+    # name). A damaged layer under a healed-clean layer still counts.
+    deepest = none
+    for each (top, bottom, fraction) in profile:
+        if fraction > baseline: deepest = bottom
+    depth = 0 if deepest is none else surface - deepest
+
+    # The THRESHOLD is the project's requirement, not a material
+    # reference (DESIGN §3.5, revised 2026-08-28): how deep THIS project
+    # needs the skin is the project's call.
+    target = pair_specification.protocol.required_activated_depth
+    return MetricVerdict{
+        measured: depth, reference: "project: required_activated_depth",
+        threshold: target, passed: depth >= target }
+```
+
+`DESCRIPTOR_ENGINE` is a pluggable seam (ARCHITECTURE §2.3): one binding
+per deployment, with the contract `describe(atoms, settings) -> one
+vector per atom`. The engine name and settings recorded in the library
+are the ones the gate uses; `load_environment_library` (§10.1) refuses a
+library whose engine is not the bound one, whose model is not the
+project's, or whose surfaces lack the wafer's face.
+
+`RING_BACKEND` is a pluggable seam (DESIGN §3.5): v1 binds it to a
+`networkx` implementation of `ring_size_histogram(graph) -> {size: count}`;
+the Imago `bond_analysis.py` ring tool is the candidate replacement,
+evaluated for narrowness before adoption. Swapping it changes no metric.
+
+### 10.7 label_activated_skin — record what the cascade amorphized
+
+```
+function label_activated_skin(slab, activated_depth):
+    # The cascade CHANGED which atoms are amorphous; record it. The
+    # activated_skin (LabeledGroups, §3) is the set of atoms shallower than
+    # the MEASURED amorphization depth (§10.6), NOT an a-priori guess.
+    # Assembly (§7.5) records the pair-level zone GEOMETRY (z-ranges), but
+    # the activated_skin is the ONE labeled group that is a measured atom
+    # set — step 6's press carries and tracks THIS set (§9.3), never
+    # re-carving it from depth. Written here so it is not recomputed later.
+    slab.labeled_groups.activated_skin =
+        atoms_shallower_than(slab, activated_depth)
+    return slab
+```
+
+### 10.8 What bottoms out, what delegates
+
+`[BOTTOMS OUT here]` the persistent cascade driver — hybrid/overlay ZBL
+splice, frozen-base / Langevin-border / NVE-interior heat sink, and the
+`p p f` boundary (§10.2); the species-generic spec derivation — fluence
+-> count, ZBL channels from the species set, seed derivation (§10.3); the
+per-impact insert/cascade/relax loop (§10.4); the gate's pluggable
+species-derived metrics and their AND (§10.6); and the activated-skin
+labeling (§10.7). Each is a LAMMPS-driver operation or a metric plus a
+threshold.
+
+`[DELEGATE -> §9.7]` the heal (§10.5) reuses `anneal_then_minimize` —
+the same driver, a near-equilibrium schedule. Activation AUTHORED the
+disorder; §9.7 relaxes it.
+
+`[DELEGATE -> POTENTIAL, DESIGN §4]` the cascade generator — the
+universal foundation MLIP the project file names, via the §4.7 generator
+seam and its supported-model table — and the per-pair MLIP committee
+(step 2) are §4 concerns; this module CONSUMES both, never authors
+them.
+
+`[ABOVE this module]` the ensemble (STRUCTURAL 4: averaging the bond
+metric over amorphization realizations, `DESIGN.md` §3.2) is looped by the
+sequencer via `realization_count` (§2), varying the master seed; this
+module runs ONE realization. Same division of labor as §9.8.
+
+`[CODE level, below pseudocode]` the exact LAMMPS fix syntax, the ring-
+statistics algorithm (likely an adopted library, `VISION.md` principle 2),
+and the g(r)/coordination kernels — some of which are the good prior-art
+kernels to KEEP (the density-reference normalization, DESIGN §3.6).
+
+`[DESIGN §3.6 / numeric follow-ons]` the FROZEN v1 values — the single
+fluence, energy, and normal incidence; the cascade duration and between-
+impact relaxation; the re-anneal schedule; and every gate THRESHOLD with
+its DFT/experimental reference DATA. Their existence is pinned here; the
+numbers and the reference curves are a DESIGN task.
+
+---
+
