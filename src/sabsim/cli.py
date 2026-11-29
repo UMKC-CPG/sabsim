@@ -288,7 +288,7 @@ def _build_parser() -> argparse.ArgumentParser:
              "spec and exercise the whole control flow with no "
              "supercomputer and no real physics")
 
-    # The four pair jobs (DESIGN.md §10.2, §14.3), mutually exclusive: a
+    # The four pair jobs (DESIGN §10.2, PSEUDOCODE §14.3), mutually exclusive: a
     # run does ONE job's stage of the chain, or — no flag — the whole
     # chain. store_const on one shared dest gives both the exclusivity
     # and a single job_flag value. The flags are spelled from the job

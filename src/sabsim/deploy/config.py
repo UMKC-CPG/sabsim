@@ -7,7 +7,7 @@ consumer to the SAME two disciplines the project-file loader
 (:mod:`sabsim.spec.loader`) does, because the rc is the project file's only
 sibling input (DESIGN.md §1.2):
 
-* **No silent default (DESIGN.md §1.4, §14.1).** Every field the records
+* **No silent default (DESIGN §1.4, PSEUDOCODE §14.1).** Every field the records
   need is pulled explicitly; a missing key is a loud stop that names what
   is absent, never a fallback the machinery invents. The deployment rc
   must never fill in "where to run" the way it must never fill in a
@@ -270,7 +270,7 @@ def _require(table: dict, key: str, context: str) -> object:
 
     ``context`` names the location (e.g. ``"[usage.bond]"``) so the error
     points the editor straight at the missing field. The concrete face of
-    "no silent default" (DESIGN.md §1.4, §14.1).
+    "no silent default" (DESIGN §1.4, PSEUDOCODE §14.1).
     """
     if not isinstance(table, dict):
         raise DeploymentError(

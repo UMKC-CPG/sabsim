@@ -86,7 +86,7 @@ class JobKind:
     ``"bond"`` / ``"analysis"``); the ``run`` flag is that name with
     underscores turned into dashes (``--prep-surf1``), and the generated
     script's filename is the stage folder's own name (no ordinal,
-    DESIGN.md §10.5, §14.5).
+    DESIGN §10.5, PSEUDOCODE §14.5).
 
     ``usage_key`` names the ``[usage.*]`` block of the deployment rc
     that says how this kind of job runs: ``"prep"`` for BOTH prep jobs

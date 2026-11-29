@@ -13,6 +13,7 @@
       editable, so nothing compares version numbers yet. Adopt the
       template's "Versions and Releases" section of `CLAUDE.md` with
       the change. Opened by CL12.
+      Touches ARCHITECTURE §4.
 
 - [ ] A7. **T-45 fallout (2026-09-23).** (a) DONE 2026-09-28: a job is
       held only to the environment libraries it opens
@@ -95,6 +96,7 @@
       `libpng`/`libcurl` for PNG/CURL, n2p2/voro self-download) if a later
       study needs HDNNP potentials, Voronoi analysis, or image/curl
       output. Also noted at the package list in `build_lammps.sh`.
+      Touches ARCHITECTURE §4.4.
 - [ ] A15. **Engine acquisition — settled; two loose ends.** Both
       engines are source-built against the conda OpenMPI and published
       as `cpg_lammps_conda` modules, and the DeePMD force model drives
@@ -264,6 +266,7 @@ so they are not discovered late (two touch non-negotiable goals). -->
       Before committing one, confirm the grant terms and clear it with
       UMKC tech-transfer / sponsored-programs; copyright holder is
       likely "The Curators of the University of Missouri", not the PI.
+      Touches no chain section: repository housekeeping.
 
 ---
 

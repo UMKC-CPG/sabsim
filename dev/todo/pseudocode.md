@@ -85,6 +85,7 @@
       with the stream. Worth remembering when judging what a green
       mock-side suite does and does not license — the same shape as the
       `Masses` and `gather_atoms` faults found at stages 2-4.
+      Touches PSEUDOCODE §9.2 and §9.4, and ARCHITECTURE §4.1.
 
 ---
 

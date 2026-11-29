@@ -23,7 +23,7 @@ force models a pair runs under is written in its project file (the
 ``[potential]`` block, DESIGN.md §1.6) and read by each stage from
 ``pair.potential``; the trained committee the bootstrap (a separate
 upstream process) will produce drops in there, so the same four jobs
-run either, unchanged (DESIGN.md §1.2, §14).
+run either, unchanged (DESIGN §1.2, PSEUDOCODE §14).
 """
 
 from __future__ import annotations

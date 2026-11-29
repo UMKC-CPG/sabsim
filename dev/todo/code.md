@@ -15,6 +15,7 @@
       the run would touch 57 of 58 files. Comment-only, so it passes
       the pseudocode gate. Until this closes, `/lint` and
       `/bigcommit` use `--check` only. Opened by CL12.
+      Touches no chain section: comments only.
 
 - [ ] C33. **Take the cluster paths out of the test suite and the two
       templates** (`CLAUDE.md`, "Portability"). Six files under
@@ -24,6 +25,7 @@
       directory; in a template, a placeholder a person must edit.
       `src/sabsim/` and the chain sections are already clean. Opened
       by CL12.
+      Touches no chain section: tests and templates.
 
 - [ ] C34. **The `command` log must not stop a run.** `record_command`
       (`cli.py`) opens the file with no guard, so `sabsim` started in
@@ -93,6 +95,7 @@
   production case, so this may be a harness concern rather than a
   mainline one. Do not change mainline cascade code purely to serve a
   test harness without settling that first.
+  Touches DESIGN §3.3 and PSEUDOCODE §10.4.
 
 <!-- Tasks related to implementation. -->
 
@@ -104,6 +107,7 @@
   recipe entry is unchanged" step (keyed by a hash of that entry), so a
   descriptor-only change re-describes and a warm-only change re-runs
   the warm family alone. Asked 2026-08-29.
+  Touches DESIGN §4.8 and PSEUDOCODE §11.2.
 
 - [ ] C5. **Dead code: `_reanneal_force_model` has no callers.**
       `pipeline/live_stages.py:677` still defines the gentle re-anneal's
@@ -176,6 +180,7 @@
       `build_facing_pair` can use it. Until it moves, ANY non-cubic
       material going through `sabsim run` still has the problem —
       including `si-sio2`.
+      Touches DESIGN §2.5 and PSEUDOCODE §7.4.
 
 - [ ] C8. **`si-sio2` names a crystal file that does not exist.**
       `share/templates/study_spec.toml` points wafer B at
@@ -192,6 +197,7 @@
       `~/imago/jobs/`. Shipped today: Si diamond + `sio2_alpha_quartz.
       cif`; the cristobalite and a LiNbO3 CIF are what to recover. Do
       this with the batched node validations.
+      Touches DESIGN §1.2 and §2.3; see D7.
 
 - [~] C9. **Silica activation reference — STAND-IN shipped, real numbers
       still open.** `share/activation/O_Si.toml` now EXISTS as a
@@ -204,6 +210,7 @@
       silica's own energy x dose sweep (the stand-in reuses silicon's
       operating point + a literature-guided 1.62 A peak / 2.0 A cutoff).
       Same for `Li_Nb_O.toml` (LiNbO3 stand-in, also shipped item 6).
+      Touches DESIGN §3.5 and PSEUDOCODE §10.6.
 
 - [ ] C10. **MLIP INTEGRATION STATUS — the socket is built, the plug is
       prototyped, they have NEVER been connected (2026-07-22).** The whole
@@ -314,6 +321,7 @@
       of the strained build + pre-cascade relax on real LAMMPS. Gated on
       the `si-sio2` CIF fix and silica activation references (both open
       items, C8 and C9).
+      Touches DESIGN §2.4 and PSEUDOCODE §7.
 
 - [ ] C22. **Reconcile the universal-cascade re-arch tails — docs and dead
       code lagging a flow that already changed (A.4, review
@@ -427,6 +435,7 @@
       `match_surfaces` by per-axis strain, and consolidating
       `_rescale_crystal`, of which only archived probe copies
       remain; confirm. History: archive, "C27 — history".
+      Touches DESIGN §2.3, §2.4, §3.5 and §5.6, and PSEUDOCODE §7.
 - [ ] C29. **The §5.6 atom-conservation gate has a BLIND SPOT over the press
       phase (T-18 correction, 2026-08-22).** `pull_at_rate` captures the
       conservation baseline at PULL start, so any atom lost during the

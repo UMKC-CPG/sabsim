@@ -7,7 +7,7 @@ crystal-structure file (a CIF — the authoritative structure, DESIGN.md
 path builds silicon, silicon dioxide, or any other crystal from that
 pair of inputs. Silicon-on-silicon is simply the first INPUT we run it
 on, and it doubles as the coincidence matcher's identity/null test
-(DESIGN.md §2.548).
+(DESIGN §2.3).
 
 The heavy geometry is ADOPTED, not hand-written (VISION principle 2):
 pymatgen cleaves the slab (``SlabGenerator``) and matches the two surface

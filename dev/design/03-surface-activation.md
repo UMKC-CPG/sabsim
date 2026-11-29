@@ -165,7 +165,7 @@ prep job too, on the healed half as it is read back, and only a passing
 gate makes that half a deliverable. The gate is again the checkpoint
 BETWEEN each surface's prep job and the bond job, where a human inspects
 the healed surfaces before the bond job's press/settle/pull is submitted
-(`ARCHITECTURE.md` §4.1, §10.2; "prep" replaced "activate" 2026-08-30).
+(ARCHITECTURE §4.1, DESIGN §10.2; "prep" replaced "activate" 2026-08-30).
 
 **Stripping the projectile.** The cascade embeds the beam species (argon in
 v1), which is not part of the activated surface, and the committee's

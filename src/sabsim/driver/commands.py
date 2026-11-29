@@ -127,7 +127,8 @@ class ForceModel:
     ``pair_coeff`` the one or more ``pair_coeff`` argument strings. The
     foundation-MLIP stand-in and the trained committee are two VALUES
     of this one type, so the command generator never branches on which
-    potential is in use — it just emits these lines (DESIGN.md §5, §9.8).
+    potential is in use — it just emits these lines (DESIGN §5,
+    PSEUDOCODE §9.8).
 
     ``preload`` is any command that must run BEFORE ``pair_style`` — for a
     DeePMD model, the ``plugin load`` that registers the ``deepmd`` pair
@@ -153,7 +154,7 @@ class ForceModel:
 
 
 def deepmd_model(model_path: str, type_map: dict) -> ForceModel:
-    """A DeePMD model — the production potential (DESIGN.md §4, §9.8).
+    """A DeePMD model — the production potential (DESIGN §4, PSEUDOCODE §9.8).
 
     ``type_map`` maps every element symbol in the cell to its LAMMPS type
     id, and the elements are written on the ``pair_coeff`` line IN TYPE

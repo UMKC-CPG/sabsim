@@ -340,6 +340,7 @@ foundations, interaction rules. -->
       coordination, and only THEN judge it against the (still stand-in)
       thresholds. This also subsumes the separate "coordination not
       per-species" review item -- do both in the kernel rewrite.
+      Touches DESIGN §3.5 and PSEUDOCODE §10.6.
 - [ ] D20. Activation gate (Phase 2) DESIGN follow-ons (`DESIGN.md` §3.5,
       `PSEUDOCODE.md` §10.6, written 2026-07-18). The gate design is a
       metric registry (g(r)/partial g_AB, coordination DISTRIBUTION +
@@ -651,6 +652,7 @@ foundations, interaction rules. -->
       TO RESUME: pick a rule, then `sbatch jobs/si_si_e2e/slurm_back`
       (reuses the amorphized halves, ~21 min, no re-bombardment). The
       criterion in code today is (a) and has NOT yet been run.
+      Touches DESIGN §6.4 (M1) and PSEUDOCODE §9.6.
 - [ ] D42. Pull-rate sweep is mis-scaled against the chunk budget: separation
       needs ~25-44 Å of grip travel, but `max_chunks=500` allows only
       5 Å at 1.0 m/s and 16 Å at 3.2 m/s, so ONLY the fastest rate can
@@ -659,10 +661,12 @@ foundations, interaction rules. -->
       (~800-1000 lets 3.2 m/s finish; 1.0 m/s needs ~3000) and compare
       the work across rates. Costs disk: each rate already writes a
       1.3 GB trajectory.
+      Touches DESIGN §5.4 and §5.6, and PSEUDOCODE §9.5.
 - [ ] D43. Trajectory dumps are 1.3 GB per rate, ~3.9 GB per member per run,
       and will multiply by the 3 amorphization seeds once the ensemble
       loop lands. Revisit `frame_stride` (currently 100) with the
       reporting layer.
+      Touches DESIGN §9.3 and PSEUDOCODE §9.5.
 - [ ] D44. **DEFERRED — modest bombardment parallelism** (raised
       2026-07-21; DESIGN §3.2, §3.3). Fire n projectiles per round
       instead of one, to cut a dose point's wall clock by about n.

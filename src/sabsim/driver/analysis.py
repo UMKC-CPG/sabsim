@@ -630,7 +630,7 @@ def separation_point(
 
 
 def atom_count_conserved(initial_count: int, final_count: int) -> bool:
-    """Gate: no atom escaped the open-z box (PSEUDOCODE.md §9.6, §5.6).
+    """Gate: no atom escaped the open-z box (PSEUDOCODE §9.6, DESIGN §5.6).
 
     A non-periodic boundary silently deletes an atom that leaves the box,
     so a changed count voids the run rather than warning — the difference
