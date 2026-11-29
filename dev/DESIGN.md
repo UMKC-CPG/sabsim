@@ -91,9 +91,9 @@ terms that cross sections are defined once, here:
 
 ## Irregularities carried from the single-file document
 
-These are recorded so that a reader is not misled by them, and each
-has a task in `todo/chain-layout.md`. None is to be repaired in
-passing.
+This is how the document stands, recorded so that a reader is not
+misled. It is accepted as it is and has no open task. Do not repair
+it in passing.
 
 - **Each section file opens with its original heading,** "## 2."
   and not "# Design 2." as the project template writes it.

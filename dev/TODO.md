@@ -32,7 +32,7 @@ code base.
 
 | File | Tags | Campaign |
 | --- | --- | --- |
-| [`chain-layout.md`](todo/chain-layout.md) | CL | Repairs after the split |
+| [`chain-layout.md`](todo/chain-layout.md) | CL | Split repairs, all resolved |
 
 ## Archive
 
@@ -45,7 +45,10 @@ text of open entries that were distilled to what remains.
 
 ## Irregularities carried from the single-file document
 
-Each has a task in `todo/chain-layout.md`. None is to be repaired in
+These are how the lists stand, recorded so that a reader is not
+misled. All three are accepted as they are and none has an open
+task: a number is never changed once given, and the long entries
+were left whole by decision (2026-11-29). Do not repair one in
 passing.
 
 - **Numbers follow position, not age.** Each list was numbered from

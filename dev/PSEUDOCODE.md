@@ -147,9 +147,11 @@ one, before it is next changed. The package `__init__.py` files and
 
 ## Irregularities carried from the single-file document
 
-These are recorded so that a reader is not misled by them, and each
-has a task in `todo/chain-layout.md`. None is to be repaired in
-passing.
+These are how the document stands, recorded so that a reader is not
+misled. All three are accepted as they are and none has an open
+task: the list form of "Governs" was chosen, and renumbering the
+sections to track DESIGN would break every citation of them. Do not
+repair one in passing.
 
 - **"Governs" is a list, not a column.** The source paths are too
   long for a table row of 80 characters, so they stand in a section

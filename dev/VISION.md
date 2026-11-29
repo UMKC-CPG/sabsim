@@ -32,8 +32,9 @@ should do exactly that: read every file in the table.
 
 ## Irregularities carried from the single-file document
 
-Each has a task in `todo/chain-layout.md`. None is to be repaired in
-passing.
+These are how the document stands, recorded so that a reader is not
+misled. Both are accepted as they are and neither has an open task.
+Do not repair one in passing.
 
 - **The three sections carry no section numbers.** Their files are
   named and not numbered. Nothing cites a VISION section by number;

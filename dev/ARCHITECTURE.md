@@ -39,8 +39,9 @@ the former single-file document, carried over unchanged.
 
 ## Irregularities carried from the single-file document
 
-Each has a task in `todo/chain-layout.md`. None is to be repaired in
-passing.
+This is how the document stands, recorded so that a reader is not
+misled. It is accepted as it is and has no open task. Do not repair
+it in passing.
 
 - **Each section file opens with its original heading,** "## 2."
   and not "# Architecture 2." as the project template writes it.

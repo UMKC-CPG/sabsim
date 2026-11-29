@@ -36,7 +36,9 @@ rule"). Before anything else, verify, for each index at every depth:
 - Each index's "Irregularities carried" list is still true. Report
   an entry that has since been repaired, so it can be removed, but do
   not report the irregularities themselves again: they are known and
-  each has a task in `dev/todo/chain-layout.md`.
+  accepted as they stand.
+- Every file below an index carries a `Parent:` line in its first
+  lines. A file without one may have lost its head.
 - The "Governs" list of `dev/PSEUDOCODE.md` names source files that
   still exist at those paths, and every file under `src/sabsim/`
   other than an `__init__.py` or `__main__.py` appears in it, under
