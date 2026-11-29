@@ -1,5 +1,7 @@
 ## Design Principles
 
+> **Parent:** [`../VISION.md`](../VISION.md) — vision index.
+
 <!-- Non-negotiable constraints. Every architecture, design, and code
 decision must be consistent with these. -->
 

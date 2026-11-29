@@ -1,5 +1,7 @@
 ## 8. Bond-outcome analyzer — algorithms (the measures and checks)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the **second depth-first module pass** (`ARCHITECTURE.md` §5.4).
 It refines the `[DEPTH-FIRST]` measure bodies of §4 and the check math of
 `DESIGN.md` §6.5 to code-readiness. Depth is uneven again, but along a new

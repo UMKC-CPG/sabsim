@@ -1,5 +1,7 @@
 ## 5. Bond/debond MD protocol
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs steps 6 and 7 — pressing the two activated surfaces
 together, letting them bond, and pulling them apart while recording the
 force that resists. It runs on LAMMPS under the MLIP (`pair_style

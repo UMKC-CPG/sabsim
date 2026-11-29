@@ -1,5 +1,8 @@
 ## VISION
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 <!-- Tasks related to goals and principles. -->
 
 - [ ] Bond-outcome metric — now defined as a work of separation per

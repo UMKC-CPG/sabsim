@@ -1,5 +1,7 @@
 ## 5. Development Trajectory and Checkpoints
 
+> **Parent:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — architecture index.
+
 <!-- How the design becomes working code without backtracking, plus the
 git tag / branching strategy for baselines. -->
 

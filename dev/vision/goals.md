@@ -1,5 +1,7 @@
 ## Goals
 
+> **Parent:** [`../VISION.md`](../VISION.md) — vision index.
+
 <!-- Concrete outcomes the finished project must accomplish. -->
 
 1. **Faithful SAB simulation.** Model the full

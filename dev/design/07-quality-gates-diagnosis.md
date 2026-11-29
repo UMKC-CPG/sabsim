@@ -1,5 +1,7 @@
 ## 7. Quality gates and diagnosis
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs the two checks that decide whether a pair is
 worth believing, and the reasoning that turns a bad number into an
 instruction

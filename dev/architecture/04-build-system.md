@@ -1,5 +1,7 @@
 ## 4. Build System
 
+> **Parent:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — architecture index.
+
 <!-- How to build, install, and run. Dependencies listed here. -->
 
 This is the design phase; there is no build yet. The intended external

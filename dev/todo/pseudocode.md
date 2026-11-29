@@ -1,5 +1,8 @@
 ## PSEUDOCODE
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 <!-- Tasks related to algorithm specifications. -->
 
 - [ ] **§11 gap: Collection 1's dynamics families name no force model.**

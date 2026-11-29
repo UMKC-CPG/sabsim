@@ -1,5 +1,8 @@
 ## ARCHITECTURE
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 <!-- Tasks related to layout, modules, build. -->
 
 - [x] **`sabsim submit` — the guide's chain handed to the scheduler**

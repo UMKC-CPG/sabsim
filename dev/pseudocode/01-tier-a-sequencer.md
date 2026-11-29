@@ -1,5 +1,7 @@
 ## 1. Tier-A sequencer — the top-level control flow
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 The sequencer owns the eight pipeline steps and the quality-gate loop
 (`ARCHITECTURE.md` §4.1, Tier A). The configured object is a **project**
 — exactly **one wafer pair** in one project folder (`DESIGN.md` §1.1,

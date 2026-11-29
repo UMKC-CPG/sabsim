@@ -1,5 +1,7 @@
 ## 3. Dependency Graph
 
+> **Parent:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — architecture index.
+
 The whole pipeline in one picture (data flows downward; the controller
 owns the loop):
 

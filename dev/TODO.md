@@ -52,8 +52,8 @@ passing.
   such as `D12`.
 - **Many entries are long.** Some hold a plan detailed enough to
   code from, which belongs in a `pseudocode/` section (see below).
-- **Each list opens with its original heading** and carries no
-  `Parent:` line pointing back at this index.
+- **Each list opens with its original heading,** "## CODE" and not
+  "# Tasks: CODE" as the project template writes it.
 
 ## How to write an entry
 

@@ -1,5 +1,7 @@
 ## 2. The pair/project specification and its validator
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 The specification is the contract between the human and the pipeline
 (`DESIGN.md` §1). Pass 1 captures the fields the skeleton actually
 touches; the full five-group knob inventory is filled as modules land.

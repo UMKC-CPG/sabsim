@@ -1,5 +1,7 @@
 ## 4. MLIP backend and bootstrap
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs step 2 — turning DFT training data into the fast
 DeePMD potential the production MD relies on — and the bootstrap that
 makes that potential trustworthy on the first outer-loop pass. The

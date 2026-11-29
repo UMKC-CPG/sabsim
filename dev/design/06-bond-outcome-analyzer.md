@@ -1,5 +1,7 @@
 ## 6. Bond-outcome analyzer and measures
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs the module that turns what step 7 emits into the
 numbers the gate reads. It realizes STRUCTURAL 2: the outcome of a bond
 is not a number but a **measure vector**, whose entries are expected to

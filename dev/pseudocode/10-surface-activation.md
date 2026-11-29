@@ -1,5 +1,7 @@
 ## 10. Surface activation — algorithms (step 4)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the **fourth (and final) depth-first module pass**
 (`ARCHITECTURE.md` §5.4), on `DESIGN.md` §3. It refines the
 `activate_surface` body — the step-4 seam inside each prep stage

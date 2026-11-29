@@ -38,8 +38,8 @@ passing.
 - **The three sections carry no section numbers.** Their files are
   named and not numbered. Nothing cites a VISION section by number;
   the citations are to goals and principles.
-- **Each section file opens with its original heading** and carries
-  no `Parent:` line pointing back at this index.
+- **Each section file opens with its original heading,** "## Goals"
+  and not "# Vision 2. Goals" as the project template writes it.
 
 ## Conventions
 

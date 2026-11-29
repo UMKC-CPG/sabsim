@@ -1,5 +1,7 @@
 ## 1. Pair specification and settings layer
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs the specification a person writes to point the
 pipeline at one wafer pair, and the rules that keep it honest. It was
 written last on purpose. §2 through §7 each deposited knobs, tolerances

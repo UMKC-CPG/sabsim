@@ -1,5 +1,7 @@
 ## 11. Bootstrap — manufacturing the potential (steps 1, 2)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the **fifth and last depth-first module pass**
 (`ARCHITECTURE.md` §5.4), on `DESIGN.md` §4 (especially §4.5). It is the
 one buildable unit (`ARCHITECTURE.md` §5.2) that had no pass until now:

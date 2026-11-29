@@ -1,5 +1,7 @@
 ## 7. Structure builder — algorithms (steps 3, 5)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the **first depth-first module pass** (`ARCHITECTURE.md` §5.4).
 It refines the `[DEPTH-FIRST]` structure bodies of §3 to code-readiness,
 including the coincidence-matcher search, which took one further sub-pass

@@ -1,5 +1,7 @@
 ## 4. The measure-vector schema (the analyzer's output)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 The analyzer emits one machine-readable document per pair — the
 `measure_vector` that is the analysis folder's deliverable
 (`ARCHITECTURE.md` §1) — and the gate reads it **by name and status,

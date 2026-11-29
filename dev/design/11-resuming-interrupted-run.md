@@ -1,5 +1,7 @@
 ## 11. Resuming an interrupted run
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 The clock, not the physics, is what most often cuts a run short. §10.6
 made the deployment side of this a person's job — the walltime is chosen
 by hand, and a run that overruns is picked up and continued rather than

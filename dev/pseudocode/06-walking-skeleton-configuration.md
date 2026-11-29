@@ -1,5 +1,7 @@
 ## 6. The walking-skeleton configuration
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is **not a separate function.** It is `exec_one_pair` (§1) in the
 **walking-skeleton build phase** (`ARCHITECTURE.md` §5.3 calls it Wave 0),
 showing what each stage RESOLVES to when the cheapest contract-satisfying

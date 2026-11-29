@@ -1,5 +1,7 @@
 ## 14. Deployment — preparing and running (`DESIGN.md` §10)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 The CONSUMER of the machine-local deployment file (`ARCHITECTURE.md`
 §4.1, §4.4; `DESIGN.md` §10). It is three commands that share one
 registry: a WRITER, `prepare`, that reads the project spec AND the

@@ -1,5 +1,7 @@
 ## 12. Step-8 characterization — algorithms (step 8)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the SIXTH module pass, on `DESIGN.md` §8. It closes the
 DESIGN->PSEUDOCODE boundary: the one buildable unit
 (`ARCHITECTURE.md` §5.2) whose depth pass was left for last — marked

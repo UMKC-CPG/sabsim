@@ -83,8 +83,8 @@ These are recorded so that a reader is not misled by them, and each
 has a task in `todo/chain-layout.md`. None is to be repaired in
 passing.
 
-- **Each section file opens with its original heading** and carries
-  no `Parent:` line pointing back at this index.
+- **Each section file opens with its original heading,** "## 2."
+  and not "# Design 2." as the project template writes it.
 - **Citations still use the single-file names.** A section writes
   "`ARCHITECTURE.md` §4.1" or "`PSEUDOCODE.md` §7". Read these as
   citations by number: the section is found through that document's

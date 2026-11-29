@@ -1,5 +1,8 @@
 ## CODE
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 - [ ] **Environment-library gate** (`DESIGN.md` §3.5/§4.8,
       `PSEUDOCODE.md` §2/§10.1/§10.6/§11.1/§11.2/§11.3/§14.5,
       `ARCHITECTURE.md` §1/§2.3/§4; designed 2026-08-29; engine bound =

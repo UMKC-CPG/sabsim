@@ -1,5 +1,7 @@
 ## 3. The structure and trajectory contracts (steps 3-7)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 Two physical-state seams cross the simulation stages: the **structure**
 (builder → amorphization → assembly → press/pull) and the **trajectory**
 (the press/pull output → analyzer and characterization). Both are here

@@ -1,5 +1,7 @@
 ## 2. Structure builder
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs steps 3 and 5 — cutting each crystalline slab and
 assembling the two of them face to face in one periodic box. Prior art
 supplies a working polar-slab symmetrizer and a worked 16:15 coincidence

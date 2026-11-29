@@ -1,5 +1,7 @@
 ## 13. Resuming an interrupted run — algorithms (`DESIGN.md` §11)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the resume mechanism DESIGN §11 designed and §10.6 leans on: how
 a pull the scheduler killed partway is carried to its proper end, so the
 §5.6 completeness gate — not the wall-clock — is what certifies a run

@@ -1,5 +1,7 @@
 ## 9. Bond/debond MD — algorithms (steps 6, 7)
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 This is the **third depth-first module pass** (`ARCHITECTURE.md` §5.4),
 on `DESIGN.md` §5. It refines the `run_bond_debond_md` body (the §6
 walking-skeleton stub) to code-readiness, and it also supplies the

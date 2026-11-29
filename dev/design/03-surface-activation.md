@@ -1,5 +1,7 @@
 ## 3. Surface activation (amorphization)
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs step 4 — activating each wafer surface by
 amorphizing a thin skin so dangling bonds form for the interface to link
 across. Prior art gives a *running* cascade recipe and hard-won thermostat

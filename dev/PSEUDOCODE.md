@@ -157,8 +157,8 @@ passing.
   first, walking-skeleton pass and sections 7 to 14 the depth passes,
   in the order they were written; the "Design" column above is the
   only map between the two numberings.
-- **Each section file opens with its original heading** and carries
-  no `Parent:` line pointing back at this index.
+- **Each section file opens with its original heading,** "## 7."
+  and not "# Pseudocode 7." as the project template writes it.
 - **Citations still use the single-file names.** A section writes
   "`DESIGN.md` §2.6" or "`ARCHITECTURE.md` §5.4". Read these as
   citations by number: the section is found through that document's

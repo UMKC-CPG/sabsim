@@ -1,5 +1,7 @@
 ## 9. Run artifacts and reporting
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 This section designs the layer that turns a run into a durable, legible
 result: the canonical structured output every consumer reads, the swappable
 human report, and the visualization dumps. WHERE these land and how they

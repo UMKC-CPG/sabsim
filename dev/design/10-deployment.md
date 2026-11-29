@@ -1,5 +1,7 @@
 ## 10. Deployment — preparing and submitting a project to a cluster
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 Every section above says *what* to compute. This one says *where* it
 runs — how a project becomes jobs a scheduler will accept, on whatever
 machine you happen to be sitting at. The policy is already fixed one

@@ -1,5 +1,7 @@
 ## 8. Step-8 characterization (Imago + Kaleidoscope)
 
+> **Parent:** [`../DESIGN.md`](../DESIGN.md) — design index.
+
 Every other section of this document designs something SABSIM builds and
 then runs. This one designs a **seam**. The all-electron code (**Imago**)
 and the thin batch manager that dispatches it (**Kaleidoscope**) are

@@ -1,5 +1,7 @@
 ## 2. Module Map
 
+> **Parent:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — architecture index.
+
 The central architectural fact: **SABSIM is a heterogeneous,
 multi-code workflow** — many *different* programs wired together, with
 feedback loops. The work is grouped below by *kind of job*, because

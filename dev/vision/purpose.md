@@ -1,5 +1,7 @@
 ## Purpose
 
+> **Parent:** [`../VISION.md`](../VISION.md) — vision index.
+
 SABSIM (Surface Activated Bonding simulation) builds a **turn-key,
 multi-code simulation pipeline** for modeling **surface activated
 bonding** — a cold, room-temperature process that fuses two

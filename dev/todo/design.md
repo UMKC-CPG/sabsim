@@ -1,5 +1,8 @@
 ## DESIGN
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 <!-- Tasks related to algorithms and data structures, mathematical
 foundations, interaction rules. -->
 

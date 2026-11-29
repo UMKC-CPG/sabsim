@@ -1,5 +1,8 @@
 ## CHAIN LAYOUT (repairs after the split of dev/)
 
+> **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
+> for writing an entry.
+
 > The chain documents were split into directories as pure moves:
 > every section kept its text and its number, and each flaw found on
 > the way was written down here instead of being repaired in passing.
@@ -27,7 +30,7 @@
   source file upward, and `/focus` and `/bigcommit` say where they
   work around its absence.
 
-- [ ] CL3. Add a `Parent:` line under the heading of every section
+- [x] CL3. Add a `Parent:` line under the heading of every section
   file and every task list, pointing at the index directly above it,
   in the form the project template's stub files show.
 

@@ -1,5 +1,7 @@
 ## 1. Repository Layout
 
+> **Parent:** [`../ARCHITECTURE.md`](../ARCHITECTURE.md) — architecture index.
+
 ```
 sabsim/
   dev/                The document chain; each document below is an

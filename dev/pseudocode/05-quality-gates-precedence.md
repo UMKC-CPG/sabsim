@@ -1,5 +1,7 @@
 ## 5. The quality gates and the precedence chain
 
+> **Parent:** [`../PSEUDOCODE.md`](../PSEUDOCODE.md) — pseudocode index.
+
 Two gates, kept apart because they lead to different remedies, and read
 in a fixed order because each is interpretable only given the ones before
 it (`DESIGN.md` §7.1). In v1 the gate is a **reporter**: it evaluates and
