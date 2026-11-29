@@ -11,16 +11,6 @@
 > it carries; when a task here repairs one, remove it from that list
 > in the same edit.
 
-- [ ] CL12. Decide which of the rest of the project template to
-  adopt. This migration brought the layout rule, the split tool,
-  three commands and two `CLAUDE.md` sections. Not brought: the
-  reflow helpers `rewrap_prose.py` and `rewrap_code.py` with the
-  template's `/lint` and the "Structured Comment Blocks" convention
-  they depend on (the source does not mark its structured comments,
-  so a reflow run today could flatten them); and the template's
-  `CLAUDE.md` sections on secondary agents, documentation
-  preservation, attribution, portability, and versions and releases.
-
 - [ ] CL13. Carry what this migration taught back to the project
   template (`MIGRATING.md`): a document's old preamble may be too
   specific to distill and is better carried whole into the index;

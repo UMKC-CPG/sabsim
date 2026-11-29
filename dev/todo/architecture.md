@@ -5,6 +5,15 @@
 
 <!-- Tasks related to layout, modules, build. -->
 
+- [ ] A45. **State the version in one place before the first release.**
+      It is written in `pyproject.toml` today (`0.1.0`). The project
+      template keeps it in `__version__` in the package and has
+      `pyproject.toml` read it, with a release procedure of bump,
+      test, commit and tag. Deferred on 2026-11-29: every install is
+      editable, so nothing compares version numbers yet. Adopt the
+      template's "Versions and Releases" section of `CLAUDE.md` with
+      the change. Opened by CL12.
+
 - [ ] A7. **T-45 fallout (2026-09-23).** (a) DONE 2026-09-28: a job is
       held only to the environment libraries it opens
       (`libraries_a_job_opens`, `check_project_references(...,

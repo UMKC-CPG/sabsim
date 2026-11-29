@@ -54,18 +54,24 @@ programmer to resolve them before proceeding.
 
 **Step 5: Code quality check**
 
-Run the deterministic check rather than reading for it by eye:
+Run the deterministic checks rather than reading for them by eye.
+Use `--check` only: `src/` is not to be reflowed until task C32 is
+closed (`CLAUDE.md`, "Reflow Tooling").
 
 ```bash
 awk 'length > 80 {print FILENAME": "FNR" ("length")"}' <changed files>
+python3 .claude/commands/scripts/rewrap_prose.py FILE --check
+python3 .claude/commands/scripts/rewrap_code.py FILE --check
 ```
 
-Then read for what the check cannot see:
+Then read for what the scripts cannot see:
 - No unused imports or dead code remains.
 - Variable names are expressive, not abbreviated (`CLAUDE.md`).
 - Non-obvious logic carries an explanatory comment.
 - Existing documentation was preserved through any refactor, not
   summarized away.
+- Structured comment blocks use the protected form (`##` in Python)
+  so a later reflow will not destroy them.
 
 Fix mechanical issues inline. For substantive issues, stop and ask.
 

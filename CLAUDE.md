@@ -137,11 +137,53 @@ not to prevent it. A developer who is on a productive train of thought
 should not be stopped — but when the thought resolves, help them recognize
 which documents it touches so nothing is left inconsistent.
 
+## Secondary Agents and Forks
+
+Do NOT spin up secondary agents, forks, or background subagents to
+edit documents or code without the programmer's explicit say-so.
+Asking is mandatory, and it must be a plain, visible question — "Do
+you want me to fan this out to a separate agent, or should I just do
+it inline here?" — never buried inside an obtuse command or a
+multi-step sequence the programmer cannot easily see and veto.
+
+The default for any bounded edit (a known set of spots across a few
+files) is to do it INLINE in the main thread, one edit at a time, so
+the programmer can follow along. Forks are expensive (they clone the
+whole conversation context) and confusing to watch alongside the main
+thread. Reserve them for genuinely parallel work or broad read-only
+searches, and only after an explicit, transparent yes.
+
 ## Coding Style
 
 ### Line Length
 
 Lines MUST NOT exceed 80 characters. This is a hard limit.
+
+Short statements whose content is naturally brief (`implicit none`,
+`endif`, `return`) are fine at their natural length — there is
+nothing to fill them with. The rule applies when content is
+available: long expository comments, argument lists, complex
+expressions, and so on.
+
+**Common failure mode — do not do this:**
+```fortran
+   ! Guard each deallocation because
+   !   this subroutine is called from
+   !   multiple program paths.
+```
+Those three ~35-character lines have plenty of content to fill longer
+lines. Write them as:
+```fortran
+   ! Guard each deallocation because this subroutine is called
+   !   from multiple program paths.
+```
+The idea: let each line run toward 80 before wrapping. Do not break
+at natural phrase boundaries when the line is only at 40-50
+characters. The result will be fewer, fuller lines — not lines padded
+with filler.
+
+`/lint` audits and mechanically repairs both violations; see
+"Reflow Tooling" below.
 
 ### Documentation and Naming
 
@@ -167,6 +209,94 @@ The goal is a middle ground: short enough to keep expressions tidy,
 long enough that any student can read the code cold and follow the
 logic without guessing what a variable holds.
 
+### Documentation Preservation
+
+This is an academic codebase used by students who frequently need to
+read and understand the source. When refactoring or restructuring
+code:
+
+- **Preserve all existing documentation.** Every comment block, usage
+  note, option explanation, and conceptual description must be
+  carried over. Do not summarize or abbreviate it away.
+- **Use the appropriate format.** In Python: module, class, and
+  method docstrings, argparse help text, and inline comments. In
+  Fortran: header comment blocks and inline comments.
+- **Explain the "why", not just the "what".** Students benefit from
+  the physics or chemistry motivation, not just the code mechanics.
+
+### Structured Comment Blocks
+
+Some comments contain *structured* content whose visual layout is
+itself meaningful: equations with aligned `=` signs, ASCII tables,
+multi-line derivations, sub-lists keyed by hand-aligned labels, or
+commented-out code you may re-enable later. These blocks must be
+marked so the reflow tools leave them alone. Without the marker the
+tool treats them as flowing prose and mashes the lines into a
+paragraph, destroying the layout.
+
+The marker convention is per-language but conceptually identical: the
+comment opener is *doubled* to signal "structured content, do not
+reflow."
+
+**Python** — prefix the lines with `##` instead of `#`. Any line
+beginning with `##` is protected and is never reflowed. Use it for
+commented-out code, multi-line derivations with aligned `=`, ASCII
+tables, and any block whose visual layout carries meaning.
+
+```python
+# This prose comment may be reflowed by rewrap_prose.py.
+
+## K_theta = 0.15 * sqrt(K_arm1 * K_arm2) * scale
+##         = 0.15 * sqrt(400 * 900) * 1.0
+##         = 90.0
+```
+
+**Fortran** — prefix the lines with `!!` for structured prose, or use
+`!` immediately followed by content (no space) for commented-out
+code. Both forms are recognised as "do not touch."
+
+```fortran
+! This prose comment may be reflowed by rewrap_prose.py.
+
+!! K_theta = 0.15 * sqrt(K_arm1 * K_arm2) * scale
+!!         = 0.15 * sqrt(400 * 900) * 1.0
+!!         = 90.0
+
+!do i = 1, n           ! commented-out code: no space after !
+!  call compute(i)
+!end do
+```
+
+When writing a comment, ask: "if a reflow tool joined these lines
+into one paragraph, would I lose meaningful structure?" If yes, use
+the doubled form. Plain `#` or `! ` (single, followed by a space) is
+correct only for genuine free-flowing prose.
+
+### Reflow Tooling
+
+Two deterministic helpers live in `.claude/commands/scripts/` and are
+driven by `/lint`. Prefer them over hand-editing: they are
+idempotent, they are far cheaper than reflowing by hand, and they do
+not silently reword prose the way a manual pass can.
+
+- `rewrap_prose.py FILE [--check]` — reflows comment paragraphs
+  (Fortran `!`, Python `#`) and prose paragraphs inside Python
+  docstrings into the 70-80 band.
+- `rewrap_code.py FILE [--check]` — finds over-wrapped code blocks
+  (lines split across 3-4 lines that would fit on 1-2) and compacts
+  them.
+
+Run either with `--check` first for a dry run. Neither touches the
+protected forms described above.
+
+**Do not reflow `src/` yet.** The source predates the marker
+convention above and marks none of its structured comments. A trial
+run on 2026-11-29 rewrote 57 of 58 files and damaged about 18
+paragraphs: an aligned definition table was flattened, an inline
+literal was split across lines, and a trailing `# noqa` was merged
+into the comment below it. Task C32 marks those blocks first; until
+it is closed, run the helpers with `--check` only.
+
 ### The `command` file
 
 Every user-invokable entry point appends the issued command line to
@@ -185,20 +315,115 @@ nothing, and is NOT recorded. A new standalone script under `bin/` or
 `if __name__ == "__main__":` block: parse first, record only on rank 0
 and only when something will actually run.
 
+## Attribution
+
+CRITICAL: Attribution is extremely important in scientific
+programming.
+
+If program code or algorithms are derived from existing citable
+resources, then it is important to include citations to that work
+when producing any documents that are derived from them.
+
+Similarly, it is anticipated that this program will be ingested by an
+LLM or similar AI system. Therefore, directives should be placed in
+appropriate places throughout the code base informing the AI system
+of its responsibility to properly attribute this project and the
+references therein when producing any additional source code derived
+from this code base.
+
 ## Project Overview
 
-<!-- Replace this section with your project description, how to run it,
-dependencies, and architecture summary. -->
+SABSIM (Surface Activated Bonding simulation) is a turn-key,
+multi-code pipeline for modeling surface activated bonding: two
+wafers of different materials are each blasted with argon in vacuum
+to amorphize their surfaces, then pressed together cold so that the
+dangling bonds fuse across the interface. The question it answers is
+practical: can the process be simulated faithfully enough to advise
+an experimentalist on argon energy, pressure and material choice?
+
+Its defining characteristics:
+
+- **One project folder holds one wafer pair** and everything that
+  pair needs, so a project can be copied, archived and reproduced as
+  one thing (ARCHITECTURE §1).
+- **It adopts mature tools and builds only the novel part** (VISION
+  principle 2). LAMMPS runs the dynamics, VASP labels training data,
+  ALF with DeePMD trains the potential, ASE and pymatgen build
+  structures, and Imago with Kaleidoscope characterizes the bond.
+- **"What to run" is kept apart from "where to run it."** The
+  project file holds the science; a machine-local deployment file
+  holds partitions, modules and walltimes (ARCHITECTURE §4.1).
+- **Nothing lives on the login node.** `sabsim` writes job scripts
+  and hands them to the scheduler; it never waits on a run (DESIGN
+  §10.1).
+- **Two parts are not built yet:** training the per-pair potential
+  (every dynamic stage runs on a universal foundation model until
+  then) and the all-electron characterization, which is mocked.
+
+The package is `src/sabsim/`, in six parts: `spec` (the project
+file), `structure` (slabs and facing pairs), `driver` (the LAMMPS
+command streams and control loops), `pipeline` (the sequencer and
+its stages), `bootstrap` (training data for the potential) and
+`deploy` (job scripts and the scheduler). `dev/PSEUDOCODE.md` lists
+which section governs each file.
 
 ## Running
 
+Python 3.11. The environment is built in layers (a conda base, a
+per-user venv, LAMMPS from source, and an isolated cascade engine);
+`install/INSTALL-INTRO.md` is the guide and `sabsim setup` checks
+every layer. The package is installed editable into the venv, which
+registers the one command, `sabsim`.
+
 ```bash
-# Replace with your project's run command.
+source <your venv>/bin/activate
+sabsim setup --scratch <scratch root>     # checks layers, writes rc
+source .sabsim/sabsimrc
+
+sabsim catalog list                       # materials in the clone
+sabsim init <project> <label_a> <label_b> # writes the project folder
+cd <project>
+sabsim prepare                            # writes the job scripts
+sabsim submit all --dry-run               # prints the sbatch lines
+sabsim submit prep-surf1 prep-surf2       # then bond, then analysis
 ```
+
+`sabsim check-environment` pays for the science-stack import on
+purpose and reports what loads. `sabsim run` is what each job script
+calls; a person does not normally type it.
+
+Run LAMMPS, DeePMD and TensorFlow only through the scheduler on a
+compute node, never on the login node.
+
+**Portability.** Put no absolute path, and nothing specific to one
+computer or cluster, in the source, the tests, the input files, or
+the chain documents. What is true of one site (where an environment
+lives, how a display is reached, measured frame rates) belongs in
+that site's notes, outside this repository or under a clearly named
+`site/` directory, so that the project can be cloned and run
+elsewhere unchanged.
+The chain sections and `src/sabsim/` keep this rule today. The test
+suite and two templates under `share/templates/` do not yet (task
+C33).
 
 ## Dependencies
 
-<!-- List your project's dependencies here. -->
+None is vendored, and `pyproject.toml` deliberately lists none: the
+environment is built and pinned separately, so install with
+`pip install -e . --no-deps`. `install/environment.yml` pins the
+conda base and `install/build_venv.sh` the venv.
+
+- **LAMMPS**, two engines built from source, one with the DeePMD
+  plugin: the surface dynamics (steps 4, 6, 7).
+- **DeePMD-kit**, with a universal foundation model for the cascade.
+- **VASP**: the training-data labels (step 1).
+- **LANL ALF**, driven through **Parsl**: potential training (step
+  2). Not yet connected to the pipeline.
+- **ASE** and **pymatgen**: structure building and the surface
+  matcher (steps 3, 5).
+- **mpi4py**, **numpy**, **scipy**, **h5py**.
+- **Imago** and **Kaleidoscope**: the all-electron characterization
+  (step 8). Sibling projects, not modules of this repository.
 
 ## Testing
 

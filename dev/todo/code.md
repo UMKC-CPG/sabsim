@@ -3,6 +3,35 @@
 > **Parent:** [`../TODO.md`](../TODO.md) — task index, and the rules
 > for writing an entry.
 
+- [ ] C32. **Mark the structured comments in `src/` so that a reflow
+      cannot flatten them** (`CLAUDE.md`, "Structured Comment
+      Blocks"). The source marks none. A trial of `rewrap_prose.py`
+      on 2026-11-29 damaged about 18 of 798 paragraphs: an aligned
+      definition table (`catalog_recipe.py`, the DERIVED / ESTIMATE
+      rows), an inline literal split across lines, and a trailing
+      `# noqa` merged into the comment under it (`cli.py`). Find
+      them with `--check`, give each the `##` form or restructure
+      it, and only then decide whether to reflow the package at all:
+      the run would touch 57 of 58 files. Comment-only, so it passes
+      the pseudocode gate. Until this closes, `/lint` and
+      `/bigcommit` use `--check` only. Opened by CL12.
+
+- [ ] C33. **Take the cluster paths out of the test suite and the two
+      templates** (`CLAUDE.md`, "Portability"). Six files under
+      `src/tests/` (`conftest.py` and five unit tests) and
+      `share/templates/deployment_rc.toml` and `sabsimrc` name
+      `/cluster/...` or a home directory. In a test, use a temporary
+      directory; in a template, a placeholder a person must edit.
+      `src/sabsim/` and the chain sections are already clean. Opened
+      by CL12.
+
+- [ ] C34. **The `command` log must not stop a run.** `record_command`
+      (`cli.py`) opens the file with no guard, so `sabsim` started in
+      a directory that cannot be written ends in a traceback. Say so
+      in one line on standard error and carry on (ARCHITECTURE §4.2;
+      the project template's "Command Logging" states the rule).
+      Write the behaviour into PSEUDOCODE §14 first. Opened by CL12.
+
 - [ ] C1. **Environment-library gate** (`DESIGN.md` §3.5/§4.8,
       `PSEUDOCODE.md` §2/§10.1/§10.6/§11.1/§11.2/§11.3/§14.5,
       `ARCHITECTURE.md` §1/§2.3/§4; designed 2026-08-29; engine bound =
