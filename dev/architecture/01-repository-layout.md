@@ -2,13 +2,20 @@
 
 ```
 sabsim/
-  dev/
-    VISION.md         Goals and principles
-    ARCHITECTURE.md   This document
-    DESIGN.md         Algorithmic design
-    PSEUDOCODE.md     Algorithm specifications
-    TODO.md           Task list by level
-    notes/prior-art.md  Existing overlapping work, reusable assets
+  dev/                The document chain; each document below is an
+                      INDEX over the directory of the same name
+                      (dev/README.md states the layout rule)
+    README.md         The layout rule, and what is not the chain
+    VISION.md         vision/        Goals and principles
+    ARCHITECTURE.md   architecture/  This document
+    DESIGN.md         design/        Algorithmic design
+    PSEUDOCODE.md     pseudocode/    Algorithm specifications
+    TODO.md           todo/          Task lists by level
+    notes/            Working notes, never binding: prior-art.md
+                      (existing overlapping work and reusable
+                      assets), v1-values.md (provenance of the v1
+                      knob values), layout-migration/ (the cut lists
+                      of the split)
   src/                Source code (orchestrator, quality gate, glue)
   src/tests/          Test suite
   share/              Version-controlled run-time data: the MATERIALS

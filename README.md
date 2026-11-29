@@ -55,12 +55,15 @@ outer quality-gate loop, and the step-8 analysis. See
 
 ```
 sabsim/
-  dev/                Design document chain (read in order; see below)
+  dev/                Design document chain (read in order; see below).
+                      Each document is an index over the directory of
+                      the same name (vision/, architecture/, ...)
     VISION.md         Goals, principles, non-negotiables
     ARCHITECTURE.md   Repository layout, modules, dependencies
     DESIGN.md         Algorithms, data structures, math (scaffold)
     PSEUDOCODE.md     Language-agnostic algorithm specs (scaffold)
     TODO.md           Open tasks, organized by design level
+    notes/            Working notes, including the prior-art record
   prototypes/
     alf_deepmd/       ALF DeePMD-backend prototype (data converter +
                       train/load adapters + config snippets)
