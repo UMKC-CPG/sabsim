@@ -115,8 +115,10 @@ defines; where neither gave an answer the entry says `unknown`.
   reductions in `driver/analysis.py`.
 - **9** — `driver/press_pull.py`, `driver/analysis.py`,
   `driver/commands.py`, `driver/engine.py`,
-  `driver/lammps_engine.py`, `pipeline/live_stages.py`
-- **10** — `driver/cascade.py`, `driver/cascade_potential.py`,
+  `driver/lammps_engine.py`, `pipeline/live_stages.py`,
+  `pipeline/run_options.py` (§9.5)
+- **10** — `driver/cascade.py`, `driver/cascade_subprocess.py`
+  (§10.1), `driver/cascade_potential.py`,
   `driver/activation_gate.py`, `driver/environment_library.py`,
   `driver/descriptors.py`, `driver/commands.py`,
   `pipeline/activation_adapter.py`, `pipeline/live_stages.py`
@@ -136,11 +138,9 @@ defines; where neither gave an answer the entry says `unknown`.
   `deploy/scratch.py`, `deploy/setup_install.py`, `deploy/submit.py`,
   `pipeline/pair_jobs.py`, `pipeline/handoff.py`
 
-**No section claims** `driver/cascade_subprocess.py` (the
-out-of-process cascade engine) or `pipeline/run_options.py` (the
-trajectory-dump options). Each needs a section, or a paragraph in
-one, before it is next changed. The package `__init__.py` files and
-`__main__.py` hold no logic and are not listed.
+Every source file is claimed by a section. The package
+`__init__.py` files and `__main__.py` hold no logic and are not
+listed.
 
 <!-- Keep this list current when code moves: add a new source file
      here in the SAME edit that creates it. -->

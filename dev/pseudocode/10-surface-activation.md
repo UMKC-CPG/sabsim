@@ -156,6 +156,60 @@ function energetic_particle_bombardment(slab, pair_specification,
     return record{ slab: healed, verdict: verdict }
 ```
 
+**The cascade engine is OUT OF PROCESS
+(`driver/cascade_subprocess.py`; ARCHITECTURE §4.4, DESIGN §4.7).**
+The universal foundation model runs only inside deepmd-kit's own
+bundle, with its own torch, LAMMPS and MPI, which cannot be loaded
+into the SABSIM process or share its communicator. So the whole
+LAMMPS half of this routine — cascade, strip and heal — is written as
+ONE input script, run by the bundle's `lmp` in a child process, and
+handed back through a FILE; "driver" in the listing above and in
+§10.2 to §10.5 names that script and its run, not a live engine. The
+gate (§10.6) then reads the written structure. Nothing is read back
+mid-run, which is sound because every impact is seed-derived and each
+cascade is ended from inside LAMMPS.
+
+```
+function run_activate_subprocess(script_lines, work_directory,
+                                 output_structure_file):
+    # WHICH engine: a per-machine prefix named by the environment,
+    # never a default. Unset, or not a directory -> STOP and name the
+    # variable; falling through to the in-process engine would run the
+    # cascade under the wrong LAMMPS.
+    prefix = environment["SABSIM_CASCADE_ENGINE_PREFIX"]
+    stop_unless(prefix is set and prefix is a directory)
+
+    write(script_lines, work_directory / "activate.in")
+
+    # ISOLATION, three parts, each for a failure that was observed:
+    #  1. reset PATH and the library and conda variables, then
+    #     activate the bundle, so no other torch leaks in;
+    #  2. drop the parent's MPI client variables (PMIX_*, OMPI_*,
+    #     PMI_*), so the child starts as a clean singleton and does
+    #     not try to join the parent's namespace (a second child in
+    #     one run otherwise HANGS in MPI_Init);
+    #  3. confirm `python` resolves inside the prefix before running.
+    # CUDA_VISIBLE_DEVICES is KEPT: it carries the allocated GPU in.
+    status = run_isolated(prefix, "lmp -in activate.in",
+                          log = work_directory / "log.activate_cascade")
+
+    # A non-zero exit OR a missing handoff file is a loud stop that
+    # shows the tail of the log: a broken cascade must never pass as
+    # an empty but successful one.
+    stop_unless(status == 0 and exists(output_structure_file))
+
+function read_dump_structure(dump_path):
+    # The handoff is a LAMMPS dump of id, type, x, y, z. Columns are
+    # found by NAME from the dump's own header, and rows are sorted by
+    # atom id, so the result pairs row for row with the type map. The
+    # box is not read: the cascade never changes it.
+    return (positions, type_ids)
+```
+
+The §7.2 lattice derivation runs through the same
+`run_activate_subprocess` (DESIGN §2.2), which is why part 2 of the
+isolation exists: it is the second child of a run.
+
 ### 10.2 open_cascade_driver — the correctness core
 
 > **Revised 2026-08-26/28.** The cascade has exactly ONE

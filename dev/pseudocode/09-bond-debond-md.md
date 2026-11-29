@@ -321,6 +321,39 @@ function pull_at_rate(driver, reference, rate, pair_specification):
                                 rate, pair_specification)        # §9.6
 ```
 
+**Whether the archive is written is a choice of the invocation, not
+of the project (`pipeline/run_options.py`).** "A person keeping the
+movie" above is decided on the command line: `sabsim run` takes
+`--dump-visuals` (ON unless `--no-dump-visuals` is given, §14.5) and
+`--dump-stride N`. Recording is OPERATIONAL, not physical: two runs
+that differ only in it are the same project, so it is a flag and never
+a field of the specification (§2). The stages are called through the
+contract runner of §1, whose fixed signatures cannot carry such a
+choice, so the front door fixes it ONCE, before any stage runs, and
+every dynamic stage reads it:
+
+```
+record TrajectoryOptions:
+    enabled: boolean          # does this invocation record at all
+    stride:  integer or none  # frames apart; none = use the project's
+
+function stage_trajectory(output_directory, pair, stage):
+    # ONE switch and ONE naming rule for every dynamic stage: the
+    # cascade and heal of each half (§10), the press and settle, and
+    # each pull rung. The command line OVERRIDES the stride; the
+    # project's `numerical.frame_stride` (§2) stays the default.
+    options = trajectory_options()            # set once by the CLI
+    stride  = options.stride if options.stride is not none
+              else pair.numerical.frame_stride
+    if not options.enabled:
+        return (none, stride)                 # driver: do not record
+    return (stage_dump_file(output_directory, pair.pair_label, stage),
+            stride)
+```
+
+A driver handed `none` for the file opens no dump. The reduction
+never depends on the answer: it is built from the live series alone.
+
 ### 9.6 reduce_to_trajectory — two curves, separation, and the gates
 
 ```
