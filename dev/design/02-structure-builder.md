@@ -3,7 +3,7 @@
 This section designs steps 3 and 5 — cutting each crystalline slab and
 assembling the two of them face to face in one periodic box. Prior art
 supplies a working polar-slab symmetrizer and a worked 16:15 coincidence
-cell (`PRIOR_ART.md` §1.2, §1.5), but its builder is **single-slab**:
+cell (`notes/prior-art.md` §1.2, §1.5), but its builder is **single-slab**:
 the shared lateral cell that ties the pair together is a number the
 operator types into two separate config files, and in one generation the
 two files disagree, so the "matched" slabs are strained to cells 0.9 %
@@ -471,7 +471,7 @@ cold-start relaxation, and since v1's faces are non-polar and Si/Si has
 a single termination, it does not bite until the first compound face.
 
 **The polar-slab symmetrizer is a hook, and a gate.** v1's faces are
-non-polar, so the four-strategy symmetrization ladder of `PRIOR_ART.md`
+non-polar, so the four-strategy symmetrization ladder of `notes/prior-art.md`
 §1.2 enters as a documented hook for future ionic and polar pairs
 (LiNbO₃, GaN). Two changes when it is switched on. First, when all
 strategies fail, prior art prints a warning that the slab "will carry a

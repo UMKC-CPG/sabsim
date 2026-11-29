@@ -112,7 +112,7 @@ continuous number.
 ours to shrink — it is §2's shared coincidence cell, fixed by the
 crystallography of the pair. If, at the minimum retained thickness, the
 subcell still exceeds the affordable envelope (prior art's 500–2000-atom
-estimate, `PRIOR_ART.md` §1.2 item 5), then there is no way to make step 8
+estimate, `notes/prior-art.md` §1.2 item 5), then there is no way to make step 8
 affordable for that pair without breaking one of §6.4's four rules. The
 design's answer is to say so, not to break one quietly: the Imago variant
 of M4 and the electronic family of M5 return `unresolved` with a recorded
@@ -125,7 +125,7 @@ dimension of the subcell that step 8 cannot negotiate.
 
 Which frames? Prior art answers this, and it is one of only two
 designed-but-unbuilt ideas its evaluation rates as worth taking
-(`PRIOR_ART.md` §1.8). Its `select_snapshots` specifies three detectors,
+(`notes/prior-art.md` §1.8). Its `select_snapshots` specifies three detectors,
 each picking out a physically meaningful moment:
 
 - **potential-energy local minima during the hold** — bonds forming, and
@@ -192,7 +192,7 @@ unchanged — the differences are a few adjustments to file layout and to
 the command sequence that drives a run. So `ARCHITECTURE.md` §2.3's
 phrase "structure in OLCAO format" is accurate, not stale, and OLCAO
 names both the method Imago implements and the input convention it
-kept. This corrects an overstatement `PRIOR_ART.md` carried, which said
+kept. This corrects an overstatement `notes/prior-art.md` carried, which said
 the two shared no input format at all.
 
 What emphatically does **not** transfer is everything built around that
@@ -200,7 +200,7 @@ format. Prior art contributes no input generation and no skeleton prep to
 inherit; every `OLCAO` string in its source is the `$OLCAO_RC`
 environment variable, a convention in which a program reads its
 configuration out of whichever directory it happens to be sitting in
-(`PRIOR_ART.md` §1.8). That is the working-directory-as-configuration
+(`notes/prior-art.md` §1.8). That is the working-directory-as-configuration
 antipattern §1 was written to invert, and importing a template that
 carries it would import it. **A skeleton is a self-contained directory
 whose entire content is a function of explicit arguments.** Nothing is
@@ -375,7 +375,7 @@ delays is a measure, not the pipeline.
 Γ-point-only choice, now re-justified by cell size and demoted to a
 numerical setting with a convergence check; the 500–2000-atom cost
 envelope as a planning figure; and — newly established, against what
-`PRIOR_ART.md` previously claimed — the OLCAO **input format** itself,
+`notes/prior-art.md` previously claimed — the OLCAO **input format** itself,
 which Imago inherits with only file-layout and command-sequence changes.
 
 **Replace:** detectors run on the whole cell's potential energy (→ on the

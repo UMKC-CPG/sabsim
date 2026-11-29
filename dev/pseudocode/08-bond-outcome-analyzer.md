@@ -95,11 +95,11 @@ function derived_cutoffs(structure):
     # ONE cutoff per unordered species pair, from the FIRST MINIMUM of
     # that pair's partial g(r) — the boundary between first and second
     # coordination shells, which is what "bonded" means. NOT the five
-    # hardcoded constants of prior art (PRIOR_ART.md §1.8).
+    # hardcoded constants of prior art (notes/prior-art.md §1.8).
     cutoffs = empty map
     for each unordered species pair (s, t) in structure:
         # Adopt §3.5's partial-g(r) kernel WITH the density-reference
-        # normalization (a sound prior-art kernel, PRIOR_ART.md §1.8).
+        # normalization (a sound prior-art kernel, notes/prior-art.md §1.8).
         radial = partial_gr(structure, s, t)
         minimum = first_minimum(radial)      # prior art's own unused
                                              # first-peak/min finder
@@ -130,7 +130,7 @@ function build_bond_graph(structure, cutoffs):
     # An edge joins two atoms iff their MINIMUM-IMAGE distance is within
     # the cutoff for their SPECIES pair (§8.2). Minimum image throughout
     # (adopt §5's routine) — prior art omits it in the very function that
-    # defines a neighbour (PRIOR_ART.md §1.8).
+    # defines a neighbour (notes/prior-art.md §1.8).
     graph = empty graph over structure.atoms
     for each near pair (i, j) from a cell list:
         pair_cutoff = cutoffs[species_pair(i, j)]
@@ -179,7 +179,7 @@ function mechanical_work_of_separation(trajectory, interface_area):
     # all-electron code (DESIGN §6.4, VISION goal 4).
     curve = trajectory.force_vs_grip
     # DISCARD the averaging fix's leading zero before integrating — it
-    # anchored both of prior art's headline artifacts (PRIOR_ART.md
+    # anchored both of prior art's headline artifacts (notes/prior-art.md
     # §1.8, DESIGN §5.5). Start at the reference grip position, not step 0.
     curve = drop_leading_average_zero(curve)
     start = trajectory.reference_state.grip_position
@@ -203,7 +203,7 @@ DELEGATED to the shared minimizer/anneal (§8.10).
 function work_of_adhesion(bonded_energy, piece_one_energy,
                           piece_two_energy, interface_area):
     # Separated MINUS bonded, divided by area (DESIGN §6.4). The SIGN is
-    # the one prior art reversed (PRIOR_ART.md §1.8). Positive means the
+    # the one prior art reversed (notes/prior-art.md §1.8). Positive means the
     # bonded system is lower in energy — adhesion costs energy to undo.
     return (piece_one_energy + piece_two_energy
             - bonded_energy) / interface_area
@@ -370,7 +370,7 @@ a range rather than trusted at a single value.
 
 Each ordering in the inequality chain is a test on numbers already
 computed, emitted as a `CheckResult` (§4). None exists in prior art, whose
-analyzer contains no check that can fail (`PRIOR_ART.md` §1.8).
+analyzer contains no check that can fail (`notes/prior-art.md` §1.8).
 
 ```
 function analyzer_checks(measures):

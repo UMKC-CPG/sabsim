@@ -8,7 +8,7 @@ sabsim/
     DESIGN.md         Algorithmic design
     PSEUDOCODE.md     Algorithm specifications
     TODO.md           Task list by level
-    PRIOR_ART.md      Existing overlapping work and reusable assets
+    notes/prior-art.md  Existing overlapping work, reusable assets
   src/                Source code (orchestrator, quality gate, glue)
   src/tests/          Test suite
   share/              Version-controlled run-time data: the MATERIALS

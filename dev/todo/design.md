@@ -629,7 +629,7 @@ foundations, interaction rules. -->
       input *format* (only file-layout and command-sequence tweaks), so
       "structure in OLCAO format" is legitimate, not stale, and OLCAO
       names both the method Imago implements and the input convention it
-      kept. The earlier `PRIOR_ART.md` claim that the two "share no input
+      kept. The earlier `notes/prior-art.md` claim that the two "share no input
       format" was an overstatement and has been narrowed in three places
       (§ intro, §1.2 item 5, §1.8): the *format* transfers; the rc
       convention, invocation, and `$OLCAO_RC` machinery do not.
@@ -945,7 +945,7 @@ foundations, interaction rules. -->
       for v1 with a displacement-controlled cross-check on the Si/Si
       reference. Specify the seam's contract (both modes emit load AND
       depth reached) and the reversibility comparison between them.
-- [x] §6 follow-ons opened by the analyzer evaluation (`PRIOR_ART.md`
+- [x] §6 follow-ons opened by the analyzer evaluation (`notes/prior-art.md`
       §1.8) — RESOLVED by `DESIGN.md` §6 (2026-07-09). The schema is
       machine-readable with per-record uncertainty, units, fidelity,
       method and status (§6.6); bond cutoffs are derived per species
@@ -1022,7 +1022,7 @@ foundations, interaction rules. -->
       hidden code default. Pinning them is still open; **housing** them
       no longer is.
 - [x] Value pinning RATIFIED (2026-07-13): the literature-anchored v1
-      knob values in `dev/V1_VALUES.md` are accepted. The three forks
+      knob values in `dev/notes/v1-values.md` are accepted. The three forks
       resolved: **Ar energy 500 eV** default (user-overridable across
       50-500 eV, optionally lower e.g. 50 eV); **3 amorphization seeds**;
       **beta-cristobalite(100) SiO2 / Si(100)**. Format = **TOML**. The
@@ -1039,7 +1039,7 @@ foundations, interaction rules. -->
       the Maszara ratio) need reference data, not chosen constants. These
       are reclassified out of value-pinning; resolve them via their owning
       section's derivation or convergence study, not by typing a number.
-      See `dev/V1_VALUES.md` "Tier D".
+      See `dev/notes/v1-values.md` "Tier D".
 - [ ] Principle recorded by `DESIGN.md` §1.1, worth defending in review:
       **report, never restrict.** Refusing to evaluate and refusing to
       certify are different acts, and SABSIM performs only the second. A

@@ -487,7 +487,7 @@ so they are not discovered late (two touch non-negotiable goals). -->
       Madelung / polarization energetics at a strongly ionic
       ferroelectric interface (LiNbO3). Fix path if needed: a long-range
       extension such as DPLR. Shares a root with the polar-slab dipole
-      problem (`PRIOR_ART.md` §1.2 and the structure-builder bullet) — a
+      problem (`notes/prior-art.md` §1.2 and the structure-builder bullet) — a
       macroscopic dipole is a long-range object a short-range potential
       cannot represent, so slab symmetrization is also what makes a
       short-range MLIP tenable. NOT the same as STRUCTURAL 4 (lateral

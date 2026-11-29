@@ -3,7 +3,7 @@
 This section designs step 4 — activating each wafer surface by
 amorphizing a thin skin so dangling bonds form for the interface to link
 across. Prior art gives a *running* cascade recipe and hard-won thermostat
-lessons (`PRIOR_ART.md` §1.2, §1.5), but its implementation is narrow:
+lessons (`notes/prior-art.md` §1.2, §1.5), but its implementation is narrow:
 argon-only, SiO₂-hardcoded metrics, a whole-slab thermostat, a fresh
 LAMMPS process and full-slab disk round-trip per impact, and a
 report-only "verification." This section keeps its physics and its
@@ -62,7 +62,7 @@ pair. That second core is not optional: a universal model has only a
 FINITE, soft short-range repulsion, so under an energetic cascade two
 substrate atoms can be driven into each other and fuse; the short ZBL
 supplies the missing hard wall while switching off well below the bond,
-so normal bonding is untouched (`PRIOR_ART.md` §1.9). There is no other
+so normal bonding is untouched (`notes/prior-art.md` §1.9). There is no other
 cascade potential: the analytic forms an earlier draft carried
 (Stillinger-Weber, Tersoff, Vashishta, Buckingham) were removed on
 2026-08-26 and no fallback replaces them (2026-08-28).
@@ -94,7 +94,7 @@ the root cause rather than inherit a tuned single point.
 **Per-impact cycle:** insert the projectile above the surface with the
 spec'd velocity → NVE cascade → short border-thermostatted relaxation →
 repeat to the target fluence. Two details the cascade needs
-(`PRIOR_ART.md` §1.9): the NVE cascade runs with an **adaptive timestep**
+(`notes/prior-art.md` §1.9): the NVE cascade runs with an **adaptive timestep**
 that shrinks so no atom moves more than a fraction of an ångström per step
 — a fast recoil at a fixed step can jump straight THROUGH the steep ZBL
 wall into an overlap — and it is restored to the fixed step for the
@@ -185,7 +185,7 @@ Prior art's `check_amorphous` only *reports*: it prints a g(r) RMSD
 against an optional experimental curve with **no threshold**, its
 partial-g(r) pairs are hardcoded to Si/O, and its depth metric scans
 top-down and stops at the first crystalline-looking layer, so it can
-report 0 Å depth beneath a defective surface (`PRIOR_ART.md` §1.8). SABSIM
+report 0 Å depth beneath a defective surface (`notes/prior-art.md` §1.8). SABSIM
 makes activation validation a **gate**: a registry of pluggable structural
 metrics, each measuring one property of the **healed surface (§3.4)** and
 comparing it against a reference with a threshold. Every metric returns a
@@ -369,7 +369,7 @@ The registered metrics, each with what it actually discriminates:
   with the species pairs *derived from the species present* (silicon alone
   gives just Si-Si; a compound gives every partial), computed with the
   **density-reference normalization** that is the one genuinely sound
-  kernel in prior art (`PRIOR_ART.md` §1.5, §1.8): the near-surface
+  kernel in prior art (`notes/prior-art.md` §1.5, §1.8): the near-surface
   amorphized region is ~20% less dense than the crystal beneath, so the
   reference density must be the local slab's, not the whole cell's, or the
   sputtering losses inflate the peaks. What separates amorphous from
@@ -485,7 +485,7 @@ a symptom of the missing heat sink (§3.3).
 thermostat / dropped frozen layer / `p p p` regression; the per-impact
 process relaunch and disk round-trip; the report-only "verification";
 impact-count dose; unseeded randomness; and working-directory-as-config
-(`PRIOR_ART.md` §1.2 item 7).
+(`notes/prior-art.md` §1.2 item 7).
 
 **Frozen for v1:** mechanism = bombardment; projectile = argon (iron the
 first accommodated co-species); **argon energy 500 eV** (ratified

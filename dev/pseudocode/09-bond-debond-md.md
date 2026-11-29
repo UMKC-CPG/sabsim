@@ -11,7 +11,7 @@ fixes with a few real decisions on top; §9.8 lists the two things that
 delegate outward.
 
 Prior art built and RAN this stage, so its failures are concrete
-(`PRIOR_ART.md` §1.7): a chemistry-free interface escalated to a 150 m/s
+(`notes/prior-art.md` §1.7): a chemistry-free interface escalated to a 150 m/s
 velocity impact, a thermostat that counted the drive as heat, a pull
 integrated from a stressed state, a kept leading-zero, a `max()` peak,
 and a truncated trajectory quoted as a result. Every routine below is
@@ -109,7 +109,7 @@ per-rate measures and reads `.press` into `Verdicts` (§4).
 function open_lammps_driver(structure, potential, pair_specification):
     # ONE persistent LAMMPS process for the whole press+pull, NOT a fresh
     # LAMMPS per impact with a full-slab disk round-trip (prior art's
-    # antipattern, PRIOR_ART.md §1.7). Load the potential once, then CARVE
+    # antipattern, notes/prior-art.md §1.7). Load the potential once, then CARVE
     # press/pull depth zones from §2's z-ranges (§3 LabeledGroups, option
     # C) — the builder does NOT hand these over as atom-index sets; the
     # driver cuts them by depth at open time. The press cuts from the

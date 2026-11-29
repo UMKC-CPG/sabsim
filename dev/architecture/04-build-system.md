@@ -335,7 +335,7 @@ GPU partition), node / core / GPU counts, walltime, memory, and
 module / environment setup. This is the concrete form of the
 Settings / deployment-separation module (§2.3), and is emphatically
 **not** the prior-art anti-pattern of baking partition names and site
-details into emitted scripts (`PRIOR_ART.md` §1.2 item 7). Routing is
+details into emitted scripts (`notes/prior-art.md` §1.2 item 7). Routing is
 **per job, not per step**, because the pipeline is CPU/GPU-heterogeneous
 and step 4 in particular can straddle both — its cascade runs on a
 universal MLIP on a GPU, and the gentle heal and the §3.5 gate ride

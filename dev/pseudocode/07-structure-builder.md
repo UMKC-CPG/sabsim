@@ -345,7 +345,7 @@ now brought to code-readiness. Depth here is TWO where §7.3 was one
 but the match needs its own algorithm. The algorithm itself we do NOT
 write — we ADOPT pymatgen's Zur-McGill enumerator (`DESIGN.md` §2.3,
 `VISION.md` principle 2). What SABSIM writes AROUND it is the four
-things prior art got wrong or skipped (`PRIOR_ART.md` §1.6): scoring the
+things prior art got wrong or skipped (`notes/prior-art.md` §1.6): scoring the
 misfit as a strain TENSOR, the single physical tolerance, the atom-area
 budget, and treating "no admissible cell" as a reported outcome.
 

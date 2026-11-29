@@ -7,7 +7,7 @@
 > **Prior art — read before writing the relevant sections.** Several
 > algorithms this document needs already exist, and some now run, in
 > Sunita's `bond_debond` pipeline: the reusable kernels are cataloged in
-> `PRIOR_ART.md` §1.2, and the newer worked examples plus current status
+> `notes/prior-art.md` §1.2, and the newer worked examples plus current status
 > are in §1.5. Lift or adapt rather than re-derive:
 > - **Surface amorphization (§3):** an Ar-bombardment + ZBL
 >   LAMMPS recipe and the thermostat-damping / inter-impact-timing
@@ -37,7 +37,6 @@ numbered in reading order but FILLED in a different order — §4 (MLIP
 backend + bootstrap) first, as the most mature (already prototyped and
 unit-tested). Each heading below carries a one-line scope note and its
 sources; bodies are written section by section. -->
-
 
 **This file is an index, not the design.** Each numbered section
 lives in its own file under `dev/design/`. Read this table to find

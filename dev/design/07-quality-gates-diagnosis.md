@@ -8,7 +8,7 @@ about what to do next. It realizes STRUCTURAL 3.
 It is the first section whose inputs are entirely our own. §6 hands it a
 measure vector; §5 hands it a trajectory and the records taken along it;
 §4 hands it a committee of potentials that can say when it is guessing.
-From prior art it inherits nothing at all, for the reason `PRIOR_ART.md`
+From prior art it inherits nothing at all, for the reason `notes/prior-art.md`
 §1.8 records plainly: **nothing in that analyzer can fail.** Its nine
 warnings are bare `print` statements, its bonded verdict is computed and
 discarded, and its amorphization check reports a number against no
@@ -283,7 +283,7 @@ inside a loose order-of-magnitude bracket around its experimental value.
 This criterion tests nothing about the physics and everything about the
 plumbing, and it is the only thing standing between us and a confidently
 reported number in the wrong units. Prior art published two mutually
-inconsistent headline strengths side by side (`PRIOR_ART.md` §1.7) with
+inconsistent headline strengths side by side (`notes/prior-art.md` §1.7) with
 nothing in the codebase positioned to compare them.
 
 ### 7.5 Every threshold is a significance statement
@@ -419,7 +419,7 @@ position; no bare numbers.
 The gate takes its inputs by **explicit identifier**. It never discovers
 them, and in particular it never selects the newest matching file in a
 directory — the mechanism by which prior art silently compared two
-different simulations to each other (`PRIOR_ART.md` §1.7).
+different simulations to each other (`notes/prior-art.md` §1.7).
 
 ### 7.9 A gate that has never failed is not known to be a gate
 

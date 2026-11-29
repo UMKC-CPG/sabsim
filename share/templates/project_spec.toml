@@ -258,7 +258,7 @@ separation_speed = { value = 3.2, unit = "m/s" }
 # NUMERICAL group (§1.2): HOW CAREFULLY we compute. A numerical knob's
 # influence on the answer must VANISH as it is refined; if a number here
 # moves the result, that is a convergence problem, not a physics result.
-# These are Tier-B engineering defaults (V1_VALUES.md). Several are
+# These are Tier-B engineering defaults (dev/notes/v1-values.md). Several are
 # marked [DEPTH-FIRST] in §2 — their converging module has not landed,
 # so their values here are PROVISIONAL starting points, flagged as such.
 # ---------------------------------------------------------------------

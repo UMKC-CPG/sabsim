@@ -11,7 +11,7 @@ Prior art states the problem by contradiction. Its `primeinput.py` reads
 a run's parameters out of the directory path it happens to be sitting
 in (`jobs/<stage>/<material>/<layer>/<energy>/`) and bakes a partition
 name, a personal email address, and module versions into the scripts it
-emits (`PRIOR_ART.md` §1.2 item 7). SABSIM inverts this completely:
+emits (`notes/prior-art.md` §1.2 item 7). SABSIM inverts this completely:
 **the configuration is an object, and the directory is an output.**
 
 ### 1.1 The object is a pair, and the comparison is the person's
@@ -176,7 +176,7 @@ paid for it.
 
 - **Lattice constants.** They come from a bulk relaxation under the
   current potential, referenced to VASP (§2.2). Prior art hardcoded
-  literature CIF values, and `PRIOR_ART.md` §1.6 traces its Stage-1.5
+  literature CIF values, and `notes/prior-art.md` §1.6 traces its Stage-1.5
   step-zero pressure of −30 to −40 GPa directly to that choice. The
   distinction is exact: SABSIM reads the crystal's *symmetry and basis*
   from a CIF but not its *scale* — the CIF cell is a starting geometry
@@ -317,7 +317,7 @@ of every code involved.
 This is the direct answer to how prior art came to publish a work of
 adhesion computed from a trajectory that its own directory marked
 incomplete, alongside a strength read from an entirely different
-simulation (`PRIOR_ART.md` §1.7). Neither number could name what
+simulation (`notes/prior-art.md` §1.7). Neither number could name what
 produced it. A number that cannot name its own provenance is not a
 result.
 

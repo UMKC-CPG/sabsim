@@ -11,7 +11,7 @@ cores, **not** the committee (DESIGN §4.7); the heal (§10.5), on the
 same model, delegates back to §9.7.
 
 Prior art built and RAN this stage, so its failures are concrete
-(`PRIOR_ART.md` §1.2, §1.5): argon-only ZBL channels, SiO₂-hardcoded
+(`notes/prior-art.md` §1.2, §1.5): argon-only ZBL channels, SiO₂-hardcoded
 metrics, a whole-slab NVT that over-couples and QUENCHES the cascade
 before damage accumulates, a newest tree that dropped the frozen layer
 and `p p f` so it fails to amorphize AT ALL, a fresh LAMMPS process plus
@@ -180,7 +180,7 @@ function open_cascade_driver(slab, potential, pair_specification):
     # the projectile-substrate collision; ZBL #2 (short cutoff, below the
     # bond) a hard core on every substrate-substrate pair, because a
     # near-equilibrium model has only FINITE, soft short-range repulsion
-    # and would otherwise let cascade atoms fuse (PRIOR_ART §1.9).
+    # and would otherwise let cascade atoms fuse (notes/prior-art.md §1.9).
     # The ZBL Z-pair channels are DERIVED from the species set (§10.3),
     # never hand-enumerated (prior art's argon-only failure).
     #
@@ -282,7 +282,7 @@ function run_cascade_to_fluence(driver, spec):
         # (an adaptive step destabilizes Nose-Hoover). `cascade_duration`
         # is SIZED FOR THE IMPACT ENERGY (a 500 eV cascade needs longer
         # than a 50 eV one), NOT a constant across energies; v1's single
-        # energy fixes one value (PRIOR_ART §1.9).
+        # energy fixes one value (notes/prior-art.md §1.9).
         run_nve_cascade(driver, spec.cascade_duration)
 
         # Short border-thermostatted relaxation back toward the target
@@ -341,7 +341,7 @@ function activation_gate(healed_surface, crystalline_slab,
     # keep their v1 form until a follow-on re-bases them too.
     # Judgment is PER REALIZATION: each metric judges ONE healed surface;
     # the seed-ensemble spread is taken ABOVE (§10.8). Prior art only
-    # PRINTED an unthresholded g(r) RMSD (PRIOR_ART §1.8). Each metric
+    # PRINTED an unthresholded g(r) RMSD (notes/prior-art.md §1.8). Each metric
     # measures ONE property against a reference with a real THRESHOLD; the
     # gate is the AND.
     #
@@ -410,7 +410,7 @@ function radial_distribution_metric.evaluate(context):
     # One partial per species pair DERIVED from the slab (Si-only => Si-Si).
     # DENSITY-REFERENCE normalization: the reference density is the LOCAL
     # near-surface slab's, not the whole cell's, or sputtering loss inflates
-    # the peaks (the sound prior-art kernel, PRIOR_ART §1.5).
+    # the peaks (the sound prior-art kernel, notes/prior-art.md §1.5).
     curve = { (A, B): pair_correlation(
                   activated, A, B, density=local_slab_density(activated))
               for (A, B) in species_pairs(activated) }

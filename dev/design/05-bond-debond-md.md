@@ -33,7 +33,7 @@ stays the durable trajectory artifact the analyzer consumes and
 decisions, never replaces the on-disk record.
 
 Prior art built this stage and ran it, which makes it the most dangerous
-prior art we have: it produced a number. `PRIOR_ART.md` §1.7 records the
+prior art we have: it produced a number. `notes/prior-art.md` §1.7 records the
 evaluation. The short version is that its interface had no chemistry —
 one hand-tuned Morse well applied to every cross-interface element pair
 — so nothing would stick, so the protocol was escalated until something
@@ -146,7 +146,7 @@ layer that is never advanced is a reflecting wall, not a sink.)
 starting separation is the one §2.6 established between the two
 density-profile dividing surfaces, not between extremal atoms. Contact
 itself is declared on a **dual criterion**, adapted from prior art's
-`find_contact_step` (`PRIOR_ART.md` §1.8) — one of the few pieces of its
+`find_contact_step` (`notes/prior-art.md` §1.8) — one of the few pieces of its
 design worth taking. The PRIMARY test is that the opening between the
 two dividing surfaces has closed to a threshold, judged on a TRAILING
 MEAN over the last `contact_gap_window` chunks rather than on a single

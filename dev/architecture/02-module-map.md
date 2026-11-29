@@ -108,7 +108,7 @@ is.
     face (its Miller indices), plus the material identity itself —
     **never a lattice constant**, which §2.2 derives from the potential
     (hand-typed literature values are the root cause of prior art's
-    −30 to −40 GPa step-zero pressure, `PRIOR_ART.md` §1.6).
+    −30 to −40 GPa step-zero pressure, `notes/prior-art.md` §1.6).
   - **Protocol knobs:** the activation species — **argon by default,
     with a co-species such as iron as the first accommodated secondary**,
     kept generic so the projectile set is a knob (its ZBL channels are
@@ -136,14 +136,14 @@ is.
   SiO2/LiNbO3 are supported by keeping the structure builder and the
   potential species-generic, with hooks documented for the extra
   polar-slab and long-range-electrostatics work those pairs need (see
-  the MLIP-training bullet and `PRIOR_ART.md` §1.2).
+  the MLIP-training bullet and `notes/prior-art.md` §1.2).
 - **Structure builder — ASE [ADOPT · glue · recipes BUILD].** Builds
   slab and facing-pair models (steps 3, 5): ASE is the adopted
   toolkit, and the SAB-specific slab and facing-pair construction
   **recipes layered on it are ours to build** (`VISION.md` goal 5). A
   working polar-slab symmetrizer for surfaces like LiNbO₃ (0001) and
   GaN — which carry a dipole pymatgen cannot remove unaided — already
-  exists in prior art (`PRIOR_ART.md` §1.2).
+  exists in prior art (`notes/prior-art.md` §1.2).
   **Facing-pair lattice matching (STRUCTURAL 4, 2026-07-08).**
   Constructing the step-5 pair of two dissimilar crystals in one
   periodic box is where lateral lattice mismatch bites — but surface
@@ -164,7 +164,7 @@ is.
   β-cristobalite, the closest-to-Si polymorph — to crystalline Si**, so
   v1 genuinely exercises the coincidence matcher — our Si/cristobalite
   pairing is new build, but prior art now offers a worked example to
-  adapt (`PRIOR_ART.md` §1.5): a 16×SiO2 ≈ 15×LiNbO3 coincidence cell
+  adapt (`notes/prior-art.md` §1.5): a 16×SiO2 ≈ 15×LiNbO3 coincidence cell
   (≈77.9 Å) cutting a 4.78% raw mismatch to ~1.8% residual strain
   applied *before* amorphization, the same rationale we give. The
   matcher is written **pair-generic** (any two lattices, tolerance-
@@ -223,7 +223,7 @@ is.
   adopted; the *protocol* (how we activate, press, and separate) is
   ours. A working Ar-bombardment *amorphize* recipe (step 4),
   validated on SiO₂ in prior art, already exists and is a strong
-  starting point (`PRIOR_ART.md` §1.2); the press / separate protocol
+  starting point (`notes/prior-art.md` §1.2); the press / separate protocol
   there is designed but unbuilt. That prior-art validation is of the
   *recipe* — that it reliably *disorders* the surface (g(r),
   coordination, ~29 Å depth) — **not** of the amorphous *structure*'s
@@ -324,7 +324,7 @@ is.
   may need a long-range electrostatics extension (e.g. DPLR), and a
   macroscopic slab dipole is itself a long-range object a short-range
   potential cannot represent — the same root as the **polar-slab dipole
-  problem** (the mirror symmetrizer in `PRIOR_ART.md` §1.2 and the
+  problem** (the mirror symmetrizer in `notes/prior-art.md` §1.2 and the
   structure-builder bullet), so symmetrizing a polar slab is also what
   makes a short-range MLIP tenable there. The species-union machinery
   stays pair-generic, with documented hooks so an ionic/polar pair can
@@ -431,7 +431,7 @@ is.
     included relaxed endpoints; a pure function of the trajectory;
   - **skeleton preparer** (§8.4) — turns each selected snapshot into a
     ready Imago input (structure in OLCAO format, full basis and Γ-point
-    sampling per `PRIOR_ART.md` §1.2, run settings). Imago inherits the
+    sampling per `notes/prior-art.md` §1.2, run settings). Imago inherits the
     OLCAO input *format* (file-layout and command-sequence tweaks only),
     but not its `$OLCAO_RC` working-directory-as-config convention; the
     preparer is a pure function of structure + settings, testable
@@ -495,7 +495,7 @@ is.
     stem from the *protocol* (activation, press, separate), which more
     training data will not fix — so it does not feed the same remedy as
     the potential gate. The work-of-separation-per-area unit was
-    independently arrived at in prior art (`PRIOR_ART.md` §1.2), and the
+    independently arrived at in prior art (`notes/prior-art.md` §1.2), and the
     OLCAO analysis plan there (its `DESIGN.md` §5) is reusable input for
     step-8 characterization.
   - **Diagnosis — routing a bad bond number (STRUCTURAL 3).** The two
@@ -567,7 +567,7 @@ is.
   mechanical W_sep ≥ the thermodynamic work of adhesion; the gap is the
   dissipation and their ratio is itself an observable, so the gate
   reports the vector and does not expect the entries to agree. Prior art
-  both confirms and de-risks this (`PRIOR_ART.md` §1.5): its bond/debond
+  both confirms and de-risks this (`notes/prior-art.md` §1.5): its bond/debond
   design defines the same two measures, and its classical pipeline has
   already run the mechanical pull end to end — a concrete protocol
   template for steps 5-7, though its interface number is uncalibrated

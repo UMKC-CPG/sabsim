@@ -32,7 +32,6 @@ them into the walking-skeleton configuration and shows where the
 stand-ins sit.
 Every record is CLOSED — no field references a type left undefined. -->
 
-
 **This file is an index, not the pseudocode.** Each numbered section
 lives in its own file under `dev/pseudocode/`. Read this table to
 find the section you need, then read only that file. The layout rule

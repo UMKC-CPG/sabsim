@@ -6,7 +6,7 @@ is not a number but a **measure vector**, whose entries are expected to
 disagree, and whose disagreements are themselves observables.
 
 Unlike §2, §3 and §5, this section inherits essentially nothing.
-`PRIOR_ART.md` §1.8 records why: prior art's measurement layer has no
+`notes/prior-art.md` §1.8 records why: prior art's measurement layer has no
 usable definition of the work of adhesion (the one its PSEUDOCODE
 specifies has its sign reversed and is measured across the press), emits
 only human-readable prose, carries no uncertainty and no provenance, and
