@@ -1,0 +1,19 @@
+# Cut list for dev/ARCHITECTURE.md -> dev/architecture/
+#
+# Read by .claude/commands/scripts/split_document.py. Each line gives
+# the line of ARCHITECTURE.md (as of commit a1918a1) at which a section
+# begins and the file that section was moved to. Kept as the record
+# of exactly where the document was cut.
+#
+# The head (the 13 lines above section 1) was folded into the new
+# index, dev/ARCHITECTURE.md, and 00-head.md was then deleted. To
+# verify the split again, recover that commit's ARCHITECTURE.md,
+# restore the head with `head -n 13` into architecture/00-head.md,
+# and run --verify.
+
+head   architecture/00-head.md
+14     architecture/01-repository-layout.md
+142    architecture/02-module-map.md
+744    architecture/03-dependency-graph.md
+807    architecture/04-build-system.md
+1633   architecture/05-development-trajectory.md
