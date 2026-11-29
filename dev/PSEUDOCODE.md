@@ -5,25 +5,28 @@
 > `DESIGN.md`; for the build strategy that sets this document's shape,
 > see `ARCHITECTURE.md` §5.
 
-> **PASS 1 — the walking skeleton (`ARCHITECTURE.md` §5.4).** This first
-> pass writes **control flow and the seam schemas only** — the frozen
-> contracts between steps and the thin thread that carries data through
-> all of them. The deep per-module algorithms (the coincidence matcher,
-> the amorphization cascade, the UDD bias, the snapshot detectors, the
-> work integrals) are **deferred to depth-first passes**, written when
-> each module is implemented behind its already-frozen contract. Every
-> such deferral is marked `[DEPTH-FIRST]` below.
+> **Two passes.** Sections 1 to 6 are PASS 1, the walking skeleton
+> (ARCHITECTURE §5.4). That pass wrote **control flow and the seam
+> schemas only** — the frozen contracts between steps and the thin
+> thread that carries data through all of them — and deferred each
+> deep per-module algorithm, marking the place `[DEPTH-FIRST]`.
+> Sections 7 to 12 are the depth-first passes that followed, one per
+> module, each written behind its already-frozen contract; sections
+> 13 and 14 specify resuming a run and deployment. The
+> `[DEPTH-FIRST]` marks of pass 1 were left in place, and most do
+> not name the section that later filled them; the "Design" column
+> below is the map. Those in section 12 mark what waits on Imago.
 >
-> The skeleton runs the **Si/Si walking-skeleton thread**
-> (`ARCHITECTURE.md` §5.3, "Wave 0"):
-> steps 1-2 skipped behind a stand-in potential, step 4
-> stubbed, step 5 trivial (no lattice mismatch), step 8 mocked. Its
-> headline number is deliberately **not trusted** — the point of the
-> skeleton is that the data flows and the schemas hold.
+> The skeleton of sections 1 to 6 is the **Si/Si walking-skeleton
+> thread** (ARCHITECTURE §5.3, "Wave 0"): steps 1-2 skipped behind a
+> stand-in potential, step 4 stubbed, step 5 trivial (no lattice
+> mismatch), step 8 mocked. Its headline number is deliberately **not
+> trusted** — the point of the skeleton is that the data flows and
+> the schemas hold.
 
 ---
 
-<!-- Sections mirror the pass-1 list in ARCHITECTURE §5.4: the Tier-A
+<!-- Sections 1 to 6 mirror the pass-1 list in ARCHITECTURE §5.4: the Tier-A
 sequencer (§1), the pair/project specification the sequencer loads (§2),
 the structure AND trajectory contracts that cross the simulation steps
 (§3), the measure-vector schema the analyzer emits (§4), and the
@@ -36,8 +39,7 @@ Every record is CLOSED — no field references a type left undefined. -->
 lives in its own file under `dev/pseudocode/`. Read this table to
 find the section you need, then read only that file. The layout rule
 that governs this file and its directory is stated once, in
-`README.md`. Everything above this paragraph is the preamble of the
-former single-file document, carried over unchanged.
+`README.md`.
 
 **This is the gate.** No file under `src/` is edited until the
 governing section here exists and already describes the change. See

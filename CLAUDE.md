@@ -204,5 +204,5 @@ dependencies, and architecture summary. -->
 
 ```bash
 # Run the test suite.
-pytest tests/ -v
+pytest src/tests/ -v
 ```

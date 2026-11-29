@@ -21,12 +21,16 @@ including programmatically, to run the same study.
 
 ## Status
 
-SABSIM is in its **top-down design phase**. The substance currently
-lives in the `dev/` document chain, not in runnable code: `VISION.md`
-and `ARCHITECTURE.md` are a consistent first-pass baseline, while
-`DESIGN.md` and `PSEUDOCODE.md` are still scaffolds awaiting work.
-The one build artifact so far is a backend prototype under
-`prototypes/` (see below).
+SABSIM is in its **code phase**. The `dev/` document chain is written
+from VISION through PSEUDOCODE, and `src/sabsim/` implements it
+behind one command, `sabsim`, with the verbs `setup`, `catalog`,
+`init`, `prepare`, `submit`, `run`, `bootstrap` and
+`check-environment`. Two parts of the pipeline are not built yet:
+training the per-pair potential (step 2; until then every dynamic
+stage runs on a universal foundation model) and the all-electron
+characterization (step 8, which is mocked). A new user starts at
+`install/INSTALL-INTRO.md`; runs made on a compute node are recorded
+in `install/tests/LEDGER.md`.
 
 ## The pipeline (eight steps)
 
@@ -60,16 +64,21 @@ sabsim/
                       the same name (vision/, architecture/, ...)
     VISION.md         Goals, principles, non-negotiables
     ARCHITECTURE.md   Repository layout, modules, dependencies
-    DESIGN.md         Algorithms, data structures, math (scaffold)
-    PSEUDOCODE.md     Language-agnostic algorithm specs (scaffold)
+    DESIGN.md         Algorithms, data structures, math
+    PSEUDOCODE.md     Language-agnostic algorithm specs
     TODO.md           Open tasks, organized by design level
     notes/            Working notes, including the prior-art record
   prototypes/
     alf_deepmd/       ALF DeePMD-backend prototype (data converter +
                       train/load adapters + config snippets)
-  src/                Source code and test scaffold (early)
+  src/sabsim/         The package: spec, structure, driver, pipeline,
+                      bootstrap, deploy, and the `sabsim` command
+  src/tests/          The test suite
+  share/              Run-time data: the materials catalog, the
+                      activation references, the input templates
+  install/            The install recipe, and the node-validation
+                      harnesses with their ledger (install/tests/)
   CLAUDE.md           Guidance for the Claude Code assistant
-  HANDOFF.md          Human-readable "where we are" session mirror
 ```
 
 ## Document hierarchy
@@ -112,17 +121,17 @@ External tools the pipeline drives (none vendored here):
   (step 8); sibling projects, not modules of this repository.
 
 The outer orchestrator is still an open choice (`dev/ARCHITECTURE.md`
-§4). See `dev/` for how the local ALF + DeePMD environment is built.
+§4). See `install/README.md` for how the environment is built.
 
 ## Testing
 
 ```bash
+# The test suite.
+pytest src/tests/ -v
+
 # Prototype converter round-trip test.
 pytest prototypes/alf_deepmd/tests/ -v
 ```
-
-The `src/` test scaffold under `src/tests/` will grow as the outer
-controller and quality gate are implemented.
 
 ## Development workflow
 

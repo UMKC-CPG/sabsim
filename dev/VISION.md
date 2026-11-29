@@ -4,18 +4,18 @@
 > PSEUDOCODE → Code. This is the top of the chain; every lower level
 > must serve the goals and obey the principles stated here.
 >
-> **Status:** First-pass mapping of the scattered planning notes
-> (`onboarding-overview.md`, `imago-session-summary.md`, and the
-> session transcript) into the document chain. The vision is not yet
-> settled — open questions are tracked in `TODO.md`.
+> **Status:** First written as a mapping of the early planning notes
+> (an onboarding overview, an Imago session summary, and a session
+> transcript, all kept outside the repository) into the document
+> chain. Two questions remain open, both in `todo/vision.md`: how the
+> bond outcome is measured (V1) and what "characterize the bond"
+> produces (V2).
 
 ---
 
 **This file is an index, not the vision.** Each section lives in its
 own file under `dev/vision/`. The layout rule that governs this file
-and its directory is stated once, in `README.md`. Everything above
-the rule is the preamble of the former single-file document, carried
-over unchanged.
+and its directory is stated once, in `README.md`.
 
 The vision is short enough to read whole, and a reader starting work
 should do exactly that: read every file in the table.

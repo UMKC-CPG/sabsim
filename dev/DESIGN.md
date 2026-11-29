@@ -33,18 +33,17 @@
 <!-- Each section designs one subsystem: its data structures,
 algorithms, mathematical foundations, and key decisions. Reference
 VISION.md principles when a choice is motivated by one. Sections are
-numbered in reading order but FILLED in a different order — §4 (MLIP
-backend + bootstrap) first, as the most mature (already prototyped and
-unit-tested). Each heading below carries a one-line scope note and its
-sources; bodies are written section by section. -->
+numbered in reading order but were WRITTEN in a different order — §4
+(MLIP backend + bootstrap) first, as the most mature (already
+prototyped and unit-tested), and §1 last, because §2 to §7 each
+deposited knobs it had to collect. All eleven are now written. -->
 
 **This file is an index, not the design.** Each numbered section
 lives in its own file under `dev/design/`. Read this table to find
 the section you need, then read only that file. The layout rule that
 governs this file and its directory is stated once, in `README.md`.
-Everything above this paragraph is the preamble of the former
-single-file document, carried over unchanged; the section numbers it
-cites (§2, §3, §5 and the rest) are rows of the table below.
+The section numbers the preamble above cites (§2, §3, §5 and the
+rest) are rows of the table below.
 
 ## Sections
 
