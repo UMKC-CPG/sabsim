@@ -439,10 +439,46 @@ def _measure_to_record(measure) -> dict:
         "realization_count": measure.realization_count,
         "unit_native": measure.unit_native,
         "unit_si": measure.unit_si,
+        # value * si_conversion is the SI value: the factor is written
+        # down so that no reader has to supply it (DESIGN §6.6).
+        "si_conversion": measure.si_conversion,
         "fidelity": measure.fidelity,
         "method": measure.method,
         "status": measure.status.value,
+        "inputs": list(measure.inputs),
     }
+
+
+def _geometry_to_record(measures: MeasureVector) -> dict | None:
+    """Serialize the interface geometry, or None if the vector has none.
+
+    The area every per-area measure was divided by, the two in-plane
+    cell edges it was taken from, and the rule that produced it
+    (PSEUDOCODE §4). None on a walking-skeleton run, whose placeholder
+    structure has no cell to measure.
+    """
+    geometry = measures.geometry
+    if geometry is None:
+        return None
+    return {
+        "lateral_cell": [list(edge) for edge in geometry.lateral_cell],
+        "interface_area": geometry.interface_area,
+        "interface_area_unit": "angstrom^2",
+        "area_rule": geometry.area_rule,
+    }
+
+
+def _checks_to_record(measures: MeasureVector) -> list:
+    """Serialize every recorded correctness check (PSEUDOCODE §4).
+
+    One entry per test: its name, whether it passed, and what was
+    compared with what. A failed entry is how the document says that a
+    pull was left out of the measures, and why (DESIGN §5.7).
+    """
+    return [
+        {"name": check.name, "passed": check.passed,
+         "detail": check.detail}
+        for check in measures.checks]
 
 
 def _provenance_to_record(provenance: Provenance) -> dict:
@@ -482,6 +518,8 @@ def _pair_to_record(result: PairResult) -> dict:
             _measure_to_record(measure)
             for measure in result.measures.measures],
         "verdicts": _verdicts_to_record(result.measures),
+        "geometry": _geometry_to_record(result.measures),
+        "checks": _checks_to_record(result.measures),
         "gate": {
             "summary": result.gate.summary,
             "acted": result.gate.acted,

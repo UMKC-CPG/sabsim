@@ -25,8 +25,8 @@ material (the species union, STRUCTURAL 1a) and emits ONE fingerprinted
 potential that many projects then look up by `potential_ref` (§1,
 `DESIGN.md` §1.6). So it is a top-level process alongside
 `exec_full_project` (§1), NOT a stage inside the per-pair pipeline —
-which is exactly why §1's `resolve_potential` is a LOOKUP, not a call
-that trains.
+which is exactly why a pair only LOOKS UP its potential, through the
+project file's `[potential]` block (§1), and never trains one.
 
 **The circularity it resolves.** Steps 4/6/7 run MD *on* the potential,
 but the configurations they visit are what the potential must be trained
@@ -285,28 +285,70 @@ record RattleSpec:
     # takes when hot. Both families are required for that reason.
 
 
+record GeneratorModel:
+    # DESIGN §4.5 step 1 and §4.7 — the ONE model that runs every piece
+    # of dynamics the recipe asks for. It is an off-the-shelf universal
+    # model, trained by others across the periodic table with no
+    # fitting to these materials. It only decides WHICH atomic
+    # arrangements get sampled; the accuracy of the training data comes
+    # from the labels (§11.4), never from this model.
+    model:   string           # the pinned identity, one row of the
+                              # table of supported models (DESIGN
+                              # §4.7), e.g. "DPA-3.1-3M"
+    weights: string           # the weights file that row is loaded
+                              # from, named by path
+    allow_unvalidated: bool   # the on-the-record opt-in to a row not
+                              # yet marked validated, as §4.7 gives a
+                              # project; what is made under it is
+                              # EXPLORATORY. DESIGN does not yet name
+                              # it for a recipe (D61)
+    md_timestep: Quantity     # the step of the Collection-1 dynamics.
+                              # DESIGN §4.8 does not yet name it (D61)
+    # It covers BOTH dynamic families of Collection 1 — family 3, the
+    # melt-quench (QuenchSpec), and family 6, the warm runs
+    # (WarmRunSpec) — which is why neither record carries a model field
+    # of its own. That is a decision and not a default: DESIGN §4.7
+    # allows exactly one generator and no fallback, so a melt and a
+    # warm crystal cannot be given different ones. Generating training
+    # configurations with the model being trained is the circularity
+    # STRUCTURAL 1b exists to break, and one outside model breaks it
+    # for every family at once.
+    # The same model derives each phase's working lattice (§2.2) and is
+    # the model the environment library records (§11.2), which a
+    # project's own model must equal before it may use that library
+    # (DESIGN §3.5). Collection 2 is not run from here at all: its
+    # frames come from a project's recorded run (GenerationPlan below),
+    # and that project's [potential] block names the same model (§4.7).
+
+
 record GenerationPlan:
-    # DESIGN §4.8 part 5 — how Collection 2 is manufactured. Which
-    # protocol stages run purely to harvest frames, on WHICH force model
-    # each runs, how many, and under what conditions.
-    harvest_stages: list of string   # the five families of part 5:
-                                     # healed activated surface, pair
-                                     # at press start, settled zero-load
-                                     # reference, pressed cell, pulled
-                                     # cell
-    cascade_model:  string           # the §4.7 foundation MLIP + ZBL,
-                                     # named the way a pair's
-                                     # potential_ref is (§2)
-    protocol_model: string           # the SAME foundation MLIP for the
-                                     # press and pull. NOT a committee:
-                                     # generating the hard configs with
-                                     # the model those configs are meant
-                                     # to train is the circularity
-                                     # STRUCTURAL 1b exists to break
-    frames_per_stage: map            # stage name -> how many kept
-    conditions:       map            # knob -> value: the energies,
-                                     # doses, rates and temperatures
-                                     # the harvest runs at
+    # DESIGN §4.8 part 5 — how Collection 2 is HARVESTED. Nothing here
+    # runs new dynamics. The plan names an ordinary PROJECT whose run
+    # was recorded with trajectory dumps under the universal model, and
+    # the harvester reads those dumps (§11.3). Part 5 asks the recipe
+    # to state which stages are harvested, on which force model each
+    # ran, and under what conditions. Naming the project states all
+    # three: the stages, the model and every condition are that
+    # project's own, and they are on record in its file (§2). So this
+    # record carries no model field and no table of conditions.
+    project: string                  # the project file whose one
+                                     # pair's recorded run is harvested;
+                                     # `init` writes this line (§14.7,
+                                     # DESIGN §10.9)
+    frames_per_stage: map            # stage name -> how many frames
+                                     # are kept. Three keys, all
+                                     # required: "activate" (family 7),
+                                     # "press" (families 9 and 10,
+                                     # each; family 8 is one frame)
+                                     # and "pull" (family 11)
+    subcell_crystalline_layers: int  # crystalline layers kept under
+                                     # each activated skin when a frame
+                                     # is cut to the §6.4 sub-cell: a
+                                     # couple, since the surface atoms
+                                     # are what the training is for
+    subcell_vacuum: Quantity         # the vacuum that closes the cut
+                                     # sub-cell. DESIGN §4.8 does not
+                                     # yet name it (D61)
     # Collection 1 is labelled as whole cells, being small by
     # construction; Collection 2 is labelled as the §6.4 interface
     # SUBCELLS, because a production cascade cell is an order of
@@ -513,6 +555,15 @@ record ForceModelRecipe:
                                     # silicon-and-silica recipe covers a
                                     # silica-only pair.
 
+    # --- The generator: what runs the recipe's own dynamics. ---
+    generator: GeneratorModel       # DESIGN §4.5 step 1, §4.7: the one
+                                    # universal model, named by the
+                                    # recipe's [generator] block. It
+                                    # runs the melt-quench and the warm
+                                    # runs of part 2, derives each
+                                    # phase's lattice, and is the model
+                                    # the environment library records
+
     # --- Part 2: what is computed first. ---
     starting_collection: StartingCollection
 
@@ -545,15 +596,17 @@ record ForceModelRecipe:
     # two un-loaded cells are named because "press and pull" does not
     # imply them: they are the un-loaded contact chemistries, visited
     # once each and never again.
-    generation_plan: GenerationPlan  # which stages run to harvest, on
-                                     # WHICH force model each runs (the
-                                     # cascade and heal on the §4.7
-                                     # foundation MLIP + ZBL; the
-                                     # press/settle/pull on the
-                                     # SAME foundation MLIP -- not a
-                                     # committee, which is what breaks
-                                     # the circularity), how many, and
-                                     # at what conditions
+    generation_plan: GenerationPlan  # the project whose recorded run
+                                     # is harvested, how many frames
+                                     # are kept per stage, and how each
+                                     # is cut. The stages, the model
+                                     # and the conditions are that
+                                     # project's own: the cascade and
+                                     # heal ran on the §4.7 universal
+                                     # model + ZBL, the press, settle
+                                     # and pull on the SAME model --
+                                     # not a committee, which is what
+                                     # breaks the circularity
 
     # --- Part 6: what gets the expensive labels (§11.4). ---
     labeling_budget: int             # accurate calls per round; VASP is
@@ -603,21 +656,22 @@ record ForceModelRecipe:
     # month.
 ```
 
-**Validation, mirroring §2's three phases.** A recipe is rejected if any
-field of parts 1–6 is absent (§1.4's no-hidden-defaults applies here
-exactly as it does to a project; parts 7–8 are required once `train` and
-`refine` are built, 2026-08-26), if `domain` is empty,
-if `species_union` disagrees with the phases listed in the starting
-collection, or if `production_settings.audited` is false without the
-run having declared itself exploratory. The third phase — does every
-REFERENCED artifact actually exist — is built on the project side
-(`spec/references.py`) and this recipe's version reuses it: the
-`reference_data_ref` must resolve, and every phase named in the starting
-collection must have a crystal file that opens.
+**Validation, mirroring §2's three phases.** A recipe is rejected if the
+`generator` block or any of its four fields is absent, if any field of
+parts 1–6 is absent (§1.4's no-hidden-defaults applies here exactly as
+it does to a project; parts 7–8 are required once `train` and `refine`
+are built, 2026-08-26), if `domain` is empty, if `species_union`
+disagrees with the phases listed in the starting collection, or if
+`production_settings.audited` is false without the run having declared
+itself exploratory. The third phase — does every REFERENCED artifact
+actually exist — is built on the project side (`spec/references.py`)
+and this recipe's version reuses it: the generator's weights file must
+exist, the `reference_data_ref` must resolve, and every phase named in
+the starting collection must have a crystal file that opens.
 
 ```
 record BootstrapResult:
-    # What the bootstrap emits and §1's resolve_potential later looks up.
+    # What the bootstrap emits and a project file later names (§1).
     potential:   PotentialHandle    # loadable pair_style deepmd committee
     fingerprint: string             # content id (§1.6) = a potential_ref
     convergence: ConvergenceReport  # the two tests of §11.6, for provenance

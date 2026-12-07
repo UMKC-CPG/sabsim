@@ -35,6 +35,7 @@ from sabsim.pipeline.exec_artifacts import (
 _WAFER_A_TAG = 1
 _WAFER_B_TAG = 2
 from sabsim.pipeline.measures import (
+    JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
     Measure,
     MeasureStatus,
     MeasureVector,
@@ -259,6 +260,7 @@ def run_analyzer(
         realization_count=seeds,
         unit_native="eV/angstrom^2",
         unit_si="J/m^2",
+        si_conversion=JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
         fidelity="placeholder",
         method="walking-skeleton stub",
         status=MeasureStatus.OK)
@@ -269,6 +271,7 @@ def run_analyzer(
         realization_count=seeds,
         unit_native="eV/angstrom^2",
         unit_si="J/m^2",
+        si_conversion=JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
         fidelity="mlip",
         method="not computed in wave 0",
         status=MeasureStatus.UNRESOLVED)
@@ -292,6 +295,7 @@ def run_characterization(
         name="work_of_adhesion_allelectron",
         value=None, uncertainty=None, realization_count=seeds,
         unit_native="eV/angstrom^2", unit_si="J/m^2",
+        si_conversion=JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
         fidelity="all-electron",
         method="mocked in wave 0", status=MeasureStatus.UNRESOLVED)
     descriptors = Measure(

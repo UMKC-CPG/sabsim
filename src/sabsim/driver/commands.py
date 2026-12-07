@@ -1103,9 +1103,9 @@ def cascade_prerelax_commands() -> list:
     put by its ``setforce 0 0 0`` (which minimization honours), so only the
     border and interior atoms settle while the bulk lattice stays anchored.
     The ballistic ``nve`` and Langevin fixes are time-integration fixes that
-    minimization simply ignores, so they are harmless left in place. Same
-    tolerances as the §10.5 re-anneal minimize, for one consistent
-    relaxation criterion everywhere. For an unstrained (same-material) slab
+    minimization simply ignores, so they are harmless left in place. Its
+    tolerances are TIGHTER than the §10.5 heal's closing minimize (1e-8
+    against 1e-6); both are stand-ins. For an unstrained (same-material) slab
     it is a cheap near-no-op — a small surface settle — so it can run
     unconditionally rather than being gated on the match.
     """

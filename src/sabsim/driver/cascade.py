@@ -341,8 +341,8 @@ def build_activate_script(
 
     # Optional cascade MOVIE: opened here (after the prerelax, before the
     # first impact) and held open across every impact and the cleanup, so
-    # the whole bombardment reads as one continuous trajectory — the SAME
-    # placement the in-process `run_cascade_to_fluence` uses.
+    # the whole bombardment reads as one continuous trajectory
+    # (PSEUDOCODE §10.4).
     if trajectory_file is not None:
         script += trajectory_dump_commands(
             trajectory_file, trajectory_stride)

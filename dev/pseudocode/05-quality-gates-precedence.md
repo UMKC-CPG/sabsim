@@ -7,12 +7,23 @@ in a fixed order because each is interpretable only given the ones before
 it (`DESIGN.md` §7.1). In v1 the gate is a **reporter**: it evaluates and
 reports, and does not act (`DESIGN.md` §7, VISION principle 5).
 
+**None of this section is built (recorded 2026-12-02, task C37).** The
+source has the walking skeleton's placeholder only: `evaluate_pair_gates`
+in `pipeline/sequencer.py` lists the names of the measures it was handed
+and returns a `GateReport` of three fields (`summary`, `acted`,
+`measures_seen`) whose summary says the result is ungraded and
+untrusted. Nothing drifted here. The section below is the
+specification the gate is to be built from, and the placeholder's
+`GateReport` gives way to the one below when it is.
+
 ```
 record PotentialQualityVerdict:
     # THE potential-quality gate's output (DESIGN §7.2-§7.3), returned as
     # ONE object so its two consumers share it (see below). bulk_surface
     # and interface are the depth-first outputs of the two check_*
-    # functions; each carries at least `.passes`.
+    # functions; each is a CheckResult, the record of §4 (name,
+    # `passed`, detail), which is the same idea here as there: one
+    # test, and whether it passed.
     bulk_surface: CheckResult   # §7.2 bulk/surface half (folds in §3.5)
     interface:    CheckResult   # §7.3 interface-fidelity (STRUCTURAL 3)
     passes:       boolean       # both halves pass
@@ -28,7 +39,7 @@ function potential_quality_gate(potential, measures):
     interface    = check_interface_fidelity(measures)   # §7.3, STRUCTURAL 3
     return PotentialQualityVerdict{
         bulk_surface: bulk_surface, interface: interface,
-        passes: (bulk_surface.passes and interface.passes) }
+        passes: (bulk_surface.passed and interface.passed) }
 
 function evaluate_pair_gates(measures, pair_specification, potential):
     # The potential-quality gate is READ here, not acted on -- v1's gate
@@ -54,9 +65,9 @@ function diagnose(measures, bulk_surface, interface):
         cause = void               # truncated traj, lost atoms, failed
                                    # check, uncertainty abort — NEVER
                                    # diagnosed (DESIGN §7.6)
-    else if not bulk_surface.passes:
+    else if not bulk_surface.passed:
         cause = bulk_model         # add training data
-    else if not interface.passes:
+    else if not interface.passed:
         cause = interface_coverage # add INTERFACE training data
     else:
         cause = protocol           # more data will not fix it

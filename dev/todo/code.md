@@ -511,5 +511,164 @@
       (`registry.py`, per §10.2). Full suite green. REMAINING: the node
       validation above.
 
----
+- [ ] C35. **Three fields PSEUDOCODE §3 specifies cross no seam yet.**
+      Each is marked `[NOT CARRIED]` in §3. (a) `grip_reaction`: the
+      pull loop reads the top grip only, so the Newton check of
+      DESIGN §5.4 (the two grips' forces must cancel) is never taken
+      during a pull; the settle does take it (§9.4). Reading the
+      bottom grip adds a series to the resume ledger (§13). (b)
+      `scalar_series`: per-sample potential energy and sigma_zz; no
+      measure reads them until the §8 build (C24). (c) `FrameSetRef`:
+      the recorded frames are written and found by `run_id`, but
+      their stride, frame count and channels are recorded nowhere in
+      the result. The activated-skin atom set is the fourth and is
+      D22(a). Opened 2026-12-02 on closing P10.
 
+- [ ] C36. **Three parts of the results document PSEUDOCODE §4 specifies
+      are not written yet.** Each is marked `[NOT CARRIED]` in §4. (a)
+      `Geometry.bond_cutoffs`: the cutoff per pair of species, derived
+      as DESIGN §6.3 describes; `live_stages.py` uses one fixed
+      `_BOND_CUTOFF` for every pair. (b) The rest of the provenance
+      DESIGN §6.6 lists: committee size, press mode with the load and
+      depth reached, the structure and trajectory identifiers, and
+      the version of each code. (c) The remaining checks: the Newton
+      residual of the pull, which waits on C35(a), and the tests of
+      DESIGN §6.5, which wait on the measures they compare (C24).
+      Opened 2026-12-02 on closing P11.
+
+- [ ] C37. **The quality gate of PSEUDOCODE §5 is not built.**
+      `evaluate_pair_gates` (`pipeline/sequencer.py`) is the walking
+      skeleton's placeholder: it names the measures it saw and
+      returns a fixed sentence. `potential_quality_gate`, `diagnose`,
+      the record `PotentialQualityVerdict` and the three-field
+      `GateReport` of §5 (`cause`, `basis`, `fired`) do not exist;
+      DESIGN §7.2, §7.3 and §7.6 to §7.8 are what they implement. The
+      gate reads measures that are themselves unbuilt (C24), and the
+      `void` branch of the diagnosis can already be fed by the
+      checks the results document now carries (PSEUDOCODE §4).
+      Opened 2026-12-02 on closing P12.
+
+- [ ] C38. **Four parts of the structure builder PSEUDOCODE §7 specifies
+      are not built.** Each is marked `[NOT BUILT]` in the section.
+      (a) §7.2: the relaxed lattice is not compared with the VASP
+      reference DESIGN §2.2 names, so the disagreement that DESIGN
+      treats as a potential-quality measure is never recorded. (b)
+      §7.4: a termination is taken by the index the project file
+      names, not selected by computed surface energy (DESIGN §2.5).
+      (c) §7.4: the polar-slab symmetrizer and its hard failure on an
+      uncancelled dipole (DESIGN §2.5); v1 faces are non-polar. (d)
+      §7.6: when no shared cell qualifies, `match_surfaces` raises
+      and the prep job stops with the reason in its log; the section
+      asks for a reported outcome of the pair, its structure
+      measures marked `unresolved` with that reason in the results
+      document. The record of the strain tensor, the tilings and the
+      twist is C23(3), and the weighted split is D34(a).
+      Opened 2026-12-03 on closing P13.
+
+- [ ] C39. **Thirteen of the fourteen routines of PSEUDOCODE §8 are not
+      built.** Only the M1 work integral exists (`work_of_separation`,
+      §8.4). Each of the rest is marked `[NOT BUILT]` in the section.
+      (a) §8.2 `derived_cutoffs`: a bond cutoff per pair of species
+      from the first minimum of its radial distribution (DESIGN
+      §6.3). Until it exists the source uses 2.8 Å, a silicon value,
+      for every pair in two places: `_BOND_CUTOFF` in
+      `pipeline/live_stages.py` (loose-atom removal at assembly) and
+      the default of the pull's control record in
+      `driver/press_pull.py` (the stop test). DESIGN §6.3 forbids
+      that fall-back; it is wrong for an oxide pair. (b) §8.3: the
+      bond graph, the cross-interface test by wafer tag, and the
+      count of transferred atoms. (c) §8.5: the two thermodynamic
+      works of adhesion, the healing energy, and the minimizer of
+      §9.7 they call; the placeholder record `work_of_adhesion_mlip`
+      is replaced by the §8.1 names when they are built. (d) §8.6:
+      the quasi-static curve and the rate gap. (e) §8.7: the two
+      all-electron differences, which also wait on step 8. (f) §8.8:
+      the geometric descriptors, the contact fraction, and with them
+      the graded contact quality of the press, now `none` in the
+      results document. (g) §8.4: the force curve handed to the
+      integral begins one averaging window past the reference,
+      because `averaged_force_curve` drops the samples before a full
+      window, so M1 omits the work of that first stretch; DESIGN
+      §6.4 integrates from the reference. The registry and the
+      per-rate M1 are C24; the five tests of §8.9 are C36(c).
+      Opened 2026-12-03 on closing P14.
+
+- [ ] C40. **Six things DESIGN §5 requires of the press and pull are not
+      built.** Each is marked in PSEUDOCODE §9. (a) §9.3: the
+      no-impact gate of DESIGN §5.2. `approach_is_quasistatic`
+      exists in `driver/analysis.py` and nothing calls it. Under
+      load control the approach speed is not a knob and has to be
+      measured from the grip's travel. DECIDE FIRST, in §9.3, what a
+      failure does: stop the press, or finish and report the pair
+      void. (b) §9.1, §9.3: `PressOutcome.bonded` means "contact was
+      reached and held". DESIGN §5.1 asks for a graded contact
+      quality compared with `bonded_contact_threshold`, which is
+      read from the project file and unused; it waits on the
+      descriptors of C39(f). The load and the depth the press
+      reached (DESIGN §5.2) are not reported either. (c) §9.6: the
+      peak force of DESIGN §5.4, extracted above the noise floor by
+      a stated margin, is not computed or carried. (d) §9.1: a
+      reference that fails its gates is reported (`reference_ok`)
+      but the pulls still run and M1 is still reported from them;
+      DESIGN §5.3 says it is not integrated over. (e) §9.2: the
+      cell after the one-time lateral relax is not read back or
+      recorded (DESIGN §5.6), and the interface area of the results
+      document is that of the cell as assembled. (f) §9.6: the
+      opening past which a pull counts as separated is a constant
+      of `RunControl` (6.0 Å, the cutoff of one descriptor), not
+      read from the potential in use. The bottom grip's force during
+      a pull is C35(a). Opened 2026-12-03 on closing P15.
+
+- [ ] C41. **Four things DESIGN §3 requires of surface activation are not
+      built.** Each is marked in PSEUDOCODE §10. (a) §10.1: the
+      mechanism switch of DESIGN §3.1. `activation_mechanism` is
+      read from the project file and nothing consults it;
+      `activate_one_surface_live` always bombards. At the least a
+      value other than the one built should be refused. (b) §10.3:
+      the co-species of DESIGN §3.2. `activation_cospecies` reaches
+      the type map and the ZBL channels, but every impact is of
+      `activation_species` and the co-species fraction is unused,
+      so a project that names a co-species is bombarded with the
+      main species alone and is not told. (c) §10.3: the per-impact
+      seeds are derived from the pair's master seed in both prep
+      jobs, so both halves are struck at the same fractional
+      positions, in the same order and directions; only the
+      thermostat and heal seeds differ per half. Derive the impact
+      plan from the half's own seed. (d) §10.6: three metrics are
+      simpler than DESIGN §3.5. The g(r) metric passes on the
+      position of the first peak of one total g(r), which crystal
+      and amorphous share (D26); the design asks for partials per
+      pair of species and a comparison of the second-neighbour
+      structure. The coordination metric uses one reference count
+      for every species. All three take bonds to one `bond_cutoff`
+      from the reference file where the design takes the first
+      minimum of g(r). The oblique-cell fault of their kernels is
+      D19. The skin label is D22(a). Opened 2026-12-03 on closing
+      P16.
+
+- [ ] C42. **Two things PSEUDOCODE §1 states that the sequencer does not
+      do.** Each is marked in §1 where it falls.
+      (a) `PairResult.trusted` is never true: `analysis_stage`
+      (`pipeline/sequencer.py`) sets it false for every pair, a run
+      on the live stage set included, so the field does not tell a
+      stand-in run from a real one. Decide what earns a true value
+      (ARCHITECTURE §5.3; it depends on the gate of task C37), and
+      until then record which stage set ran in the result.
+      (b) There is no activation-off path. DESIGN §2.6 names the
+      crystalline pair built in one piece as the null path;
+      `prep_stage` always activates and gates. Say first whether the
+      null path is still wanted. Opened 2026-12-03 on closing P17.
+
+- [ ] C43. **Three numerical knobs of PSEUDOCODE §2 are not in the
+      source.** §2's `NumericalKnobs` declares
+      `detector_smoothing_window`, `detector_prominence` and
+      `frame_budget`, which the frame selector of PSEUDOCODE §12.2
+      reads. None appears under `src/` or in the project-file
+      template. Add them to `src/sabsim/spec/records.py`, the
+      loader and the template when the step-8 characterization is
+      built (ARCHITECTURE §5.3, Wave 4). Their values are the
+      follow-ons of DESIGN §8.9, tracked as D30. Moved here
+      2026-12-04 from P6, which carried it as a note, on closing
+      P6.
+
+---

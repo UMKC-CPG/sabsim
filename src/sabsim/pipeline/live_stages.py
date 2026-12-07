@@ -1100,6 +1100,7 @@ def run_bond_debond_md_live(
             separation_index=result.separation_index,
             grip_displacement=tuple(result.grip_displacement),
             force_vs_grip=tuple(result.force_vs_grip),
+            interface_opening=tuple(result.interface_opening),
             atoms_conserved=result.atoms_conserved,
             bridges_at_separation=result.bridges_at_separation,
             resumed=result.resumed,
@@ -1110,6 +1111,7 @@ def run_bond_debond_md_live(
             bonded=True, note="contact reached and held (§9.3)",
             stage_steps=stage_steps),
         reference_ok=reference.settled,
+        reference_potential_energy=float(reference.potential_energy),
         pulls=tuple(pulls))
 
 
@@ -1118,6 +1120,72 @@ def run_bond_debond_md_live(
 # curves into the measure vector — the mechanical work of separation (M1)
 # is the one measure real here; the higher-fidelity ones stay unresolved.
 # ---------------------------------------------------------------------
+
+# The rule the interface area is computed by, written into the results
+# document beside the area itself (PSEUDOCODE §4, DESIGN.md §6.6). For
+# in-plane edges a = (lx, 0, 0) and b = (xy, ly, 0) the cross product has
+# magnitude lx * ly whatever the tilt xy, so a sheared cell does not
+# change the area.
+_AREA_RULE = (
+    "magnitude of the cross product of the two in-plane edge vectors "
+    "of the shared lateral cell")
+
+
+def geometry_of(structure: Structure):
+    """The interface area and the cell it was taken from (PSEUDOCODE §4).
+
+    Every per-area measure divides by this ONE area: it is computed here
+    once and handed on, never recomputed by a measure, so the number in
+    the results document is by construction the number that was used.
+    """
+    from sabsim.pipeline.measures import Geometry
+
+    cell = np.asarray(structure.built.atoms.get_cell(), dtype=float)
+    edge_a, edge_b = cell[0], cell[1]
+    return Geometry(
+        lateral_cell=(tuple(float(x) for x in edge_a),
+                      tuple(float(x) for x in edge_b)),
+        interface_area=float(np.linalg.norm(np.cross(edge_a, edge_b))),
+        area_rule=_AREA_RULE)
+
+
+def checks_from_pulls(pulls) -> tuple:
+    """Two recorded checks per pull: atoms kept, and separation reached.
+
+    PSEUDOCODE §4. The pull itself decides both (§9.6) and carries the
+    answers on its :class:`PullOutcome`; the analyzer already acts on
+    them by leaving a failed pull out of the work integral. What was
+    missing is the RECORD: nothing in the results document said that a
+    pull had been left out, or why (DESIGN.md §5.7, "a detected defect
+    must gate, not decorate"). The rate is part of each check's name
+    because every rung of the ladder is checked separately.
+    """
+    from sabsim.pipeline.measures import CheckResult
+
+    checks = []
+    for pull in pulls:
+        rate = f"{pull.rate_value:g} {pull.rate_unit}"
+        checks.append(CheckResult(
+            name=f"atom_count_conserved at {rate}",
+            passed=bool(pull.atoms_conserved),
+            detail=(
+                "atom count at the end of the pull against the count "
+                "the pair was assembled with (DESIGN §5.6): "
+                + ("unchanged" if pull.atoms_conserved
+                   else "atoms were LOST, so the force curve is void"))))
+        separated = pull.complete and pull.separation_index is not None
+        bridges = ("not counted" if pull.bridges_at_separation is None
+                   else str(pull.bridges_at_separation))
+        checks.append(CheckResult(
+            name=f"pull_complete at {rate}",
+            passed=bool(separated),
+            detail=(
+                "interface opening past the potential cutoff with no "
+                "bond still crossing the interface (DESIGN §5.5): "
+                + ("reached" if separated else "NOT reached")
+                + f"; bridging pairs at the stop: {bridges}")))
+    return tuple(checks)
+
 
 def run_analyzer_live(
         structure: Structure,
@@ -1136,14 +1204,18 @@ def run_analyzer_live(
     """
     from sabsim.driver.analysis import work_of_separation
     from sabsim.pipeline.measures import (
+        JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
+        METRES_PER_ANGSTROM,
         Measure,
         MeasureStatus,
         MeasureVector,
         Verdicts,
     )
 
-    cell = np.asarray(structure.built.atoms.get_cell())
-    interface_area = float(np.linalg.norm(np.cross(cell[0], cell[1])))
+    # The one area every per-area measure below divides by; it is also
+    # written into the results document (PSEUDOCODE §4).
+    geometry = geometry_of(structure)
+    interface_area = geometry.interface_area
     seeds = pair.ensemble.amorphization_count
 
     # Slowest-rate rung that fully separated (rungs are in ladder order;
@@ -1176,11 +1248,13 @@ def run_analyzer_live(
         name="mechanical_work_of_separation",
         value=value, uncertainty=0.0, realization_count=seeds,
         unit_native="eV/angstrom^2", unit_si="J/m^2",
+        si_conversion=JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
         fidelity="deepmd-committee-of-one", method=method, status=status)
     thermodynamic = Measure(
         name="work_of_adhesion_mlip",
         value=None, uncertainty=None, realization_count=seeds,
         unit_native="eV/angstrom^2", unit_si="J/m^2",
+        si_conversion=JOULES_PER_SQUARE_METRE_PER_EV_PER_SQUARE_ANGSTROM,
         fidelity="mlip", method="not computed in v1 (wave 2)",
         status=MeasureStatus.UNRESOLVED)
 
@@ -1202,6 +1276,7 @@ def run_analyzer_live(
             value=verdict.activated_depth, uncertainty=0.0,
             realization_count=seeds,
             unit_native="angstrom", unit_si="m",
+            si_conversion=METRES_PER_ANGSTROM,
             fidelity="structural-metric (§3.5)",
             method=report.reason,
             status=(MeasureStatus.OK if verdict.passed
@@ -1210,7 +1285,9 @@ def run_analyzer_live(
     return MeasureVector(
         measures=(mechanical, thermodynamic, *activation_measures),
         verdicts=Verdicts(
-            bonded=bond_debond.press.bonded, contact_quality=None))
+            bonded=bond_debond.press.bonded, contact_quality=None),
+        geometry=geometry,
+        checks=checks_from_pulls(bond_debond.pulls))
 
 
 # ---------------------------------------------------------------------

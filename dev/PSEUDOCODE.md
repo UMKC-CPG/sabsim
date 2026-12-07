@@ -104,18 +104,23 @@ defines; where neither gave an answer the entry says `unknown`.
 - **1** — `pipeline/sequencer.py`, `pipeline/contracts.py`,
   `pipeline/exec_artifacts.py`
 - **2** — `spec/records.py`, `spec/loader.py`, `spec/references.py`
-- **3** — `pipeline/exec_artifacts.py`
-- **4** — `pipeline/measures.py`
+- **3** — `pipeline/exec_artifacts.py`, `pipeline/handoff.py` (the
+  pull-results manifest), `structure/slab_builder.py` (`BuiltPair`),
+  `structure/wafer_tags.py`
+- **4** — `pipeline/measures.py`, `pipeline/live_stages.py`
+  (`geometry_of`, `checks_from_pulls`), `pipeline/sequencer.py` (the
+  results document)
 - **5** — `pipeline/sequencer.py`, `pipeline/exec_artifacts.py`
-- **6** — `pipeline/skeleton_stages.py`
+- **6** — `pipeline/skeleton_stages.py` (`StageSet`, `W0_STAGES`),
+  `pipeline/live_stages.py` (`LIVE_STAGES`)
 - **7** — `structure/slab_builder.py`,
   `structure/amorphized_assembly.py`, `structure/wafer_tags.py`,
   `driver/bulk_relax.py`, `driver/biaxial_stiffness.py`,
-  `pipeline/live_stages.py`
-- **8** — `unknown`. None of the fourteen routines this section
-  defines exists under its name in `src/`. The analyzer stage runs
-  today as `run_analyzer_live` in `pipeline/live_stages.py`, on the
-  reductions in `driver/analysis.py`.
+  `pipeline/live_stages.py`, `pipeline/sequencer.py` (`prep_stage`),
+  `pipeline/handoff.py` (`check_shared_cells_agree`)
+- **8** — `driver/analysis.py` (`work_of_separation`),
+  `pipeline/live_stages.py` (`run_analyzer_live`). The other
+  thirteen routines of this section are not built (task C39).
 - **9** — `driver/press_pull.py`, `driver/analysis.py`,
   `driver/commands.py`, `driver/engine.py`,
   `driver/lammps_engine.py`, `pipeline/live_stages.py`,

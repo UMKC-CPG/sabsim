@@ -734,5 +734,42 @@ foundations, interaction rules. -->
       eroding as gates are implemented — the temptation to refuse the
       computation will be strong and must be resisted.
 
+- [ ] D59. **Decide what a measure's `fidelity` may say.** DESIGN §6.6
+      lists four values: geometric, electronic, MLIP, all-electron.
+      The source writes free text (`"deepmd-committee-of-one"`,
+      `"structural-metric (§3.5)"`, `"placeholder"`), which says more
+      than the four do but cannot be read by a gate that expects one
+      of them. Either widen §6.6 to a fidelity plus a free qualifier,
+      or hold the source to the four and move the rest into
+      `method`. PSEUDOCODE §4 records the disagreement and waits on
+      this. Opened 2026-12-02 on closing P11.
+
+- [ ] D60. **Say where the measured activated depth is reported.** The
+      source writes two records into the measure vector,
+      `activated_depth_a` and `activated_depth_b`, from the verdict
+      of the activation gate. DESIGN §3.5 requires the measured
+      depth to be reported, so that the estimate the slab was sized
+      by (DESIGN §2.5) can be checked against it, but DESIGN §6.4
+      does not list it among the measures, and it is a property of
+      one wafer's surface where every other entry is a property of
+      the bonded pair. Either add it to §6.4 as a measure, or give
+      it a place of its own in the results document (DESIGN §6.6).
+      PSEUDOCODE §8.1 records what the source does and waits on
+      this. Opened 2026-12-03 on closing P14.
+
+- [ ] D61. **Name the three recipe knobs DESIGN §4.8 leaves unsaid.**
+      The source's recipe carries three values the design does not
+      mention. Two are in the `[generator]` block: `md_timestep`,
+      the step of the melt-quench and warm runs of Collection 1, and
+      `allow_unvalidated`, the opt-in DESIGN §4.7 describes for a
+      project's `[potential]` block but not for a recipe. The third
+      is `subcell_vacuum` in `[generation_plan]`, the vacuum that
+      closes a frame cut to the interface sub-cell of DESIGN §6.4.
+      State each in §4.8 (the first two beside the generator of
+      §4.7, the third in part 5), with what it is for and how a
+      value is chosen. PSEUDOCODE §11.1 records all three as the
+      source has them and waits on this. Opened 2026-12-04 on
+      closing P1.
+
 ---
 

@@ -5,7 +5,8 @@
 
 <!-- An entry whose open remainder was distilled leaves its former
 text here under its tag, unchanged but for CL10. The entry itself is still open
-in its list. Each history is the entry as it stood on 2026-11-29. -->
+in its list. Each history is the entry as it stood on 2026-11-29,
+except P7, which is the entry as it stood on 2026-12-04. -->
 
 - **A35 — history.**
 
@@ -668,3 +669,32 @@ in its list. Each history is the entry as it stood on 2026-11-29. -->
       the oxide bond can now run the REAL gate per wafer. REMAINING: real
       DFT/exp reference numbers (the silica/LiNbO3 stand-in items above),
       and the node validation of the oxide bond under the real gate.
+
+- **P7 — history.**
+
+      §9.2 THERMOSTAT BORDER — border-integration half RESOLVED and
+      FIXED (2026-07-17); the grip-integration half stays open. Found on
+      a compute node (stage 5, 2026-07-16) by running the real press: the
+      border did not move AT ALL. Measured, max |displacement| per group
+      over `run 500` — bottom_grip 0.000000 A, border 0.000000 A,
+      interior 0.900304 A, top_grip 0.250000 A (the top grip's number is
+      exactly the 0.5 A/ps drive x 0.5 ps, so the drive itself is
+      right). CAUSE: `integrator_commands` (`driver/commands.py`) issued
+      `fix nve` on the INTERIOR only, and LAMMPS's `fix langevin`
+      modifies forces WITHOUT integrating — so the border was
+      thermostatted but never advanced, a reflecting wall rather than the
+      heat sink `DESIGN.md` §5.2 describes. FIX (2026-07-17): the design
+      level had already ruled (`DESIGN.md` §5.2: "the border must
+      actually be integrated"), so `integrator_commands` now also emits
+      `fix nve_border border nve`; `PSEUDOCODE.md` §9.2/§9.3 reworded (the
+      §9.3 "thermostat the INTERIOR ONLY" line contradicted §9.2's use of
+      "interior" for the FREE group — now "thermostat the BORDER only,
+      integrate both border and interior"); test updated; 89 green.
+      STILL a login-node command-list change only — the physical claim
+      that the border now conducts heat needs a compute-node re-run,
+      which pairs with the still-blocked §9.4 settle work below.
+      STILL OPEN — the second question this exposed: whether the GRIPS
+      should be integrated at all. They are not, which is why `fix
+      setforce` on the bottom grip acts as a READ-BACK mechanism rather
+      than a hold. Deliberately untouched by the border fix; entangled
+      with §9.4's "what does the settle hold?" decision.

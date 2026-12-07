@@ -650,7 +650,7 @@ def work_of_separation(
         force,
         separation_index: int | None,
         interface_area: float) -> float | None:
-    """The mechanical work of separation per unit area (DESIGN.md §8.4).
+    """The mechanical work of separation per unit area (PSEUDOCODE §8.4).
 
     The headline mechanical measure (M1): the work the grip does pulling
     the interface apart, per unit interface area. It is the area under the

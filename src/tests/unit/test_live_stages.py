@@ -314,7 +314,11 @@ from sabsim.pipeline.exec_artifacts import (
     Structure,
 )
 from sabsim.pipeline.measures import MeasureStatus
-from sabsim.pipeline.live_stages import run_analyzer_live
+from sabsim.pipeline.live_stages import (
+    checks_from_pulls,
+    geometry_of,
+    run_analyzer_live,
+)
 
 
 def _structure_with_area():
@@ -362,6 +366,104 @@ def test_analyzer_unresolved_when_no_rung_separates():
     assert mechanical.status is MeasureStatus.UNRESOLVED
     assert mechanical.value is None
     assert measures.verdicts.bonded is False
+
+
+def test_analyzer_records_the_area_it_divided_by():
+    """The interface area, its cell and its rule ride the vector (§4).
+
+    DESIGN §6.6: the work is per unit area, so the area is half of the
+    number and has to be readable beside it. The area in the record
+    must be the SAME one the work was divided by, which the second
+    assertion ties together: 1.0 eV of work over the recorded area.
+    """
+    pair = _si_si_member()
+    pull = PullOutcome(
+        rate_value=1.0, rate_unit="m/s", note="", complete=True,
+        separation_index=2, grip_displacement=(0.0, 1.0, 2.0),
+        force_vs_grip=(0.0, 1.0, 0.0))
+    bond = BondDebondResult(
+        press=PressOutcome(bonded=True, note=""), reference_ok=True,
+        pulls=(pull,))
+
+    measures = run_analyzer_live(_structure_with_area(), bond, pair)
+    geometry = measures.geometry
+    assert geometry.interface_area == pytest.approx(100.0)
+    assert geometry.lateral_cell == (
+        (10.0, 0.0, 0.0), (0.0, 10.0, 0.0))
+    assert "cross product" in geometry.area_rule
+    mechanical = measures.by_name("mechanical_work_of_separation")
+    assert mechanical.value == pytest.approx(
+        1.0 / geometry.interface_area)
+
+
+def test_analyzer_area_does_not_change_with_the_cell_tilt():
+    """A sheared lateral cell has the area lx * ly, whatever the tilt.
+
+    DESIGN §6.6 states the rule for edges a = (lx, 0, 0) and
+    b = (xy, ly, 0); here lx = 10, ly = 10 and the tilt xy = 3.
+    """
+    tilted = np.array(
+        [[10.0, 0.0, 0.0], [3.0, 10.0, 0.0], [0.0, 0.0, 40.0]])
+    built = SimpleNamespace(
+        atoms=SimpleNamespace(get_cell=lambda: tilted))
+    structure = Structure(note="test", labeled_groups=(), built=built)
+
+    assert geometry_of(structure).interface_area == pytest.approx(100.0)
+
+
+def test_analyzer_records_a_check_for_every_pull_it_left_out():
+    """A pull dropped from the measure says so in the checks (§4).
+
+    Three rungs: one clean, one that lost atoms, one that never
+    separated. Only the clean one feeds the work integral, and before
+    2026-12-02 nothing in the result said the other two had been left
+    out. DESIGN §5.7: a detected defect must gate, not decorate.
+    """
+    clean = PullOutcome(
+        rate_value=1.0, rate_unit="m/s", note="", complete=True,
+        separation_index=2, grip_displacement=(0.0, 1.0, 2.0),
+        force_vs_grip=(0.0, 1.0, 0.0), bridges_at_separation=0)
+    lost_atoms = PullOutcome(
+        rate_value=10.0, rate_unit="m/s", note="", complete=True,
+        separation_index=2, grip_displacement=(0.0, 1.0, 2.0),
+        force_vs_grip=(0.0, 5.0, 0.0), atoms_conserved=False)
+    never_separated = PullOutcome(
+        rate_value=100.0, rate_unit="m/s", note="", complete=False)
+
+    checks = {
+        check.name: check
+        for check in checks_from_pulls(
+            (clean, lost_atoms, never_separated))}
+
+    assert len(checks) == 6                    # two per pull
+    assert checks["atom_count_conserved at 1 m/s"].passed is True
+    assert checks["pull_complete at 1 m/s"].passed is True
+    assert checks["atom_count_conserved at 10 m/s"].passed is False
+    assert "LOST" in checks["atom_count_conserved at 10 m/s"].detail
+    assert checks["pull_complete at 100 m/s"].passed is False
+    assert "NOT reached" in checks["pull_complete at 100 m/s"].detail
+
+
+def test_analyzer_measures_carry_their_conversion_to_si():
+    """Each measure states the factor from its unit to SI (§6.6).
+
+    1 eV/Å² = 16.0218 J/m², the value DESIGN §6.6 writes out, so a work
+    of 0.01 eV/Å² reads 0.160 J/m² with nothing supplied by the reader.
+    """
+    pair = _si_si_member()
+    pull = PullOutcome(
+        rate_value=1.0, rate_unit="m/s", note="", complete=True,
+        separation_index=2, grip_displacement=(0.0, 1.0, 2.0),
+        force_vs_grip=(0.0, 1.0, 0.0))
+    bond = BondDebondResult(
+        press=PressOutcome(bonded=True, note=""), reference_ok=True,
+        pulls=(pull,))
+
+    measures = run_analyzer_live(_structure_with_area(), bond, pair)
+    mechanical = measures.by_name("mechanical_work_of_separation")
+    assert mechanical.si_conversion == pytest.approx(16.0218, abs=1e-4)
+    assert mechanical.value * mechanical.si_conversion == pytest.approx(
+        0.160218, abs=1e-5)
 
 
 def _passing_gate(depth):

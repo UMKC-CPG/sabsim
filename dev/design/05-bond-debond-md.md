@@ -12,17 +12,34 @@ gives. The bond flow is: read the assembled pair → the one-time lateral
 cell relax of §5.6 → press → settle → pull. The heal and the §3.5 gate
 sit upstream, in the activation stage (§3.4, revised 2026-08-28).
 
-**The whole press/pull runs on one persistent in-process driver.** It is
-a single stateful, multi-phase run whose transitions are decided mid-run:
+**The press/pull runs on a persistent in-process driver.** Each phase
+is a stateful run whose transitions are decided mid-run:
 §5.2's dual-contact criterion reads a running-average normal stress to
 know when contact is real, §5.3 asserts the grip force has settled before
 the pull begins, and §5.4 reads both grip reaction forces as it pulls.
 None of that is expressible by emitting a static input script and walking
 away, so steps 6-7 are driven through **LAMMPS's Python binding** as a
 persistent driver that reads forces and stresses back without a disk
-round-trip. This is the same driver §3.3 adopts for the step-4 cascade,
-here settled on the Python binding and carried across the entire
-press/pull; `ARCHITECTURE.md` §4.1 gives the execution and parallelism
+round-trip.
+
+**How many LAMMPS instances (stated 2026-12-03).** The press and the
+settle share ONE instance, so the box, the carved groups and the grip
+force gauges persist from the press into the settle (§5.3). Each pull
+rung then opens its OWN fresh instance and restores the settled
+reference from the file the settle wrote (§5.3, §5.4). The rungs must
+be separate: every rung starts from the same undeformed reference,
+and each is resumed from its own checkpoints without touching another
+(§11.3). An earlier wording of this paragraph said the whole
+press/pull ran on one instance; the two sections below already said
+otherwise, and they are the rule. What "persistent" forbids is prior
+art's habit of a new process for every small step with the whole
+structure written to disk and read back in between
+(`notes/prior-art.md` §1.7), not the one hand-off between settle and
+pull.
+
+The driver is the one §3.3 names for the step-4 cascade, here settled
+on the Python binding; `ARCHITECTURE.md` §4.1 gives the execution and
+parallelism
 model — the binding runs under MPI (`mpirun -np N python`; on this
 cluster a plain `srun -n N python` does NOT work, since it launches N
 independent copies that each believe they are alone), so every control

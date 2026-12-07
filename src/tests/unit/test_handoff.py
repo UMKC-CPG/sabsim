@@ -140,12 +140,14 @@ def _bond_debond() -> BondDebondResult:
     return BondDebondResult(
         press=PressOutcome(bonded=True, note="contact held"),
         reference_ok=True,
+        reference_potential_energy=-1234.5,
         pulls=(
             PullOutcome(
                 rate_value=1.0e-4, rate_unit="1/ps", note="separated",
                 complete=True, separation_index=2,
                 grip_displacement=(0.0, 1.0, 2.0),
                 force_vs_grip=(0.10, 0.25, 0.0),
+                interface_opening=(0.0, 0.4, 6.5),
                 atoms_conserved=True, bridges_at_separation=0),
             PullOutcome(
                 rate_value=1.0e-3, rate_unit="1/ps",
@@ -161,6 +163,107 @@ def test_pull_results_round_trip_is_exact(tmp_path):
     original = _bond_debond()
     write_pull_results(tmp_path, original)
     assert read_pull_results(tmp_path) == original
+
+
+def test_pull_results_carry_both_curves_and_the_reference_energy(tmp_path):
+    """The second curve and the reference energy cross the job boundary.
+
+    DESIGN §5.5 has the pull emit TWO curves, force against grip
+    displacement and force against interface opening, and record the
+    bonded state's potential energy for the dissipation identity. The
+    driver always computed all three; until 2026-12-02 the seam record
+    kept only the grip curve (PSEUDOCODE §3, task P10). This names the
+    fields outright so that dropping one again fails here.
+    """
+    write_pull_results(tmp_path, _bond_debond())
+    restored = read_pull_results(tmp_path)
+    assert restored.reference_potential_energy == -1234.5
+    assert restored.pulls[0].interface_opening == (0.0, 0.4, 6.5)
+
+
+def test_pull_results_without_a_settle_carry_no_reference_energy(tmp_path):
+    """A result whose settle never ran reads back with energy None.
+
+    TOML has no null, so the writer leaves the key out. The same path
+    serves a manifest written before the field existed.
+    """
+    unsettled = BondDebondResult(
+        press=PressOutcome(bonded=False, note="no contact"),
+        reference_ok=False,
+        pulls=(PullOutcome(
+            rate_value=1.0e-4, rate_unit="1/ps", note="not pulled"),))
+    write_pull_results(tmp_path, unsettled)
+    restored = read_pull_results(tmp_path)
+    assert restored.reference_potential_energy is None
+    assert restored.pulls[0].interface_opening == ()
+
+
+# ---------------------------------------------------------------------
+# MEASURE_VECTOR — the results document carries geometry and checks.
+# ---------------------------------------------------------------------
+
+def test_measure_vector_document_carries_geometry_checks_and_factor(
+        tmp_path):
+    """The written results file holds the area, the checks, the factor.
+
+    DESIGN §6.6 lists five parts of the document; until 2026-12-02 the
+    geometry and the checks were not written at all, and a measure
+    named two units without the factor between them (PSEUDOCODE §4,
+    task P11). The file is read back with the standard TOML reader, as
+    any later consumer would read it.
+    """
+    import tomllib
+    from types import SimpleNamespace
+
+    from sabsim.pipeline.exec_artifacts import (
+        GateReport,
+        PairResult,
+        Provenance,
+    )
+    from sabsim.pipeline.handoff import write_measure_vector
+    from sabsim.pipeline.measures import (
+        CheckResult,
+        Geometry,
+        Measure,
+        MeasureStatus,
+        MeasureVector,
+        Verdicts,
+    )
+
+    vector = MeasureVector(
+        measures=(Measure(
+            name="mechanical_work_of_separation", value=0.01,
+            uncertainty=0.0, realization_count=1,
+            unit_native="eV/angstrom^2", unit_si="J/m^2",
+            fidelity="mlip", method="test", status=MeasureStatus.OK,
+            si_conversion=16.02176634),),
+        verdicts=Verdicts(bonded=True, contact_quality=None),
+        geometry=Geometry(
+            lateral_cell=((10.0, 0.0, 0.0), (0.0, 10.0, 0.0)),
+            interface_area=100.0, area_rule="cross product"),
+        checks=(CheckResult(
+            name="atom_count_conserved at 1 m/s", passed=False,
+            detail="atoms were LOST"),))
+    pair_result = PairResult(
+        specification=SimpleNamespace(pair_label="si_si"),
+        potential=Provenance(
+            potential_ref="gen0", universal_model="model",
+            production_weights="weights", master_seed=1,
+            protocol_fingerprint="abc"),
+        measures=vector,
+        gate=GateReport(summary="", acted=False, measures_seen=()),
+        trusted=False)
+
+    write_measure_vector(tmp_path, pair_result)
+    written = next(tmp_path.iterdir())
+    document = tomllib.loads(written.read_text())
+
+    assert document["geometry"]["interface_area"] == 100.0
+    assert document["geometry"]["lateral_cell"] == [
+        [10.0, 0.0, 0.0], [0.0, 10.0, 0.0]]
+    assert document["checks"][0]["passed"] is False
+    assert document["checks"][0]["detail"] == "atoms were LOST"
+    assert document["measures"][0]["si_conversion"] == 16.02176634
 
 
 # ---------------------------------------------------------------------

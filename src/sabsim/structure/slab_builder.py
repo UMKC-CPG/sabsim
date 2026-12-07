@@ -105,10 +105,12 @@ class SurfaceMatch:
     # are nested tuples (not arrays) so the match stays serialisable and
     # comparable. The two supercells differ by the misfit strain, which the
     # tiler splits between the slabs.
-    substrate_tiling: tuple = None  # 2x2 whole-number tiling of slab A
-    film_tiling: tuple = None       # 2x2 whole-number tiling of slab B
-    substrate_cell: tuple = None    # slab A supercell in-plane vectors, Å
-    film_cell: tuple = None         # slab B supercell in-plane vectors, Å
+    # Slab A is the matcher's FILM and slab B its SUBSTRATE: the order
+    # ``match_surfaces`` hands the two to the enumerator (PSEUDOCODE §7.6).
+    substrate_tiling: tuple = None  # 2x2 whole-number tiling of slab B
+    film_tiling: tuple = None       # 2x2 whole-number tiling of slab A
+    substrate_cell: tuple = None    # slab B supercell in-plane vectors, Å
+    film_cell: tuple = None         # slab A supercell in-plane vectors, Å
     # The HONEST per-axis strain (§2.4): the largest PRINCIPAL strain
     # either slab feels on the even-split shared cell, as a fraction.
     # Unlike `residual_strain` above -- a rotation-invariant scalar that

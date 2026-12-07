@@ -199,10 +199,10 @@ function pull_at_rate(driver, reference, rate, pair, control,
     # empty and this fills it; on a resume it is pre-loaded and this
     # extends it — the SAME code either way (DESIGN §11.3).
     #
-    # Stop on the §9.6 separation test (opening past cutoff, force back
-    # to the floor, no bridges left), extended by the code's one-more-
-    # averaging-window confirmation tail — a press_pull.py refinement,
-    # not itself in §9.5/§9.6.
+    # Stop on the raw separation test (opening past the cutoff, no
+    # bridges left; the force is not part of it, DESIGN §5.5),
+    # extended by one more averaging window of travel, as §9.5 states
+    # (restated 2026-12-03, task P15).
     while not separated_with_confirmation_tail(ledger):
         run(driver, control.chunk_steps)
         step = driver.step               # the engine's ABSOLUTE step
@@ -232,11 +232,9 @@ function pull_at_rate(driver, reference, rate, pair, control,
     # series it reduces (displacement/force/opening/bridges). The
     # coordinate archive is the on-disk strided dump: a SEPARATE artifact
     # that survives a kill, so it is not in the ledger, and it exists only
-    # when a consumer is in play (§9.5); else the reference is none.
-    frames_ref = the strided dump on disk if a consumer is in play,
-                 else none
-    return reduce_to_trajectory(driver, ledger, frames_ref, reference,
-                                rate, pair)                          # §9.6
+    # when a consumer is in play (§9.5). The reduction is the closing
+    # part of pull_at_rate, not a routine of its own (§9.6).
+    return the reduction of §9.6 over the ledger, as a PullResult
 ```
 
 ### 13.6 Completeness and provenance are unchanged
@@ -247,9 +245,9 @@ target and whether the atom count was conserved against the ledger's
 `starting_atom_count`; it does not ask, and need not care, how many
 submissions it took. A pull that reaches its end across two or three
 continuations is complete; one still short is caught exactly as before.
-The only addition is honesty in the record: `reduce_to_trajectory`'s
-provenance (§9.6) gains a note that the run was CONTINUED, and — if the
-§13.4 trust warning was ever overridden — that too, so the history stays
+The only addition is honesty in the record: the `PullResult` of §9.6
+carries `resumed`, that the run was CONTINUED, and `override_used`, that
+the §13.4 trust warning was overridden, so the history stays
 truthful about how the number was produced (`VISION.md` goal 3).
 
 ### 13.7 What bottoms out, what delegates

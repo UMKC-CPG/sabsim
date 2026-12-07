@@ -296,6 +296,14 @@ class PullOutcome:
     separation_index: int | None = None
     grip_displacement: tuple = ()      # Å, per recorded frame
     force_vs_grip: tuple = ()          # eV/Å, tension-positive, per frame
+    # The interface opening at each of the same samples, in Å: the
+    # distance across the gap between the two bodies, found in the
+    # whole system's density profile (DESIGN §2.6). Force against THIS
+    # is the second curve of DESIGN §5.5. The grip travels through the
+    # elastic stretch of both slabs before the interface opens at all,
+    # so grip displacement is what a testing machine reads and the
+    # opening is where the interface actually is (PSEUDOCODE §3).
+    interface_opening: tuple = ()      # Å, per frame
     # False when the run lost an atom out of the open-z box (§9.6). The
     # curve is then void: the analyzer must refuse it rather than
     # integrate a system whose atom count changed underneath it.
@@ -325,6 +333,14 @@ class BondDebondResult:
     press: PressOutcome
     reference_ok: bool             # the §5.3 gated zero-load reference
     pulls: tuple[PullOutcome, ...]
+    # The potential energy of that settled reference, in eV: the
+    # BONDED endpoint of the dissipation identity (DESIGN §5.5), which
+    # compares the mechanical work with the energy difference between
+    # the bonded and the separated relaxed states. None when no settle
+    # ran (no contact, or atoms lost) and on the W0 placeholder. The
+    # reference CONFIGURATION is the settled data file in this run's
+    # bond scratch folder, which ``run_id`` locates (PSEUDOCODE §3).
+    reference_potential_energy: float | None = None
     # The ``run-<id>`` folder under the bond stage's intermediate mirror
     # that holds this result's bulky files (dumps, logs, checkpoints), so
     # a consumer — the bootstrap harvest, a viewer — can find them from

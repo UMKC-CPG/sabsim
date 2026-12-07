@@ -13,7 +13,8 @@ NOTHING (the login-node wall, §4.1); the human inspects each gate
 before sending the next, by hand or through `submit`.
 
 Nothing here trains a potential or layers in a physics default. The force
-model a pair uses is a LOOKUP behind the §1 `resolve_potential` seam —
+model a pair uses is a LOOKUP through the project file's `[potential]`
+block (§1, "The potential is not a stage") —
 the universal foundation MLIP today, the trained committee once the
 bootstrap (§11, a SEPARATE upstream Tier-B process) has produced one — so
 the same four jobs run either, unchanged. Deployment is "where," never
@@ -102,13 +103,15 @@ record JobKind:
 
 JOB_REGISTRY = ordered [
     JobKind("prep_surf1", usage_key = "prep", folder = prep_surf1,
-            stages = [build_half,         # §7.1, wafer A
+            stages = [derive_lattices_live,   # §7.2
+                      build_halves,       # §7.1; keeps wafer A's half
                       activate_surface],  # §10.1 (its own §3.5 gate)
             reads  = [],                  # starts from the spec
             writes = ACTIVATED_HALF,      # the healed, gated half
             depends_on = []),
     JobKind("prep_surf2", usage_key = "prep", folder = prep_surf2,
-            stages = [build_half,         # §7.1, wafer B
+            stages = [derive_lattices_live,   # §7.2
+                      build_halves,       # §7.1; keeps wafer B's half
                       activate_surface],
             reads  = [],
             writes = ACTIVATED_HALF,
@@ -139,20 +142,29 @@ run at once, joined at the bond job's barrier by the files.
 
 ### 14.3 The run selector — one job, or the whole chain (§10.4)
 
+Restated 2026-12-03 (task P17) to the source (`pipeline/pair_jobs.py`):
+the routines below used to resolve a potential and run a generic
+"sub-stage"; the source calls ONE of §1's four stage routines.
+
 ```
-function run(project_spec_path, job_flag):
+function run(project_spec_path, project_directory, stage_set, comm,
+             job_flag):
     # job_flag is at most ONE of {prep_surf1, prep_surf2, bond,
     # analysis}, or NONE for the whole pair chain (§10.4). There is no
     # `--only`: a project holds one pair (revised 2026-08-30).
     # This is the line that lives INSIDE each generated script; it runs
-    # within an allocation and submits nothing itself.
-    validated = load_and_validate_project(project_spec_path)   # §2
-    pair      = validated.pair
+    # within an allocation and submits nothing itself. `stage_set` and
+    # `comm` are the front door's choice (§6): the stand-in set for
+    # `--dry-run`, which is whole-chain only; otherwise the live set.
     if job_flag is NONE:
-        exec_one_pair(pair, validated.project_directory)      # §1 chain
-    else:
-        run_pair_job(pair, validated.project_directory,
-                     registry_lookup(job_flag))
+        return exec_full_project(project_spec_path, project_directory,
+                                 stage_set, comm)             # §1 chain
+    project = load_and_validate_project(project_spec_path)    # §2
+    job     = registry_lookup(job_flag)                       # §14.2
+    # Phase three (DESIGN §1.5), held to the libraries THIS job opens.
+    check_project_references(project,
+        libraries_needed = libraries_a_job_opens(job))
+    return run_pair_job(project, job, stage_set, comm)
 ```
 
 ```
@@ -163,36 +175,40 @@ function libraries_a_job_opens(job) -> list of wafer roles:
     # check_project_references(project, libraries_needed=...) checks
     # exactly those and no others.
 
-function run_pair_job(pair, project_directory, job):
-    # ONE job's contiguous SUB-STAGE of the §1 chain. It ENTERS by
-    # re-reading its `reads` artifacts from the stage folders that hold
-    # them -- the same read-from-file handoff activate_surface already
-    # uses (§10.1 re-reads the pristine half), so this process needs NONE
-    # of the stages before it. The potential is the LOOKUP every job
-    # does (§1 resolve_potential): foundation MLIP now, trained
-    # committee later, SAME seam.
+function run_pair_job(project, job, stage_set, comm) -> JobRunResult:
+    # ONE job's stage of the §1 chain. The stage routine ENTERS by
+    # reading the earlier stages' deliverables from their folders (a
+    # prep job reads only the project file) and EXITS by writing its
+    # own deliverable into its stage folder, with the bulk in the
+    # folder's mirror; the NEXT job (a separate submission) reads it.
+    # So this process needs NONE of the stages before it, and nothing
+    # crosses in memory. The routines are §1's OWN, so a per-job run
+    # and a whole-chain run do the identical work, each body guarded
+    # by run_to_contract so a bad artifact HALTS here (§5.1).
+    pair    = project.pair
     folders = stage_folders(pair)                                 # §2
-    home    = stage_scratch(project_directory, job.folder)       # its
-                                     # project folder + scratch mirror,
-                                     # this run's fresh `run-<id>/` made
-    potential = run_to_contract(
-        () -> resolve_potential(pair), POTENTIAL_CONTRACT)        # §1
-    seeds = [ read_artifact(project_directory / folder, name)
-              for (folder, name) in job.reads ]      # [] for a prep job
-    # Run this job's stages exactly as §1 runs them, but only this
-    # sub-stage, each guarded by run_to_contract so a bad artifact HALTS
-    # here (§5.1). The final stage writes job.writes into ITS OWN stage
-    # folder (the deliverable) with the bulk in the folder's mirror; the
-    # NEXT job (a separate submission) reads it. Nothing crosses in
-    # memory.
-    run_sub_stage(job.stages, seeds, pair, potential, home)
+    home    = project.project_directory
+    match job.name:
+        prep_surf1: written = prep_stage(pair, WAFER_A_TAG, home,
+                                         folders, stage_set, comm)
+        prep_surf2: written = prep_stage(pair, WAFER_B_TAG, home,
+                                         folders, stage_set, comm)
+        bond:       written = bond_stage(pair, home, folders,
+                                         stage_set, comm)
+        analysis:   analysis_stage(pair, home, folders, stage_set, comm)
+                    written = the analysis deliverable folder
+        otherwise:  raise (the registry defines the four names)
+    # A per-job run returns no project report (that is the whole
+    # chain's shape). It says which deliverable landed and where, so
+    # the person driving the submission knows what to submit next.
+    return JobRunResult{ pair_label: pair.pair_label,
+                         job_name: job.name,
+                         artifact_written: job.writes,
+                         deliverable_directory: written }
 ```
-`[DELEGATE -> the exact per-stage calls and signatures are §1's;
-`run_pair_job` reuses them, differing only in that it starts from
-`seeds` rather than the previous in-memory handle.]`
 
-The analysis job's sub-stage is the WHOLE tail of `exec_one_pair` (§1),
-not just `run_analyzer`: after it, the job MERGES the mocked step-8
+The analysis job's stage is the whole of `analysis_stage` (§1), not
+just the analyzer: after it, the job MERGES the mocked step-8
 characterization (`run_characterization`, §4) and READS the §5 gate, so
 the MEASURE_VECTOR it writes is the GATED pair result (§1's PairResult),
 not a bare measure list. The gate adds no stage -- it only reads the

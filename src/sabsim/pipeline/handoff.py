@@ -391,7 +391,8 @@ def write_pull_results(
     """Write the press/pull result as a readable manifest (§14.6).
 
     The press verdict, the reference flag, and each rung's reduced fields
-    and curves (grip displacement and resisting force per recorded frame)
+    and curves (grip displacement, resisting force and interface opening
+    per recorded frame), and the reference state's potential energy,
     are all small numeric data, so they sit INLINE in one JSON manifest —
     the small-inline case of the §14.6 rule. A curve that ever grew large
     would move to its own payload file without changing this contract; in
@@ -419,6 +420,11 @@ def write_pull_results(
         "reference_ok": bool(bond_debond.reference_ok),
         "pulls": [_pull_to_dict(pull) for pull in bond_debond.pulls],
     }
+    # The reference energy is absent when no settle ran; TOML has no
+    # null, so the key is simply left out and reads back as None.
+    if bond_debond.reference_potential_energy is not None:
+        manifest["reference_potential_energy"] = float(
+            bond_debond.reference_potential_energy)
     _write_toml(scratch / _PULL_RESULTS_MANIFEST, manifest)
 
 
@@ -443,6 +449,8 @@ def read_pull_results(scratch_directory) -> BondDebondResult:
             bonded=bool(press["bonded"]), note=press["note"],
             stage_steps=ledger),
         reference_ok=bool(manifest["reference_ok"]),
+        reference_potential_energy=manifest.get(
+            "reference_potential_energy"),
         pulls=tuple(_pull_from_dict(pull) for pull in manifest["pulls"]),
         run_id=str(manifest.get("run_id", "")),
     )
@@ -502,6 +510,8 @@ def _pull_to_dict(pull: PullOutcome) -> dict:
         "separation_index": pull.separation_index,
         "grip_displacement": [float(x) for x in pull.grip_displacement],
         "force_vs_grip": [float(x) for x in pull.force_vs_grip],
+        "interface_opening": [
+            float(x) for x in pull.interface_opening],
         "atoms_conserved": bool(pull.atoms_conserved),
         "bridges_at_separation": pull.bridges_at_separation,
         "resumed": bool(pull.resumed),
@@ -522,6 +532,10 @@ def _pull_from_dict(data: dict) -> PullOutcome:
         separation_index=data.get("separation_index"),
         grip_displacement=tuple(data["grip_displacement"]),
         force_vs_grip=tuple(data["force_vs_grip"]),
+        # Absent from a manifest written before 2026-12-02, which
+        # carried the grip curve only; such a pull reads back with
+        # no opening curve rather than being refused.
+        interface_opening=tuple(data.get("interface_opening", ())),
         atoms_conserved=bool(data["atoms_conserved"]),
         bridges_at_separation=data.get("bridges_at_separation"),
         resumed=bool(data["resumed"]),
